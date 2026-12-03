@@ -41,7 +41,7 @@ pub fn add<WIRE: InterpreterTypes, H: Host + ?Sized>(
 
 It takes the two topmost values of the stack, adds them, and stores the result on the top of the stack. It also computes how much gas is consumed. Some code is hidden in the macros `gas!` and `popn_top!`, as well as in the traits `InterpreterTypes` and `Host`, which contain all the methods needed to define the EVM instructions (stack and memory access, gas consumption, etc.).
 
-Here is our functional specification of the ADD instruction in Rocq:
+### Rocq specification {#rocq-specification}
 
 ```coq
 (

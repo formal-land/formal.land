@@ -1,16 +1,21 @@
 .section {
-  background: #ffffff;
-  color: #17231f;
-  padding: clamp(56px, 7vw, 96px) 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(56px, 7vw, 96px) var(--page-gutter);
+}
+
+.section :global(.container) {
+  max-width: var(--page-width);
+  padding: 0;
 }
 
 .sectionMuted {
-  background: #f7f5ef;
+  background: var(--plate-disc);
 }
 
 .processSection {
-  background: var(--formal-land-green-dark);
-  color: #f8fbf7;
+  background: var(--forest);
+  color: var(--cream);
 }
 
 .sectionHeader {
@@ -20,14 +25,16 @@
 }
 
 .sectionHeader h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: 0;
+  font-family: var(--display-type);
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1.12;
   margin: 0;
 }
 
 .sectionHeader p {
-  color: #56625d;
+  color: var(--body-ink);
   font-size: 1.15rem;
   line-height: 1.55;
   margin: 16px auto 0;
@@ -39,13 +46,16 @@
   color: #f8fbf7;
 }
 
-.eyebrow {
-  color: #9b6b09;
-  font-size: 0.88rem;
-  font-weight: 800;
-  letter-spacing: 0;
-  margin-bottom: 12px;
+.sectionHeader .eyebrow {
+  color: var(--moss);
+  font: 600 0.74rem/1.5 var(--ifm-font-family-monospace);
+  letter-spacing: 0.11em;
+  margin: 0 0 0.75rem;
   text-transform: uppercase;
+}
+
+.processSection .eyebrow {
+  color: var(--gold);
 }
 
 .resultGrid,
@@ -59,13 +69,10 @@
 .resultCard,
 .offerCard,
 .capabilityItem {
-  background: #ffffff;
-  border: 1px solid #e1e5e1;
-  border-radius: 12px;
-  box-shadow:
-    0 1px 2px rgba(15, 31, 26, 0.04),
-    0 8px 24px rgba(15, 31, 26, 0.05);
-  color: #17231f;
+  background: var(--card-paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
   padding: 24px;
   transition:
     border-color 0.22s ease,
@@ -134,7 +141,7 @@
 }
 
 .resultHeader p {
-  color: #5d6863;
+  color: var(--body-ink);
   font-size: 0.94rem;
   line-height: 1.35;
   margin: 6px 0 0;
@@ -143,12 +150,12 @@
 .resultCard > p,
 .offerCard p,
 .capabilityItem p {
-  color: #3e4a45;
+  color: var(--body-ink);
   line-height: 1.6;
 }
 
 .resultTool {
-  color: #5d6863 !important;
+  color: var(--body-ink) !important;
   font-size: 0.92rem;
   font-style: italic;
   line-height: 1.45 !important;
@@ -156,7 +163,7 @@
 }
 
 .resultTool a {
-  color: var(--formal-land-green-dark);
+  color: var(--moss);
   font-style: normal;
   font-weight: 600;
   text-decoration: none;
@@ -176,6 +183,7 @@
 }
 
 .linkRow a {
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -234,6 +242,12 @@
   text-align: center;
 }
 
+.sectionCta :global(.button) {
+  margin-inline: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
 .partnerGrid {
   display: grid;
   gap: 24px;
@@ -244,13 +258,10 @@
 
 .partnerLink {
   align-items: center;
-  background: #ffffff;
-  border: 1px solid #e1e5e1;
-  border-radius: 8px;
-  box-shadow:
-    0 1px 2px rgba(15, 31, 26, 0.04),
-    0 8px 24px rgba(15, 31, 26, 0.05);
-  color: #17231f;
+  background: var(--card-paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
   display: flex;
   gap: 18px;
   min-height: 124px;
@@ -268,7 +279,7 @@
   box-shadow:
     0 2px 6px rgba(15, 31, 26, 0.06),
     0 18px 40px rgba(15, 31, 26, 0.10);
-  color: #17231f;
+  color: var(--ink);
   text-decoration: none;
   transform: translateY(-3px);
 }
@@ -293,7 +304,7 @@
 }
 
 .partnerNote {
-  color: #5d6863;
+  color: var(--body-ink);
   font-size: 0.95rem;
   line-height: 1.35;
 }
@@ -304,9 +315,9 @@
 }
 
 .faqItem {
-  background: #ffffff;
-  border: 1px solid #e1e5e1;
-  border-radius: 12px;
+  background: var(--card-paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
   box-shadow: 0 1px 2px rgba(15, 31, 26, 0.03);
   margin-bottom: 14px;
   padding: 20px 24px;
@@ -384,16 +395,7 @@
 
 @media screen and (max-width: 700px) {
   .section {
-    padding: 48px 0;
-  }
-
-  .section :global(.container) {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .sectionHeader h2 {
-    font-size: 1.65rem;
+    padding-block: 48px;
   }
 
   .sectionHeader p {

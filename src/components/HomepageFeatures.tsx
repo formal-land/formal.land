@@ -403,7 +403,7 @@ function PartnersSection() {
       <div className="container">
         <SectionHeader
           eyebrow="Partners"
-          title="Web3 security patners"
+          title="Web3 security partners"
         />
         <div className={styles.partnerGrid}>
           {PartnerList.map(({name, note, href, image}) => (
