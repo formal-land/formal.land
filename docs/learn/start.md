@@ -1,10 +1,8 @@
 # Start
 
-In this part of the website, we will learn about applying modern **formal verification** to build **software without bugs**.
+Here we learn how to state a property of a program and prove it. Our first example is a Rust function that negates an eight-bit integer. It passes several tests and still gives a surprising result on one input.
 
-Formal verification is proving that a program is correct for **any possible parameters** and initial state, even if there are **infinite possibilities**. The trick for this seemingly impossible challenge is to use **mathematical logic** to reason about the code.
-
-With formal verification, we will see how to build software for which users **can never complain about a bug** and attackers, even with state-level capabilities, **can never exploit a vulnerability**. Formal verification has been used successfully for critical systems such as rockets going to space, trains, airplanes, and more recently to securing cryptocurrencies.
+A proof can cover every input that satisfies its hypotheses. Choosing those hypotheses matters. In this example, a single endpoint of the integer range changes which statement we can prove.
 
 For the learning, we will follow the adventures of **Jeju&nbsp;🐻‍❄️**, a small bear lost on an island who is very keen on never making mistakes.
 
@@ -17,7 +15,7 @@ For the learning, we will follow the adventures of **Jeju&nbsp;🐻‍❄️**, 
 
 There are rules to follow to reason about the code in a logical way. These rules apply to each primitive instruction in a programming language, such as `if`, `while`, `for`, `return`, etc. There is also a way to specify the expected behavior of a program, to distinguish between a **bug** and a **feature**. Distinguishing between a bug and a feature might be one of the hardest things to do, as there is not a single answer fitting every situation. Stating what a program should do is called a **specification**.
 
-Jeju the bear 🐻‍❄️ knows the ancient art of formal verification. He is fortunate to use the **[Rocq](https://rocq-prover.org/)** proof software that helps write down all the reasoning **without making mistakes**. The Rocq system has now been existing for 40 years and continues to evolve. It uses a special kind of logic based on [dependent types](https://en.wikipedia.org/wiki/Dependent_type), in which we can express any **mathematical statement** or **property about a program** and verify it. Many other systems are also based on these ideas, such as [Lean](https://lean-lang.org/) or [Agda](https://wiki.portal.chalmers.se/agda/pmwiki.php) (all inspired by Rocq).
+Jeju the bear 🐻‍❄️ uses [Rocq](https://rocq-prover.org/) to check the steps of his argument. Rocq uses a logic based on [dependent types](https://en.wikipedia.org/wiki/Dependent_type). Jeju writes down the property and its assumptions, then constructs a proof. He still has to check that the statement captures what he meant.
 
 ## Quick example
 
@@ -53,7 +51,7 @@ The reason is that the bounds of 8 bits integers are from `-128` to `127` so we 
 
 ### Rocq version
 
-To be extra safe, Jeju uses formal verification and even sometimes avoids writing any tests!
+Jeju now models the Rust function with overflow checks disabled.
 
 Here is how he would represent the above program in Rocq. We do not have an `i8` type but we have the `Z` type of integers without bounds. We simulate `i8` numbers by a function that takes an arbitrary integer and puts it back into the `-128` and `+127` bounds using the modulo operator:
 ```coq
@@ -65,7 +63,7 @@ We then define the opposite function:
 Definition opposite_i8 (n : Z) : Z :=
   normalize_i8 (-n).
 ```
-that returns the same results as in Rust:
+Here are the model’s results for the same inputs:
 ```coq
 Compute opposite_i8 0. (* 0 *)
 Compute opposite_i8 40. (* -40 *)

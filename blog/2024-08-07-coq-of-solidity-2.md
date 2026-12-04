@@ -4,7 +4,7 @@ tags: [formal verification, Coq, Solidity, Yul]
 authors: []
 ---
 
-We continue to work on our open source **formal verification** tool for [Solidity](https://soliditylang.org/) named [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) 🛠️. Formal verification is the strongest form of code audits, as we verify that the code behaves correctly in all possible execution cases 🔍. We use the **interactive theorem prover** [Coq](https://coq.inria.fr/) to express and verify any kinds of properties.
+We continue to work on our open source **formal verification** tool for [Solidity](https://soliditylang.org/) named [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) 🛠️. We use the **interactive theorem prover** [Coq](https://coq.inria.fr/) to state properties of the translated Yul code and check proofs about its behavior.
 
 We work by translating the [Yul](https://docs.soliditylang.org/en/latest/yul.html) version of a smart contract to the formal language Coq&nbsp;🐓, in which we then express the code specifications/security properties and formally verify them 🔄. The Yul language is an intermediate language used by the Solidity compiler and others to generate EVM bytecode. Yul is simpler than Solidity and at a higher level than the EVM bytecode, making it a good target for formal verification.
 
@@ -24,7 +24,7 @@ _This development is made possible thanks to [AlephZero](https://alephzero.org/)
 
 ## Workflow
 
-We present here the general workflow to use `coq-of-solidity` to make sure your smart contracts contain no bugs 🐛.
+We present here the general workflow to use `coq-of-solidity` to specify and check the behavior of a contract function.
 
 <figure>
   ![Workflow](2024-08-07/workflow.png)
@@ -37,9 +37,9 @@ The workflow is as follows:
 3. The `coq-of-yul` tool generates a first Coq version. This version is very low-level, with, for example, variable names represented by the string of their names.
 4. The `prepare.py` script makes as many refinements as possible in the Coq code to make it more readable and easier to reason about. For example, we order the functions definitions by the order in which they are used and replace the Yul variables by standard Coq variables.
 5. As we are not fully automated yet for the refinements, we add another manual step where we, for example, name the memory locations so that they appear as variables instead of fixed integers.
-6. We write in Coq the formal specification of what we expect our smart contract to do or not do. A formal specification is like a test but expressed with quantifiers (∀, ∃) so that we cover all execution cases.
-7. We write a formal proof showing that our smart contract indeed validates the formal specification for any user inputs and blockchain states.
-8. You can now deploy your smart contract, having followed one of the most secure development methodologies.
+6. We write in Coq the formal specification of what we expect our smart contract to do or not do. A formal specification is like a test but expressed with quantifiers (∀, ∃) so a single statement can cover an entire class of executions.
+7. We prove that the translated function satisfies the specification for inputs and blockchain states meeting its preconditions.
+8. Before deploying, review which contract functions and environmental assumptions the proof covers.
 
 ## Refinement step
 

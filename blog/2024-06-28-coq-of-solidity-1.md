@@ -6,12 +6,12 @@ authors: []
 
 [Solidity](https://soliditylang.org/) is the most widely used **smart contract language** on the blockchain. As smart contracts are **critical software** handling a lot of money, there is a huge interest in finding **all possible bugs** before putting them into production.
 
-**Formal verification** is a technique to test a program on all possible entries, even when there are **infinitely many**. This contrasts with the traditional test techniques, which can only execute a finite set of scenarios. As such, it appears to be an ideal way to bring more security to smart contract audits.
+For a Solidity function we can state a rule about storage before and after a call. A proof can establish that rule for every call satisfying its hypotheses, even when testing every input would be impractical.
 
 In this blog post, we present the **formal verification tool `coq-of-solidity`** that we are developing for Solidity. Its specificities are that:
 
 1. It is open-source (GPL-3 for the translation, MIT for the proofs).
-2. It uses an interactive theorem prover, the system Coq, to verify arbitrarily complex properties.
+2. It uses an interactive theorem prover, the system Coq, to state properties and guide proofs interactively.
 
 Here, we present how we translate Solidity code into Coq using the intermediate language [Yul](https://docs.soliditylang.org/en/latest/yul.html). We explain the semantics we use and what remains to be done.
 
@@ -381,7 +381,7 @@ The Yul language offers a good compromise between the high-level Solidity langua
 
 :::warning For more
 
-If you have smart contract projects that you want to formally verify, going further than a manual audit to find bugs, contact us at&nbsp;[&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)! Formal verification has the strong advantage of covering all possible execution cases.
+If you have smart contract projects that you want to formally verify, going further than a manual audit to find bugs, contact us at&nbsp;[&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)! We can help choose the contract functions and properties to cover.
 
 :::
 

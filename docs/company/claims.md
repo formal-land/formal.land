@@ -1,24 +1,24 @@
 # Claims
 
-Here are our claims.
+A proof states which property holds, which program it describes, and which assumptions it uses.
 
 ## Verify
 
 ### Mathematical methods
 
-With formal verification, we can check that a program verifies a boolean property for all possible inputs. This is true even if the set of inputs is infinite. For that, we use mathematical reasoning verified by the proof system Rocq. The Rocq system offers a language to write mathematical proofs and check that nothing is missing. To verify a program, we typically reason by symbolic evaluation or by recursion. The online book [Certified Programming with Dependent Types](http://adam.chlipala.net/cpdt/) from [Adam Chlipala](http://adam.chlipala.net/) offers an in-depth introduction to program verification.
+With formal verification, we can check that a program verifies a boolean property for all possible inputs. This is true even if the set of inputs is infinite. For that, we use mathematical reasoning verified by the proof system Rocq. The Rocq system offers a language to write mathematical proofs and check that each step follows from the definitions and assumptions. To verify a program, we typically reason by symbolic evaluation or by recursion. The online book [Certified Programming with Dependent Types](http://adam.chlipala.net/cpdt/) from [Adam Chlipala](http://adam.chlipala.net/) offers an in-depth introduction to program verification.
 
 ### Scale your code
 
-As a project grows, it can become harder to add new program layers or change legacy code. Indeed, any change might break implicit requirements or introduce security issues. We think formal verification can change this state of affairs, making scaling more predictable. Thanks to explicit specifications and proofs, we can change an existing code and know if we impact other components. We can build safe new layers on top of formally specified code. Formal specifications act like documentation, plus we can verify and keep it in sync with the implementation.
+As a project grows, it can become harder to add new program layers or change legacy code. Indeed, any change might break implicit requirements or introduce security issues. We think formal verification can change this state of affairs, making scaling more predictable. Thanks to explicit specifications and proofs, we can recheck properties that depend on a changed component. A new layer can rely on a proved property when it satisfies that property’s assumptions. Formal specifications act like documentation, plus we can verify and keep it in sync with the implementation.
 
 ### Onboard new developers
 
 With formal specifications, we can simplify the onboarding of new developers having explicit code specifications. New developers can work with limited risk of breaking existing invariants and read the specifications to understand how things are supposed to work.
 
-### Perfect code reviews
+### Code reviews {#perfect-code-reviews}
 
-We can formally specify new features during a code review and verify that they follow the specification. This forces us to have a clear semantic of what is being added and ensures that we do not introduce new bugs. This can also help to simplify the code to have cleaner proofs. Finally, with formal verification, we can make precise remarks on every detail of the code thanks to the help of Rocq to step through the definitions.
+We can formally specify new features during a code review and verify that they follow the specification. For example, a reviewer can ask whether a decoder still accepts every value produced by the previous encoder. A compatibility proof answers that question for the formats and values in its statement. This can also help to simplify the code to have cleaner proofs. Finally, with formal verification, we can make precise remarks on every detail of the code thanks to the help of Rocq to step through the definitions.
 
 <!-- ## Battle-tested
 ### Verify the implementation of Tezos

@@ -126,12 +126,7 @@ Definition get_answer_code (function_parameter : answer) : Z :=
 ```
 
 ## Recursive definitions
-In Rocq all functions must be proven terminating. We disable the termination checks for now by using the [TypingFlags plugin](https://github.com/SimonBoulier/TypingFlags) (this feature should be included in the upcoming Rocq 8.11 release). At the start of every generated files, `rocq-of-ocaml` unset the termination flag:
-```coq
-Require Import TypingFlags.Loader.
-Unset Guard Checking.
-```
-Unsetting the termination also remove the strict positivity checks for the definition of inductive types. We will probably add an option to re-activate the termination check when possible.
+Rocq checks that recursive functions terminate. For generated definitions whose termination Rocq cannot establish structurally, the [`without_guard_checking` option](../options/configuration.md#without_guard_checking) disables this check in selected files. Proofs using these definitions then trust their termination. Run `Print Assumptions` on a theorem to see which unchecked definitions it uses.
 
 ## Monadic notations
 The OCaml language provides a way to define [monadic operators](https://caml.inria.fr/pub/docs/manual-ocaml/bindingops.html) so that we can define programs such as:

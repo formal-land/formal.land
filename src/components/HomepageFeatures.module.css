@@ -1,4 +1,6 @@
 .section {
+  --ifm-link-color: var(--moss);
+  --ifm-link-hover-color: var(--ink);
   background: var(--paper);
   color: var(--ink);
   padding: clamp(56px, 7vw, 96px) var(--page-gutter);
@@ -233,6 +235,17 @@
 .capabilityItem p {
   color: var(--body-ink);
   line-height: 1.6;
+}
+
+.instructionCode {
+  background: var(--paper);
+  color: var(--ink);
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+  padding: 0.65rem 0.85rem;
+  white-space: pre-wrap;
 }
 
 .resultTool {

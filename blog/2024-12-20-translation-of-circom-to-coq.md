@@ -10,11 +10,9 @@ We will aim to write more regularly about what we are doing, even if the posts a
 
 <!-- truncate -->
 
-:::success Ask for the highest security!
+:::success Work with us
 
-To ensure your code is fully secure today, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
-
-We exclusively focus on formal verification to offer you the highest degree of security for your application.
+To discuss a property of your code, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
 
 We are already working with some of the leading blockchain entities, such as:
 
@@ -93,7 +91,7 @@ The template `BinSum` defines what is required to instantiate a new component, w
 
 ## 🐓 The Coq proof assistant
 
-The [Coq proof assistant](https://coq.inria.fr/), which we use exclusively at [Formal Land](https://formal.land), is a generic formal verification system. You can use it to verify any kind of maths or programs. You can never be stuck in the verification of a property, thanks to its interactive mode to refine proofs step by step. You can express almost any kind of property as it is based on the very expressive [Calculus Of Constructions](https://en.wikipedia.org/wiki/Calculus_of_constructions) logic.
+The [Coq proof assistant](https://coq.inria.fr/) lets us describe circuit constraints and state properties about their solutions. If an automated tactic stops, we can supply intermediate lemmas or guide an induction. Some proof obligations may remain open.
 
 Its community focuses a lot on the verification of programs, the most notable example being the full verification of the C compiler [CompCert](https://compcert.org/).
 

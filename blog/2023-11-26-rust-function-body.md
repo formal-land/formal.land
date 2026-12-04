@@ -4,7 +4,7 @@ tags: [coq-of-rust, Rust, Coq]
 authors: []
 ---
 
-Our tool [coq-of-rust](https://github.com/formal-land/coq-of-rust) enables formal verification of [🦀&nbsp;Rust](https://www.rust-lang.org/) code, to make sure that a program has no bugs given a precise specification. We work by translating Rust programs to the general proof system [🐓&nbsp;Coq](https://coq.inria.fr/).
+Our tool [coq-of-rust](https://github.com/formal-land/coq-of-rust) translates 🦀&nbsp;Rust code into Coq. There we can specify what a function should do and prove that its translation satisfies the specification.
 
 Here, we present how we translate function bodies from Rust to Coq in an example. We also show some of the optimizations we made to reduce the size of the translation.
 

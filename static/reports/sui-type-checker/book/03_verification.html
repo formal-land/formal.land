@@ -158,30 +158,30 @@
 <li><a href="https://formal.land/blog/2024/11/14/sui-move-checker-abstract-stack">🦀 Example of verification for the Move's checker of Sui</a> for the verification of primitives handling the stack of types;</li>
 <li><a href="https://formal.land/blog/2025/01/13/verification-one-instruction-sui">🦀 Verification of one instruction of the Move's type-checker</a> for the verification of a part of the type-checker itself.</li>
 </ul>
-<p>We are focusing on the following property, that we verify for each kind of instruction of the Move bytecode:</p>
+<p>The property we study relates one step of the type-checker to one step of the interpreter in our hand-written models:</p>
 <blockquote>
-<p>Starting from a <code>stack</code> of a type <code>stack_ty</code>, if the function <code>verify_instr</code> of the type-checker is successful, then the function <code>execute_instruction</code> of the interpreter is also successful, with a resulting stack of the type returned by the type-checker.</p>
+<p>Assume a well-typed starting state and a successful type check. The interpreter may report an execution error. It cannot panic, and if it succeeds, the resulting state has the types predicted by the checker.</p>
 </blockquote>
 <h2 id="relevant-files"><a class="header" href="#relevant-files">Relevant files</a></h2>
-<p>We have put all of our work in the <a href="https://github.com/formal-land/coq-of-rust/tree/main/CoqOfRust/move_sui">CoqOfRust/move_sui</a> folder, with the two following sub-folders that are of interest:</p>
+<p>We have put all of our work in the <a href="https://github.com/formal-land/coq-of-rust/tree/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui">CoqOfRust/move_sui</a> folder, with the two following sub-folders that are of interest:</p>
 <ul>
-<li><a href="https://github.com/formal-land/coq-of-rust/tree/main/CoqOfRust/move_sui/simulations">simulations</a> This defines a Rocq version of the Rust code of the Move interpreter and type-checker.</li>
-<li><a href="https://github.com/formal-land/coq-of-rust/tree/main/CoqOfRust/move_sui/proofs">proofs</a> The gives the specifications and proofs we have made of the simulations.</li>
+<li><a href="https://github.com/formal-land/coq-of-rust/tree/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/simulations">simulations</a> This defines a Rocq version of the Rust code of the Move interpreter and type-checker.</li>
+<li><a href="https://github.com/formal-land/coq-of-rust/tree/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/proofs">proofs</a> The gives the specifications and proofs we have made of the simulations.</li>
 </ul>
-<p>The folder <a href="https://github.com/formal-land/coq-of-rust/tree/main/CoqOfRust/move_sui/translations">translations</a> is generated and not used here, and the folder <a href="https://github.com/formal-land/coq-of-rust/tree/main/CoqOfRust/move_sui/links">links</a>.</p>
+<p>The folder <a href="https://github.com/formal-land/coq-of-rust/tree/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/translations">translations</a> is generated and not used here, and the folder <a href="https://github.com/formal-land/coq-of-rust/tree/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/links">links</a>.</p>
 <p>With the Rocq file names with follow the names of the Rust files of the Move's implementation:</p>
 <ul>
-<li>The main function of the type-checker <code>verify_instr</code> is defined <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/simulations/move_bytecode_verifier/type_safety.v">simulations/move_bytecode_verifier/type_safety.v</a>.</li>
-<li>The main function of the interpreter <code>execute_instruction</code> is defined in <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/simulations/move_vm_runtime/interpreter.v">simulations/move_vm_runtime/interpreter.v</a>.</li>
-<li>The main verified statement about the type-checker is the lemma <code>progress</code> in <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/proofs/move_bytecode_verifier/type_safety.v">proofs/move_bytecode_verifier/type_safety.v</a>. There is also the lemma <code>verify_instr_is_valid</code> in it to show that the output of the type-checker is well-shaped.</li>
-<li>In the file <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/proofs/move_abstract_stack/lib.v">proofs/move_abstract_stack/lib.v</a> we group the proofs about the abstract stack used in the type-checker to represent the stack of types in a compact manner.</li>
+<li>The main function of the type-checker <code>verify_instr</code> is defined <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/simulations/move_bytecode_verifier/type_safety.v">simulations/move_bytecode_verifier/type_safety.v</a>.</li>
+<li>The main function of the interpreter <code>execute_instruction</code> is defined in <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/simulations/move_vm_runtime/interpreter.v">simulations/move_vm_runtime/interpreter.v</a>.</li>
+<li>The single-step property is stated in <code>progress</code> in <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/proofs/move_bytecode_verifier/type_safety.v">proofs/move_bytecode_verifier/type_safety.v</a>. The same file states an abstract-stack invariant in <code>verify_instr_is_valid</code>. Both general lemmas end in <code>Admitted</code> in the report snapshot.</li>
+<li>In the file <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/proofs/move_abstract_stack/lib.v">proofs/move_abstract_stack/lib.v</a> we group the proofs about the abstract stack used in the type-checker to represent the stack of types in a compact manner.</li>
 </ul>
 <h2 id="verification-of-the-abstract-stack"><a class="header" href="#verification-of-the-abstract-stack">Verification of the abstract stack</a></h2>
 <p>The abstract stack is used to efficiently represent a type for the stack in the type-checker. Here are the relevant files for the formal verification of the abstract stack:</p>
 <ul>
 <li>The Rust definition is in <a href="https://github.com/move-language/move-sui/blob/main/crates/move-abstract-stack/src/lib.rs">move-abstract-stack/src/lib.rs</a>.</li>
-<li>The Rocq simulations are in <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/simulations/move_abstract_stack/lib.v">simulations/move_abstract_stack/lib.v</a>.</li>
-<li>The Rocq verifications are in <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/proofs/move_abstract_stack/lib.v">proofs/move_abstract_stack/lib.v</a>.</li>
+<li>The Rocq simulations are in <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/simulations/move_abstract_stack/lib.v">simulations/move_abstract_stack/lib.v</a>.</li>
+<li>The Rocq verifications are in <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/proofs/move_abstract_stack/lib.v">proofs/move_abstract_stack/lib.v</a>.</li>
 </ul>
 <p>In Rust, the abstract stack is defined as follows:</p>
 <pre><pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
@@ -224,11 +224,11 @@
 <li>The resulting stack, once flattened to duplicate all the repeated elements, is the concatenation of the previous stack with <code>n</code> times the same value <code>item</code> added on top.</li>
 </ul>
 </li>
-<li>If the operation fails, then the stack is unchanged.</li>
+<li>If it returns an explicit <code>Result.Err</code>, the stack is unchanged. The wildcard branch places no condition on a panic.</li>
 </ul>
-<p>We have not found bugs in this part. This only thing that we assumed is that there cannot be integer overflows for the number of duplicates for an element in the stack, or for the length of the stack. This seems unlikely to happen in practice as the maximum number of elements <code>2^64</code> is very large.</p>
+<p>The proof of <code>check_push_n</code> uses two auxiliary lemmas, <code>push_n_is_valid</code> and <code>flatten_push_n</code>. Both end in <code>Admitted</code> in the linked source. One open obligation concerns overflow when adding a repetition count. A 64-bit length bound alone does not establish that the addition stays within range.</p>
 <h2 id="verification-of-the-type-checker"><a class="header" href="#verification-of-the-type-checker">Verification of the type-checker</a></h2>
-<p>For the type-checker itself, we have formally verified 43 over 67 non-deprecated bytecode instructions:</p>
+<p>The following list marks 43 of the 67 non-deprecated instruction cases as worked through in the proof script. The other cases remain open. The list records progress on the case analysis of the general lemma:</p>
 <ul>
 <li>✅ <code>Pop</code></li>
 <li>🚨 <code>Ret</code></li>
@@ -299,11 +299,11 @@
 <li>❌ <code>VecSwap</code></li>
 </ul>
 <blockquote>
-<p>Legend: ✅ verified, ❌ not verified, 🚨 not verified as function instruction.</p>
+<p>Legend: ✅ case worked through, ❌ open case, 🚨 function instruction outside this check.</p>
 </blockquote>
 <p>Note that we have made our verification statement for a single step of the type-checker, excluding function instructions. We would also need to verify that the type-checker is correct for a sequence of instructions.</p>
 <h3 id="first-formal-statement"><a class="header" href="#first-formal-statement">First formal statement</a></h3>
-<p>Here is our initial formal statement of the validity of the type-checker, with the lemma <code>progress</code> in the file <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/proofs/move_bytecode_verifier/type_safety.v">proofs/move_bytecode_verifier/type_safety.v</a>. We name this lemma like this as it shows that when the code is well typed, the interpreter can make one more execution step returning a well-typed state.</p>
+<p>Here is our initial formal statement of the validity of the type-checker, with the lemma <code>progress</code> in the file <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/proofs/move_bytecode_verifier/type_safety.v">proofs/move_bytecode_verifier/type_safety.v</a>. We name this lemma like this as it shows that when the code is well typed, the interpreter can make one more execution step returning a well-typed state.</p>
 <pre><code class="language-coq">Lemma progress
     (* [...] The list of parameters and properties stating that they are correct *)
     (H_of_type : IsInterpreterContextOfType.t locals interpreter type_safety_checker)
@@ -524,9 +524,9 @@ By case analysis we conclude that <code>operand_ty</code> is equals to <code>Sig
     VecU256(Rc&lt;RefCell&lt;Vec&lt;u256::U256&gt;&gt;&gt;),
 }
 <span class="boring">}</span></code></pre></pre>
-<p>We made a similar, mutually recursive definition in Rocq in <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/simulations/move_vm_types/values/values_impl.v">simulations/move_vm_types/values/values_impl.v</a>.</p>
+<p>We made a similar, mutually recursive definition in Rocq in <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/simulations/move_vm_types/values/values_impl.v">simulations/move_vm_types/values/values_impl.v</a>.</p>
 <h2 id="well-typed-relation"><a class="header" href="#well-typed-relation">Well-typed relation</a></h2>
-<p>We define the "is well-typed" relation in <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/proofs/move_vm_types/values/values_impl.v">CoqOfRust/move_sui/proofs/move_vm_types/values/values_impl.v</a> with:</p>
+<p>We define the "is well-typed" relation in <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/proofs/move_vm_types/values/values_impl.v">CoqOfRust/move_sui/proofs/move_vm_types/values/values_impl.v</a> with:</p>
 <pre><code class="language-coq">Module IsValueImplOfType.
   Definition t (value : ValueImpl.t) (typ : SignatureToken.t) : Prop :=
     match value, typ with
@@ -545,13 +545,13 @@ By case analysis we conclude that <code>operand_ty</code> is equals to <code>Sig
 </code></pre>
 <p>We do not handle the container types but only atomic ones (integers, booleans, addresses). This relation defines when a value is of a given type. We extend it naturally to lists of values, to express that a stack or a set of local variables is well-typed.</p>
 <h2 id="preservation-of-invariants"><a class="header" href="#preservation-of-invariants">Preservation of invariants</a></h2>
-<p>The main invariant we verify is that the abstract stack for the type-checker is always well-formed, meaning that its pre-computed length <code>len</code> is always the actual number of elements in the abstract stack. We show this property in the lemma <code>verify_instr_is_valid</code> in the file <a href="https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/proofs/move_bytecode_verifier/type_safety.v">proofs/move_bytecode_verifier/type_safety.v</a>.</p>
-<p>The proof is done by reasoning by cases over all the instructions, unfolding all the definitions and applying the invariant lemmas for the stack operations.</p>
+<p>The other statement, <code>verify_instr_is_valid</code> in <a href="https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/proofs/move_bytecode_verifier/type_safety.v">proofs/move_bytecode_verifier/type_safety.v</a>, says that a successful type-checker step preserves the abstract-stack invariant. In particular, the cached length must equal the sum of the repetition counts.</p>
+<p>The script works by cases over the instructions and applies lemmas about stack operations. It still has admitted instruction cases.</p>
 <h2 id="found-issues"><a class="header" href="#found-issues">Found issues</a></h2>
 <p>We have not found any issues in the type-checker. However, our verification work is not complete as we essentially only verified the atomic instructions which are the simplest ones.</p>
 <p>We found one typo error in our Rocq representation of the type-checker. We were returning the type <code>SignatureToken.U64</code> instead of <code>SignatureToken.U256</code> for the instruction <code>Bytecode::CastU256</code>.</p>
 <h3 id="deprecated-opcodes"><a class="header" href="#deprecated-opcodes">Deprecated opcodes</a></h3>
-<p>Here are the deprecated instuctions:</p>
+<p>Here are the deprecated instructions:</p>
 <ul>
 <li><code>MutBorrowGlobalDeprecated</code></li>
 <li><code>ImmBorrowGlobalDeprecated</code></li>
@@ -600,22 +600,6 @@ By case analysis we conclude that <code>operand_ty</code> is equals to <code>Sig
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 

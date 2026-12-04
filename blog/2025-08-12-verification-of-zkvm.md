@@ -4,7 +4,7 @@ tags: [zkVM, zero-knowledge, specification]
 authors: []
 ---
 
-We present in this blog post the main properties that need to be formally verified in the circuits of a zkVM to consider it as secure.
+We describe three properties of the constraints of a zkVM circuit: determinism, functional correctness, and completeness.
 
 The formal verification of zero-knowledge applications is considered a priority by [Vitalik Buterin](https://x.com/VitalikButerin), the founder of [Ethereum](https://ethereum.org/), among others. The website [ethproofs.org](https://ethproofs.org/) lists zkVMs ready to run Ethereum, with formal verification of the code being one of the criteria to appear as 🟩 green.
 
@@ -24,7 +24,7 @@ Here is the link to our YouTube video explaining the content of this blog post: 
 
 Zero-knowledge circuits are a set of equations whose solutions are the execution trace of a certain VM, for example, a RISC-V implementation or directly an EVM. A zero-knowledge proof shows that a user knows a solution to those equations.
 
-Given the initial state of the virtual machine, there must be at most one solution, as most VMs are deterministic. If someone submits another solution that is still validated by the equations, it will correspond to an execution trace that is not supposed to be possible. This can represent an attack, if someone is able to forge a solution corresponding to an execution by-passing the check of signatures in transactions, essentially allowing them to steal the funds of other users.
+For a deterministic VM, fixing all inputs to a step should determine its observable next state. Several internal witnesses may encode that same step. A constraint system that also accepts an incorrect next state can certify behavior the VM would reject.
 
 A simple equation is this one:
 
@@ -63,7 +63,7 @@ This is often what people mean when they say that they are "formally verifying a
 :::warning Security
 
 - **Severity: CRITICAL** Someone can steal all the funds if it is possible to forge an incorrect transaction.
-- **Discoverability: Formal verification only** Testing cannot find if there are other solutions to the equations, as the space of possible solutions is too large.
+- Testing can expose an under-constrained output if it finds two satisfying assignments with different outputs for the same input. A proof of determinism covers all satisfying assignments under its assumptions.
 
 :::
 
@@ -101,8 +101,8 @@ that is to say that the functions $f$ and $\mathcal{M}$ are the same, up to the 
 
 :::warning Security
 
-- **Severity: CRITICAL** If the functional correctness is not verified, it means that the VM is not behaving as expected, creating bugs in user applications expecting a certain behavior of the VM, like full EVM compatibility for example.
-- **Discoverability: Testing can help** but formal verification is **necessary to cover all corner cases**, as people do when designing physical chips.
+- **Severity: CRITICAL** A circuit that accepts an incorrect transition can disagree with the VM it is meant to implement. An open proof obligation leaves that question unresolved.
+- Tests can reveal a disagreement with the reference VM. A correctness proof checks the specified transition across the inputs in scope.
 
 :::
 
@@ -124,14 +124,14 @@ Another related security property is verifying that the code generating the exec
 
 :::warning Security
 
-- **Severity: HIGH** If the circuit is not complete, some transactions will be wrongly rejected, potentially blocking some smart contracts until a circuit upgrade, but no invalid transactions will be accepted.
+- **Severity: HIGH** A completeness failure can reject a valid transaction and block a contract until the circuit changes. Whether the circuit also accepts invalid transactions is a question about soundness.
 - **Discoverability: Formal verification is efficient** so it is recommended, as here we are already starting from a solution and checking that it is valid.
 
 :::
 
 ## ✒️ Conclusion
 
-We have seen what we consider to be the three main properties to formally verify in a zkVM and ensure it is secure enough to hold user funds at scale. We recommend first starting with determinism, and then verifying the functional correctness and completeness.
+These three properties concern the circuit’s transition relation. The proof system, its implementation, and the application holding funds have separate security requirements. We recommend first starting with determinism, and then verifying the functional correctness and completeness.
 
 Verifying a zkVM is necessary to appear as fully validated on [Ethproofs](https://ethproofs.org/), and we work hard to make sure it can be the case for everyone!
 

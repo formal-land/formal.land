@@ -4,7 +4,7 @@ tags: []
 authors: []
 ---
 
-We bring you the **highest possible level of security&nbsp;🦸** for your blockchain applications by using **formal verification&nbsp;✨** optimized by **AI solutions** to keep the cost down. We believe that for systems **holding a lot of value&nbsp;💰**, it is necessary to use the most advanced techniques&nbsp;⚛️ to ensure their security; otherwise attackers with large means (like **North Korea&nbsp;🇰🇵**, but not only) will be able to **steal or damage** the system by using these techniques themselves.
+We use formal verification to check security properties of blockchain applications. For a contract holding funds, for example, we can model who is allowed to withdraw them and check the implementation against that rule.
 
 In this blog post we present how we work with customers to integrate full formal verification in their workflow and ensure that their code is **secure** in the best possible way.
 
@@ -14,11 +14,7 @@ In this blog post we present how we work with customers to integrate full formal
 
 :::success Get started
 
-To ensure your code is secure today, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
-
-Formal verification goes further than traditional audits to make 100% sure you cannot lose your funds, thanks to **mathematical reasoning on the code**. It can be integrated into your CI pipeline to check that every commit is fully correct **without doing a whole audit again**.
-
-We make bugs such as the [DAO hack](https://www.gemini.com/fr-fr/cryptopedia/the-dao-hack-makerdao) ($60 million stolen) virtually **impossible to happen again**.
+To discuss a property of your code, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
 
 :::
 
@@ -28,33 +24,32 @@ We make bugs such as the [DAO hack](https://www.gemini.com/fr-fr/cryptopedia/the
 
 ## 🛡️ Why Formal Verification Matters
 
-Security is central to the long term success of decentralized platforms. Traditional testing or security audits can catch many issues, but are not enough to guarantee the absence of bugs. Formal verification is a technique that **checks every possible input** of your program to ensure that it is always correct, for a given set of security properties. It works by mathematically reasoning about the code constructs and then checking this reasoning with a computer.
+A test can demonstrate a bad withdrawal. A proof can show that a modeled withdrawal rule holds for every caller and balance in its domain. The assumptions about external calls and permissions are part of that result.
 
 ## 🔄 Our Process
 
 Our process is as follows:
 
 1. **Understanding Your Needs** We start by meeting with you to understand your system and your security requirements.
-2. **Formal Modeling** We then create a formal model of your system in a proof assistant, using automated translation tools to make sure we make no mistakes.
+2. **Formal Modeling** We then create a formal model of your system in a proof assistant, using automated translation where the language is supported. We document which translation steps and external calls we trust.
 3. **Proof Generation** We then generate mathematical proofs that your system satisfies the security properties you require, using the latest techniques in proof automation to reduce the cost.
-4. **Seamless Integration** We help you integrate the proofs into your CI pipeline to ensure that every commit is automatically checked for correctness.
+4. **Seamless Integration** We help you integrate the proofs into your CI pipeline so changes trigger a check of the specified properties.
 
 ## 🎁 Benefits You Can Expect
 
-* **Enhanced Security** You improve the security of your system by showing that whole classes of bugs are impossible.
-* **Cost Savings** You prevent costly security incidents and reduce the need for extensive manual audits.
-* **Investor Confidence** You demonstrate that your system is secure and that you protect your users.
-* **Regulatory Compliance** Finally, you show that you have taken all necessary steps to meet regulatory requirements.
+* **Security review.** Reviewers can inspect the precise behavior covered by each proof and identify risks the specification leaves open.
+* **Maintenance.** An existing proof can be rerun after an upgrade. Changes to the contract or its dependencies may require new proof work.
+* **Evidence.** A reviewer can examine the specification, assumptions, and proof results when assessing a particular requirement.
 
 ## 🌐 Why Choose Us?
 
-* **Expert Team** Our team has years of experience in formal verification, cryptography, and A, with publications in all of these domains.
+* **Expert Team** Our team has years of experience in formal verification, cryptography, and AI, with publications in all of these domains.
 * **Cutting-Edge Tool** We use and develop the latest tools in formal verification to ensure we can provide the best possible service cost-effectively.
 * **Customized Solutions** We customize our solutions to your system. You made a new language for zk-circuits or smart contracts and want the technology to verify it? We can help you.
 
 ## 🤝 Get in Touch
 
-Ready to take your application's security to the next level? Reach out to us at[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land), and let's build a secure future together! 🚀
+Ready to take your application's security to the next level? Reach out to us at [&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land), and let's build a secure future together! 🚀
 
 :::success Stay Tuned
 

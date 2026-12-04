@@ -12,9 +12,9 @@ We give a functional specification, meaning that we show the implementation to b
 
 :::success Work with us!
 
-With **formal verification**, you can **guarantee** that your code is safe, given the specifications, and you do not need to re-audit **from scratch** after each upgrade.
+When an instruction changes, we can rerun its equivalence proof against the new translation and see which steps need updating.
 
-**Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to discuss how to make sure your code is safe to deploy and upgrade!&nbsp;🛡️
+**Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to discuss a property you want to check before an upgrade.&nbsp;🛡️
 
 We cover **Rust**, **Solidity**, and **ZK systems**.
 
@@ -90,7 +90,7 @@ This is a bit longer! But if you look precisely at the code, it is actually doin
 
 :::info Note
 
-At the first line, with `Output.Success tt`, we are saying that the function is always successful, that is to say, without possible panics, and so for any possible input. This safety property in itself is very important, and sometimes enough to consider a software safe to deploy.
+In the specification, `Output.Success tt` means that the translated Rust function returns without a Rust panic, assuming the specified behavior of its dependencies. The EVM instruction can still run out of gas or encounter a stack underflow. The function records those outcomes in the interpreter state.
 
 :::
 
@@ -138,7 +138,7 @@ With this predicate, we symbolically execute the typed version of the translated
 
 This shows that we can fully specify complex Rust code, using many dependencies and language features. There are still steps that we are continuing to automate more, like the functional specification on function calls.
 
-If you have complex Rust code that you need to certify as bug-free (smart contracts, zkVMs, etc.), please contact us as it is now possible to do so at a reasonable cost.
+If you have a Rust component whose behavior you want to specify and prove, please contact us.
 
 :::success For more
 

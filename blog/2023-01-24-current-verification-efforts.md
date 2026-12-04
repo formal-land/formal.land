@@ -5,7 +5,7 @@ tags: [coq-of-ocaml, OCaml, Solidity, Rust, TypeScript]
 
 We are diversifying ourselves to apply [formal verification](https://en.wikipedia.org/wiki/Formal_verification) on 3️⃣ new languages with **Solidity**, **Rust**, and **TypeScript**. In this article we describe our approach. For these three languages, we translate the code to the proof system [🐓&nbsp;Coq](https://coq.inria.fr/). We generate the cleanest&nbsp;🧼 possible output to simplify the formal verification&nbsp;📐 effort that comes after.
 
-> Formal verification is a way to ensure that a program follows its specification in&nbsp;💯% of cases thanks to the use of mathematical methods. It removes far more bugs and security issues than testing, and is necessary to deliver software of the highest quality&nbsp;💎.
+> A formal proof can establish that a function satisfies its specification for every input in the specified domain. Tests exercise particular inputs and also run the implementation with its actual dependencies.
 
 <!-- truncate -->
 

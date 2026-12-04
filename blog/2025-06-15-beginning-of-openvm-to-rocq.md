@@ -10,7 +10,7 @@ Here, we present our beginning work of translating part of the [OpenVM](https://
 
 :::success Work with us!
 
-With **formal verification** you can **guarantee** that your code is safe, given the specifications.
+A circuit proof can establish which outputs are possible for an input satisfying the constraints. The choice of constraints and the connection to the deployed circuit are part of the claim.
 
 **Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to discuss how to apply formal verification to your code!&nbsp;🛡️
 

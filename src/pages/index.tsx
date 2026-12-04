@@ -84,7 +84,9 @@ function HomepageHeader() {
 function RustValueExample() {
   return (
     <figure className={styles.specimen}>
-      <figcaption className={styles.sourceLabel}>Rocq</figcaption>
+      <figcaption className={styles.sourceLabel}>
+        Rocq · simplified Rust values (with <code>-impredicative-set</code>)
+      </figcaption>
       <pre className={styles.source}>
         <code>
           <i>Inductive</i> Value : <i>Set</i>{' '}<span className={styles.definitionSymbol}>:=</span>{'\n'}
@@ -107,10 +109,9 @@ function FieldGuide() {
             to help you prepare for increasingly sophisticated AI-assisted attacks.
           </p>
           <p className={styles.observation}>
-            Since 2021, we’ve focused on full formal verification and invested
-            heavily in interactive theorem proving, the most advanced form of
-            verification. We work with PhD specialists and proof engineers who
-            use Rocq and Lean.
+            Since 2021, we’ve invested in interactive theorem proving. We work
+            with PhD specialists and proof engineers who use Rocq and Lean to
+            check specific properties of critical software.
           </p>
         </div>
         <RustValueExample />

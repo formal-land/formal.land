@@ -43,6 +43,16 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   margin: 10px;
 }
 
+.button--warning {
+  --ifm-button-color: #17231f;
+}
+
+.markdown .button {
+  margin-inline: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
 @media (min-width: 1440px) {
   .container {
     max-width: 1700px;

@@ -166,7 +166,7 @@
 <li>cover a large part of the source language.</li>
 </ul>
 <p>In the case of Rust, we translate the code from the THIR intermediate representation, and can translate the code of the standard library of Rust (<code>alloc</code> and <code>core</code>, see this blog post <a href="https://formal.land/blog/2024/04/26/translation-core-alloc-crates">🦀 Translation of the Rust's core and alloc crates</a>).</p>
-<p>The goal is to provide a way to formally verify smart contracts on the Aleph Zero blockchain, which can be written either in Rust or now in Solidity. This is the strongest way to ensure that the code is correct and secure, as the verification is a mathematical proof checked by a computer expressing that the smart contract is secure for all possible inputs.</p>
+<p>The goal is to verify properties of Rust and Solidity contracts on Aleph Zero. For example, the <a href="milestone_1.html">Rust milestone</a> states which messages preserve the token supply in the ERC-20 model. Each proof depends on how the source language and its primitives are represented in Coq.</p>
 <div style="text-align: center; margin-top: 80px;">
   <img src="./logo.jpg" alt="Aleph Zero" width="300" />
 </div>
@@ -495,7 +495,7 @@ End Action.
 </code></pre>
 <p>and show that for any write message, the actions implied by the logs of the contract correspond to the effect of the write message on the contract's state.</p>
 <h4 id="approve-is-only-on-the-caller"><a class="header" href="#approve-is-only-on-the-caller">Approve is only on the caller</a></h4>
-<p>Our last verified specification says that we can only modify our own allowances using the function&amp;nbps;<code>approve</code>:</p>
+<p>Our last verified specification says that we can only modify our own allowances using the function <code>approve</code>:</p>
 <pre><code class="language-coq">Lemma approve_only_changes_owner_allowance
     (env : erc20.Env.t)
     (storage : erc20.Erc20.t)
@@ -706,7 +706,7 @@ with clarifications of ongoing work. - Report. <strong>Duration 4 weeks</strong>
 <p>We have written four blog posts explaining what we have done:</p>
 <ul>
 <li><a href="https://formal.land/blog/2024/03/08/improvements-rust-translation-part-2">Improvements in the Rust translation to Coq, part 2</a></li>
-<li><a href="https://formal.land/blog/3024/03/08/improvements-rust-translation-part-3">Improvements in the Rust translation to Coq, part 3</a></li>
+<li><a href="https://formal.land/blog/2024/03/22/improvements-rust-translation-part-3">Improvements in the Rust translation to Coq, part 3</a></li>
 <li><a href="https://formal.land/blog/2024/04/03/monadic-notation-for-rust-translation">Monadic notation for the Rust translation</a></li>
 <li><a href="https://formal.land/blog/2024/04/26/translation-core-alloc-crates">Translation of the Rust's core and alloc crates</a></li>
 </ul>
@@ -823,8 +823,8 @@ End Value.
 <p>For the next milestone, we will verify four additional Ink! smart contracts using <code>coq-of-rust</code>, and continue to improve our proof methodology.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="milestone-4---1"><a class="header" href="#milestone-4---1">Milestone 4 - 1</a></h1>
 <p>In this grant report we present our work about the tool <code>coq-of-solidity</code> to formally verify smart contracts written in Solidity with the Coq proof assistant.</p>
-<p>The idea of the tool is to automatically translate any smart contract written in Solidity to the proof system Coq. Then, in Coq, we can add a formal specification of the properties we want to verify and prove that they hold for all possible inputs given to the contract.</p>
-<p>That way we can bring more security to the code audits by ensuring that all possible input cases are covered.</p>
+<p>The tool translates the Solidity compiler’s Yul output for the operations we support. In Coq we can specify a property and prove it for every input covered by its hypotheses.</p>
+<p>At this milestone we used the compiler’s semantic tests to compare executions. The test results tell us which examples agree with our model. A proof about a particular contract is a further step.</p>
 <p>The <code>coq-of-solidity</code> tool is available on <a href="https://github.com/formal-land/solidity">https://github.com/formal-land/solidity</a> and is based on a fork of the Solidity compiler that generates Coq code instead of EVM bytecode. The code is open-source with a GPL-3 license for the translation from Solidity to Coq (as the code of the Solidity compiler is already with a GPL-3 license), and as MIT license for the Coq developments.</p>
 <p>In the past we worked on a similar tool <a href="https://gitlab.com/formal-land/coq-of-solidity">gitlab.com/formal-land/coq-of-solidity</a> but this project was stopped as getting too complex, and we decided to restart from scratch with a different approach.</p>
 <h2 id="blog-post"><a class="header" href="#blog-post">Blog post</a></h2>
@@ -870,7 +870,7 @@ End Value.
 </ol>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="milestone-4---2"><a class="header" href="#milestone-4---2">Milestone 4 - 2</a></h1>
 <p>In this grant report we present the second half of our work about building the tool <code>coq-of-solidity</code> to formally verify smart contract written in <a href="https://soliditylang.org/">Solidity</a> with the interactive theorem prover <a href="https://coq.inria.fr/">Coq</a>. In the first part of the grant, we build the tool to translate Solidity programs to Coq. In this second part, we work on the formal verification of the translated programs taking an <a href="https://github.com/ethereum/solidity/blob/develop/test/libsolidity/semanticTests/various/erc20.sol">ERC-20 smart contract</a> as an example.</p>
-<p>The tool <code>coq-of-solidity</code> represents an improvement compared to the existing formal verification tools for Solidity, as most of the existing tools rely on automated theorem provers. While these provers can facilitate the verification process, they are limited in the complexity of the properties they can verify. In contrast, with an interactive theorem prover, we can verify arbitrarily complex properties of smart contracts. One example is showing the backward compatibility for an upgrade of an existing contract. The only equivalent of our work that we know about is the project <a href="https://github.com/NethermindEth/Clear">Clear</a> which uses the interactive prover <a href="https://lean-lang.org/">Lean</a> instead of Coq.</p>
+<p>With <code>coq-of-solidity</code> we can guide a proof interactively when automatic tactics stop, for example by supplying an invariant or an intermediate lemma. <a href="https://github.com/NethermindEth/Clear">Clear</a> uses Lean for related work.</p>
 <p>The <code>coq-of-solidity</code> tool is available on <a href="https://github.com/formal-land/solidity">https://github.com/formal-land/solidity</a> and is based on a fork of the Solidity compiler that generates Coq code instead of EVM bytecode. The code is open-source with a GPL-3 license for the translation from Solidity to Coq (as the code of the Solidity compiler is already with a GPL-3 license), and as MIT license for the Coq developments (the specifications and the proofs).</p>
 <h2 id="deliverables"><a class="header" href="#deliverables">Deliverables</a></h2>
 <p>The code of the project is available at <a href="https://github.com/formal-land/solidity">https://github.com/formal-land/solidity</a> The relevant files are:</p>

@@ -17,14 +17,14 @@ When looking exclusively at [SCL_mulmuladdX_fullgen_b4.sol](https://github.com/g
 
 ## ✅ Formal verification
 
-Our verification is not complete as of today. You can find the current state of our work in the folder [https://github.com/formal-land/rocq-of-solidity/tree/develop/coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4](https://github.com/formal-land/rocq-of-solidity/tree/develop/coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4).
+At this milestone, the [proof script](https://github.com/formal-land/rocq-of-solidity/blob/9592173b6dc7a6685844d1dc16ff6a407da7baef/coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4/run.v) contains completed lemmas for individual operations. The enclosing routine still ends in `Admitted`.
 
-We have verified the following:
+The script covers the following parts of the calculation. Some steps occur inside the unfinished proof for the enclosing routine:
 
 - The addition operation `ecAddn2` is implemented as in the specification.
 - The doubling and negation operation `ecDblNeg` is implemented as in the specification, in an inlined manner.
-- The pre-computations of the sums of the possible combinations of points is correct.
-- The retrieval of the pre-computed sums from the current bits of the scalars is correct.
+- We worked through the precomputed combinations of points in the enclosing routine.
+- The lookup lemmas relate the scalar bits to a precomputed point. The bit-selection argument uses an admitted helper.
 
 We are currently blocked by the complexity of our representation for the library in Coq. We are verifying the Yul code after the optimization pass of the Solidity compiler. This pass adds complexity as many variable names disappear and are replaced by arbitrary locations in the memory. Keeping all the names would simplify keeping the verification effort aligned to the source code and expressing the invariants about data in the loops. So, verifying the code before the optimization passes is the a first improvement that we see. There are probably further improvements we could make, for example, on the reasoning principles of field arithmetic. There are a few dedicated Coq libraries for this problem that we need to investigate.
 
@@ -32,8 +32,8 @@ We are currently blocked by the complexity of our representation for the library
 
 We do our verification by:
 
-1. Translating the code to Coq using `coq-of-solidity`. More precisely, we use our script [coq/scripts/shallow_embed.py](/coq/scripts/shallow_embed.py) to generate a translation as a shallow embedding in Coq. In contrast to a deep embedding, a shallow embedding has a form that is simpler to reason about, as it more directly uses the features of the target language. From this step, we obtain the file [coq/contracts/scl/mulmuladdX_fullgen_b4/shallow.v](/coq/contracts/scl/mulmuladdX_fullgen_b4/shallow.v).
-2. Executing the contract step by step in a symbolic manner, to show it equivalent to a simpler and idiomatic Coq definition. This is done in the file [coq/contracts/scl/mulmuladdX_fullgen_b4/run.v](/coq/contracts/scl/mulmuladdX_fullgen_b4/run.v). Note that this is still a work in progress.
+1. Translating the code to Coq using `coq-of-solidity`. More precisely, we use our script [coq/scripts/shallow_embed.py](https://github.com/formal-land/rocq-of-solidity/blob/9592173b6dc7a6685844d1dc16ff6a407da7baef/coq/scripts/shallow_embed.py) to generate a translation as a shallow embedding in Coq. In contrast to a deep embedding, a shallow embedding has a form that is simpler to reason about, as it more directly uses the features of the target language. From this step, we obtain the file [coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4/shallow.v](https://github.com/formal-land/rocq-of-solidity/blob/9592173b6dc7a6685844d1dc16ff6a407da7baef/coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4/shallow.v).
+2. Executing the contract step by step in a symbolic manner, to show it equivalent to a simpler and idiomatic Coq definition. This is done in the file [coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4/run.v](https://github.com/formal-land/rocq-of-solidity/blob/9592173b6dc7a6685844d1dc16ff6a407da7baef/coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4/run.v). Note that this is still a work in progress.
 3. Showing that the idiomatic Coq version is equivalent to the canonical definition of the elliptic curve operations. This is a work that remains to be done, which will involve reasoning about the two loops implemented in the code, to find the most significant bits of the scalars and to perform the additions and doubling of the points bit by bit.
 
 ## 🔄 Reproduce

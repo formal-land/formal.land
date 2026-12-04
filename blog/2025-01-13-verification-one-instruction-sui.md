@@ -6,7 +6,7 @@ authors: []
 
 This is the last article of a series of blog post presenting our formal verification effort in [<img src="https://raw.githubusercontent.com/coq/rocq-prover.org/refs/heads/main/rocq-id/logos/SVG/icon-rocq-orange.svg" height="18px" />&nbsp;Rocq/Coq](https://rocq-prover.org/) to ensure the correctness of the type-checker of the [Move language](https://sui.io/move) for [Sui](https://sui.io/).
 
-Here we show how the formal proof works to check that the type-checker is correct on a particular instruction, for any possible initial states. The general idea is to symbolically execute the code step by step on the type-checker side, accumulating properties about the stack assuming the type-checker succeeds, and then to show that the interpreter will produce a stack of the expected type as a result.
+We follow one instruction, `CastU8`, starting from a well-typed stack. If the checker accepts it, the modeled interpreter can report an ordinary execution error, for example when an integer exceeds 255. If the step succeeds, the value it pushes has type `U8`.
 
 <!-- truncate -->
 
@@ -14,15 +14,9 @@ Previous post:
 
 - [🦀 Example of verification for the Move's checker of Sui](/blog/2024/11/14/sui-move-checker-abstract-stack)
 
-:::success Ask for the highest security!
+:::success Work with us
 
-When millions are at stake, bug bounties are not enough.
-
-How do you ensure your security audits are exhaustive?
-
-The best way to do this is to use **formal verification**.
-
-This is what we provide as a service. **Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to make sure your code is safe!&nbsp;🛡️
+**Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to discuss a property of your code.
 
 We cover **Rust**, **Solidity**, and **ZK systems**.
 
@@ -134,7 +128,7 @@ Lemma progress
   end.
 ```
 
-This lemma is in the file [proofs/move_bytecode_verifier/type_safety.v](https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/proofs/move_bytecode_verifier/type_safety.v). It compares the behavior of the type-checker and the interpreter when executing an instruction. If the type-checker succeeds, then the interpreter cannot return a panic. If the interpreter also succeeds, then the new state is well-typed according to the types returned by the type-checker.
+This lemma is in the file [proofs/move_bytecode_verifier/type_safety.v](https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/proofs/move_bytecode_verifier/type_safety.v). It compares the behavior of the type-checker and the interpreter when executing an instruction. If the type-checker succeeds, then the interpreter cannot return a panic. If the interpreter also succeeds, then the new state is well-typed according to the types returned by the type-checker.
 
 ## 🛡️ Proof time
 

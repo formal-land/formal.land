@@ -20,7 +20,7 @@ In this step, we take the analysis work that we have done for the previous miles
 We have written four blog posts explaining what we have done:
 
 - [Improvements in the Rust translation to Coq, part 2](https://formal.land/blog/2024/03/08/improvements-rust-translation-part-2)
-- [Improvements in the Rust translation to Coq, part 3](https://formal.land/blog/3024/03/08/improvements-rust-translation-part-3)
+- [Improvements in the Rust translation to Coq, part 3](https://formal.land/blog/2024/03/22/improvements-rust-translation-part-3)
 - [Monadic notation for the Rust translation](https://formal.land/blog/2024/04/03/monadic-notation-for-rust-translation)
 - [Translation of the Rust's core and alloc crates](https://formal.land/blog/2024/04/26/translation-core-alloc-crates)
 

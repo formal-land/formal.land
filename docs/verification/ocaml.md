@@ -1,9 +1,9 @@
 # 🐫 OCaml verification
 
-To *[formally verify](https://en.wikipedia.org/wiki/Formal_verification)* OCaml programs we are developing the translator [rocq-of-ocaml](https://github.com/formal-land/rocq-of-ocaml). It translates OCaml code to similar-looking code in the interactive proof assistant [Rocq](https://rocq-prover.org/). We are then expert in the Rocq system and can formally verify arbitrarily complex properties.
+To *[formally verify](https://en.wikipedia.org/wiki/Formal_verification)* OCaml programs we are developing the translator [rocq-of-ocaml](https://github.com/formal-land/rocq-of-ocaml). It translates OCaml code to similar-looking code in the interactive proof assistant [Rocq](https://rocq-prover.org/). In Rocq we state the property we want to check and prove it for the translated functions.
 
 :::info
-Our leading application is the project [Coq Tezos of OCaml](https://formal-land.gitlab.io/coq-tezos-of-ocaml/), where we are formally verifying a codebase of around 100,000 lines of OCaml for the crypto-currency [Tezos ꜩ](https://tezos.com/). To this day, we have written around 60,000 lines of Rocq code, and are verifying:
+Our leading application is the project [Coq Tezos of OCaml](https://formal-land.gitlab.io/coq-tezos-of-ocaml/), where we work on a protocol codebase of around 100,000 lines of OCaml for [Tezos ꜩ](https://tezos.com/). Our <a href="/reports/tezos/book/">milestone reports</a> describe proofs for selected functions, including work on:
 * the absence of internal errors,
 * the backward compatibility,
 * the preservation of the invariants,

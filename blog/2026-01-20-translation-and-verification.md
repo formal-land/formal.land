@@ -37,7 +37,7 @@ The specification language can be the programming language itself, with some "as
 
 For the proof, the system either handles it automatically (SMT/model checking), at the cost of loop approximations sometimes, or timeouts when it is too complicated. Or you can help the system manually (theorem prover). It gives more control and removes the "magic" part of the system. It enables the verification of the most complex properties like cryptographic maths. The drawback is that you need to learn and use those languages.
 
-At the end, you are 100% sure your code is correct for what you stated: you get a mathematical proof covering all possible entries. The correctness of what you state is up to the scope you consider (the more you verify, the better!) and the exhaustiveness of your specifications.
+A completed proof establishes the stated property for the inputs and executions its hypotheses cover. Applying it to running software also requires an accurate translation and appropriate assumptions about the environment.
 
 <figure>
   ![Diagram](2026-01-20/diagram.jpeg)

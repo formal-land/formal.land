@@ -6,17 +6,13 @@ authors: []
 
 In this blog post, we present what we do at Formal Land&nbsp;🌲, what tools and services we are developing to provide more security for our customers&nbsp;🦸. We believe that for critical applications such as blockchains (L1, L2, dApps) you should always **use the most advanced technologies to find bugs, otherwise bad actors will do** and overtake you in the never-ending race for security&nbsp;🏎️.
 
-**Formal verification** is one of the best techniques to ensure that your code is correct, as it **checks every possible input&nbsp;✨** of your program. For a long, formal verification was reserved for specific fields, such as the space industry&nbsp;🧑‍🚀. We are making this technology accessible for the blockchain industry and general programming thanks to tools and services we develop, like [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) and [coq-of-rust](https://github.com/formal-land/coq-of-rust).
+**Formal verification** can establish a specified property for every input satisfying its preconditions. For a long, formal verification was reserved for specific fields, such as the space industry&nbsp;🧑‍🚀. We are making this technology accessible for the blockchain industry and general programming thanks to tools and services we develop, like [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) and [coq-of-rust](https://github.com/formal-land/coq-of-rust).
 
 <!-- truncate -->
 
 :::success Get started
 
-To ensure your code is secure today, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
-
-Formal verification goes further than traditional audits to make 100% sure you cannot lose your funds. It can be integrated into your CI pipeline to make sure that every commit is correct without running a full audit again.
-
-We make bugs such as the [DAO hack](https://www.gemini.com/fr-fr/cryptopedia/the-dao-hack-makerdao) ($60 million stolen) virtually impossible to happen again.
+To discuss a property of your code, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
 
 :::
 
@@ -26,16 +22,16 @@ We make bugs such as the [DAO hack](https://www.gemini.com/fr-fr/cryptopedia/the
 
 ## Company
 
-We have existed for **three years**, focusing on formal verification for the web3 industry to validate software&nbsp;🛡️ where safety is of paramount importance. **Formal verification** is a technique to analyze the code of a program, which relies on making a **mathematical proof that the code is correct**, proof that is furthermore checked by a computer&nbsp;🤓 to make sure there are absolutely no missing cases! As programs are made of 0 and 1 and fully deterministic, obtaining perfect programs is something we can reach.
+We have existed for **three years**, focusing on verification for the Web3 industry. A checked proof tells us that the stated property follows from the model and its assumptions. Choosing a property that captures an actual failure mode is part of the work.
 
 We need to rely on a proof system. We exclusively use the [🐓&nbsp;Coq](https://coq.inria.fr/) proof system as it is both:
 
-- **🌌&nbsp;A generic proof system** We can represent any programming languages and security properties in Coq.
-- **💕&nbsp;A well known system** Coq is taught in many universities and has a large community of users, with complex software such as the C compiler [CompCert](https://en.wikipedia.org/wiki/CompCert) fully implemented and verified in it.
+- **🌌&nbsp;A generic proof system** We can define programming-language semantics and state security properties in the same logic.
+- **💕&nbsp;A well known system** Coq is taught in many universities and has a large community of users, with complex software such as the C compiler [CompCert](https://en.wikipedia.org/wiki/CompCert) using it to prove semantic preservation for compilation passes.
 
 We choose to verify **existing&nbsp;🗿** code rather than to develop new code written in a style simplifying formal verification. This is generally harder, but it is also more useful for many of our customers who have already written code and want to ensure it is correct without rewriting it. Verifying the existing code also enables the verification of the optimizations, which generally involve low-level operations that would be forbidden when rewriting the code in a formal verification language.
 
-We verify the actual **🌍&nbsp;implementation** of programs rather than a **🗺️&nbsp;model** of them. This is to capture all the implementation details, such as integer overflows or the use of specific data structures or libraries. We believe that a lot of bugs are hidden in the details (the devil is in the details), in addition to the high-level bugs of design. Verifying the implementation also helps to **follow code updates&nbsp;🪜** as we are able to say that we verified the code for a precise commit hash.
+We work from a specific revision of the implementation. For example, our translations make integer operations and calls to libraries explicit. When we apply a proof to the original code we rely on the translation, the semantics we gave those operations, and any assumptions about libraries.
 
 ## Tools
 
@@ -126,7 +122,7 @@ Last but not least, the tool [coq-of-solidity](https://github.com/formal-land/ro
 
 We support most of the Solidity instructions, passing 90% of tests of the Solidity compiler. We recently developed a new translation mode that can represent arbitrary Solidity code, or Yul written by hand, in a nice monad, even in case of complex control flow like nested loops with `break` and `continue` instructions and variable mutations. This is done thanks to our new effect inference engine in `coq-of-solidity` to always give a purely functional representation of imperative code.
 
-Compared to other formal analysis tools for Solidity, the strength is to be able to **verify arbitrary complex properties**. This is crucial for the verification of cryptographic operations (**elliptic curve** implementations, **zero-knowledge verifiers** linking the L1 to the L2s, ...) that are out of reach of standard verification tools. For example, we are currently verifying a [hand-optimized Yul implementation](https://github.com/get-smooth/crypto-lib/blob/main/src/elliptic/SCL_mulmuladdX_fullgen_b4.sol) of elliptic curve operations.
+Coq lets us use induction and arithmetic lemmas when reasoning about loops in cryptographic code. For example, we are currently verifying a [hand-optimized Yul implementation](https://github.com/get-smooth/crypto-lib/blob/main/src/elliptic/SCL_mulmuladdX_fullgen_b4.sol) of elliptic curve operations.
 
 ## Conclusion
 

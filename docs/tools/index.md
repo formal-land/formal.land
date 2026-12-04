@@ -3,9 +3,9 @@ id: index
 title: Tools
 ---
 
-We develop open-source tools to translate programs from various languages to the [Rocq](https://rocq-prover.org/) proof assistant, enabling full formal verification of your code without risks of errors in the translation.
+We develop open-source tools to translate programs from various languages to the [Rocq](https://rocq-prover.org/) proof assistant, where we can specify their behavior and prove properties of the translated code. A result about the original program also depends on the accuracy of the translation.
 
-Thanks to the use of _interactive theorem proving_, we can verify arbitrary security properties, including:
+Properties we can express in an interactive theorem prover include:
 
 - High-level properties (determinism, access control, etc.)
 - Complex maths (cryptography, etc.)
@@ -43,7 +43,7 @@ Thanks to the use of _interactive theorem proving_, we can verify arbitrary secu
 
 ## 🐫 rocq-of-ocaml
 
-[**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) transpiles OCaml programs to Rocq. It was originally developed for the Tezos blockchain and has been used to verify over 100,000 lines of OCaml code. It supports advanced features like functors, first-class modules, and GADTs.
+[**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) transpiles OCaml programs to Rocq. We developed it to translate the Tezos protocol and prove properties of selected protocol functions. The <a href="/reports/tezos/book/">milestone reports</a> describe the scope of those proofs. It supports advanced features like functors, first-class modules, and GADTs.
 
 **Funded by:** French Government and [Tezos Foundation](https://tezos.foundation/)
 

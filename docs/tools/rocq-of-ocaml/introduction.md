@@ -13,13 +13,13 @@ This project was funded by the French Government&nbsp;🇫🇷 and the [Tezos Fo
 
 [**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) is a **formal verification** tool with **interactive theorem proving&nbsp;💫** for the **[🐫&nbsp;OCaml](https://ocaml.org/) programming language**.
 
-[**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) is a transpiler from the OCaml programming language to the [🐓&nbsp;Rocq](https://rocq-prover.org/) proof language. It allows **formal verification** on OCaml programs. We developed it for the [Tezos](https://tezos.com/) crypto-currency, verifying more that 100K lines of OCaml code in [Coq Tezos of OCaml&nbsp;💫](https://formal-land.gitlab.io/coq-tezos-of-ocaml/). The sources are on [Github](https://github.com/formal-land/rocq-of-ocaml).
+[**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) is a transpiler from the OCaml programming language to the [🐓&nbsp;Rocq](https://rocq-prover.org/) proof language. It allows **formal verification** on OCaml programs. We developed it for the [Tezos](https://tezos.com/) crypto-currency, translating the protocol and proving properties of selected modules in [Coq Tezos of OCaml&nbsp;💫](https://formal-land.gitlab.io/coq-tezos-of-ocaml/). The <a href="/reports/tezos/book/">milestone reports</a> distinguish completed proofs from assumptions. The sources are on [Github](https://github.com/formal-land/rocq-of-ocaml).
 
-`rocq-of-ocaml` generates idiomatic and human readable Rocq code. Technically speaking, this is a [shallow embedding](https://cstheory.stackexchange.com/questions/1370/shallow-versus-deep-embeddings) of OCaml into Rocq. We supports the purely functional parts of OCaml, including advanced features such as functors, first-class modules, and GADTs. Side-effects in an OCaml program can be translated when represented by a monad.
+`rocq-of-ocaml` generates idiomatic and human readable Rocq code. Technically speaking, this is a [shallow embedding](https://cstheory.stackexchange.com/questions/1370/shallow-versus-deep-embeddings) of OCaml into Rocq. We support the purely functional parts of OCaml, including advanced features such as functors, first-class modules, and GADTs. Side-effects in an OCaml program can be translated when represented by a monad.
 
 :::tip Services
 
-We apply `rocq-of-ocaml` to **formally verify your 🐫&nbsp;OCaml programs**. Formal verification with interactive theorem provers provides the highest level of security so it would be a big miss not to use it. This is the only way to ensure full protection even against state-level actors&nbsp;🦸.
+We use `rocq-of-ocaml` to prove properties of OCaml components. For example, we can check that a decoder recovers the value written by its encoder for all values satisfying a type invariant.
 
 <Link
   className="button button--secondary button--lg custom-not-underlined"
@@ -63,7 +63,7 @@ Fixpoint sum (tree : tree int) : int :=
   end.
 ```
 
-We map the algebraic datatype `tree` to an equivalent inductive type `tree` in Rocq. With the `Arguments` command, we ask Rocq to be able to infer the type parameter `a`, as it is done in OCaml. We translate the recursive function `sum` using the command `Fixpoint` of Rocq. Here, we represent the `int` type of OCaml by `Z` in Rocq, but this can be parametrized.
+We map the algebraic datatype `tree` to an equivalent inductive type `tree` in Rocq. With the `Arguments` command, we ask Rocq to be able to infer the type parameter `a`, as it is done in OCaml. We translate the recursive function `sum` using the command `Fixpoint` of Rocq. Here the translation represents OCaml integers by unbounded integers (`Z`). To apply a result about this sum to machine integers, we must account for overflow or prove that the additions stay in range.
 
 ## Workflow
 
@@ -85,7 +85,7 @@ We can import to Rocq the OCaml programs which are either purely functional or w
 
 We compile OCaml projects by pluging into the [LSP](https://microsoft.github.io/language-server-protocol/) of OCaml [Merlin](https://github.com/ocaml/merlin). This means that if you are using Merlin then you can run `rocq-of-ocaml` with no additional configurations.
 
-We do not do special treatments for the termination of fixpoints. If needed, you can disable termination checks using the Rocq's flag [Guard Checking](https://rocq-prover.org/doc/master/refman/proof-engine/vernacular-commands.html#rocq:flag.Guard-Checking). We erase the type parameters for the [GADTs](https://ocaml.org/manual/gadts.html). This makes sure that the type definitions are accepted, but can make the pattern matchings incomplete. In this case we offer the possibility to introduce dynamic casts guided by annotations in the OCaml code. We did not find a way to nicely represent GADTs in Rocq yet. We think that this is hard because the dependent pattern matching works well on type indicies which are values, but does not with types.
+We do not do special treatments for the termination of fixpoints. If needed, you can disable termination checks using the Rocq's flag [Guard Checking](https://rocq-prover.org/doc/master/refman/proof-engine/vernacular-commands.html#rocq:flag.Guard-Checking). Proofs using such a definition trust its termination. We erase the type parameters for the [GADTs](https://ocaml.org/manual/gadts.html). This makes sure that the type definitions are accepted, but can make the pattern matchings incomplete. In this case we offer the possibility to introduce dynamic casts guided by annotations in the OCaml code. We did not find a way to nicely represent GADTs in Rocq yet. We think that this is hard because the dependent pattern matching works well on type indicies which are values, but does not with types.
 
 We support modules, module types, functors and first-class modules. For OCaml modules, we generate either Rocq modules or polymorphic records depending on the case. We generate axioms for `.mli` files to help formalizations, but importing `.mli` files should not be necessary for a project to compile in Rocq.
 

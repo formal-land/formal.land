@@ -11,21 +11,11 @@ This project was funded by the [Ethereum Foundation](https://ethereum.foundation
 
 :::
 
-Our Rust analyzer [**rocq-of-rust**](https://github.com/formal-land/rocq-of-rust) provides:
-
-- The **highest level of security&nbsp;🛡️** for your Rust programs by **checking all possible user inputs&nbsp;🔍** (formal verification).
-- A verification of **any kinds of security properties&nbsp;👮** (interactive prover).
-- **Reusable proofs&nbsp;🔁** you can re-run as the code evolves, eliminating the need of costly manual code audits.
-
-This is better than testing that might miss some edge cases. In fact, **we always find all the bugs!**[^1]
-
-[^1]: What does this mean? We assume given a formal specification of the code that mathematically describes what is supposed to be a bug and what is supposed to be a feature. From the there, the [Rocq](https://rocq-prover.org/) proof system that we use can check that the code is correct with respect to this specification for all possible user inputs. The result is a mathematical proof checked by the computer. Almost any programs can be verified except the proof checker itself, as it would be a paradox. See [this paper](https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf) to see how Rocq was used to make the only C compiler without bugs (well, except on the non formally verified parts).
+[**rocq-of-rust**](https://github.com/formal-land/rocq-of-rust) translates Rust code into Rocq. We write a specification for the function we want to check, then prove that its translation satisfies the specification. A proof covers every input allowed by its hypotheses. Applying it to the Rust program also relies on the translator, the Rust semantics in Rocq, and any assumptions about dependencies.
 
 :::tip Service
 
-We apply `rocq-of-rust` to **formally verify your Rust programs**, writing the specifications and proofs of correctness. See [our project for Sui](/blog/2024/08/19/verification-move-sui-type-checker-1) as a reference.
-
-This is the **highest level of security&nbsp;💫** and this is **accessible now**. This is the strongest way to protect your code even against state-level attackers&nbsp;🦸 since this is maths-backed, like encryption protects your data.
+For an example, see [how we specified Revm’s `CALLDATASIZE` instruction](/blog/2026/02/23/revm-formal-specification-report#walkthrough-the-calldatasize-instruction). The report records which instruction proofs we finished and which obligations remain open.
 
 <Link
   className="button button--secondary button--lg custom-not-underlined"
@@ -38,7 +28,7 @@ This is the **highest level of security&nbsp;💫** and this is **accessible now
 
 ## How it works
 
-It converts Rust programs to the [🐓&nbsp;Rocq](https://rocq-prover.org/) proof system. You access the source on [GitHub](https://github.com/formal-land/rocq-of-rust). `rocq-of-rust` generates a [shallow embedding](https://cstheory.stackexchange.com/questions/1370/shallow-versus-deep-embeddings) of Rust into Rocq. We run the translation from the [THIR](https://rustc-dev-guide.rust-lang.org/thir.html) level of the Rust compiler. The generated Rocq code is more verbose than the source Rust as we explicit all the low-level details, such as the sequencing of effects or the implicit borrowing/dereferencing.
+It converts Rust programs to the [🐓&nbsp;Rocq](https://rocq-prover.org/) proof system. You access the source on [GitHub](https://github.com/formal-land/rocq-of-rust). `rocq-of-rust` represents the Rust syntax explicitly in Rocq. We run the translation from the [THIR](https://rustc-dev-guide.rust-lang.org/thir.html) level of the Rust compiler. The generated Rocq code is more verbose than the source Rust as we explicit all the low-level details, such as the sequencing of effects or the implicit borrowing/dereferencing.
 
 ## Example
 
@@ -70,7 +60,7 @@ Definition limit (ε : list Value.t) (τ : list Ty.t) (α : list Value.t) : M :=
   end.
 ```
 
-We can see that the generated code if more verbose. The good news is that a large subset of Rust can be translated, including most of the standard library (`alloc` and `core`). The difficulty is in reasoning about such translated code. We work hard to develop automations and strategies to make this process easier.
+The generated code is more verbose. The good news is that a large subset of Rust can be translated, including most of the standard library (`alloc` and `core`). The difficulty is in reasoning about such translated code. We work hard to develop automations and strategies to make this process easier.
 
 ## Getting started
 
@@ -108,7 +98,7 @@ To formally verify a Rust project using `rocq-of-rust` we work as follows:
 1. translate the Rust code to Rocq using `rocq-of-rust`
 2. define the memory of the program (how the values will be allocated)
 3. write simulation functions for each function of the Rust code, to give a simpler and more functional definition of the code
-4. verify that these simulations are equivalent to the source code
+4. prove that these simulations are equivalent to the translated functions
 5. prove properties over these simulations
 
 As some of the work is very verbose and repetitive, such as the definition of the simulation functions, but thankfully generative AI tools such as [Github Copilot](https://github.com/features/copilot) are better and better at code generation.

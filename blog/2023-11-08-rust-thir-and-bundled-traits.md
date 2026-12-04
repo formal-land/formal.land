@@ -4,7 +4,7 @@ tags: [coq-of-rust, Rust, Coq, trait, THIR, HIR]
 author: Guillaume Claret
 ---
 
-We continued our work on [coq-of-rust](https://github.com/formal-land/coq-of-rust), a tool to formally verify [Rust](https://www.rust-lang.org/) programs using the proof system [Coq&nbsp;🐓](https://coq.inria.fr/). This tool translates Rust programs to an equivalent Coq program, which can then be verified using Coq's proof assistant. It opens the door to building mathematically proven bug-free Rust programs.
+We continued our work on [coq-of-rust](https://github.com/formal-land/coq-of-rust), a tool to formally verify [Rust](https://www.rust-lang.org/) programs using the proof system [Coq&nbsp;🐓](https://coq.inria.fr/). This tool represents Rust programs in Coq, where we can state and prove properties of the translated functions.
 
 We present two main improvements we made to `coq-of-rust`:
 

@@ -418,7 +418,7 @@ and show that for any write message, the actions implied by the logs of the cont
 
 #### Approve is only on the caller
 
-Our last verified specification says that we can only modify our own allowances using the function&nbps;`approve`:
+Our last verified specification says that we can only modify our own allowances using the function&nbsp;`approve`:
 
 ```coq
 Lemma approve_only_changes_owner_allowance

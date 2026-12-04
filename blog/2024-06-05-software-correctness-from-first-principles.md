@@ -4,7 +4,7 @@ tags: [formal verification, software correctness, first principles, example, Pyt
 authors: []
 ---
 
-**Formal verification** is a technique to verify the **absence of bugs** in a program by reasoning from **first principles**. Instead of testing a program on examples, what covers a finite number of cases, formal verification checks **all possible cases**. It does so by going back to the **definition of programming languages**, showing why the whole code is correct given how each individual keyword behaves.
+Here we reason from the semantics of a short Python function. The function scans a list. Can it ever return a value smaller than one of the elements it has seen?
 
 We will present this idea in detail and illustrate how it works for a very simple example.
 
@@ -17,9 +17,9 @@ We typically use formal verification for critical applications, where either:
 - life is at stake, like in the case of trains, airplanes, medical devices, or
 - money is at stake, like in the case of financial applications.
 
-With formal verification, in theory, **we can guarantee that the software will never fail**, as we can check **all possible cases** for a given property. A property can be that no non-admin users can read sensitive data, or that a program never fails with uncaught exceptions. For that to be truly the case, we need to verify the whole software stack for all the relevant properties.
+A proof might establish that only administrators can read a field, or that a parser handles every input without an uncaught exception. In each case we have to say how we model the execution environment and exactly which behavior the proof covers.
 
-In this research paper [Finding and Understanding Bugs in C Compilers](https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf), no bugs were found in the middle-end of the formally verified [CompCert](https://en.wikipedia.org/wiki/CompCert) C compiler, while the other C compilers (GCC, LLVM, ...) all contained subtle bugs. This illustrates that formal verification can be an effective way to make complex software with zero bugs!
+In this research paper [Finding and Understanding Bugs in C Compilers](https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf), no bugs were found in the middle-end of the formally verified [CompCert](https://en.wikipedia.org/wiki/CompCert) C compiler, while the other C compilers (GCC, LLVM, ...) all contained subtle bugs. The finding concerns the verified compiler passes exercised in that study.
 
 ## Definition of programming languages
 
@@ -128,7 +128,7 @@ with `m` being equal to the first item of the list. Then:
     1. In the first case, `m` stays the same, so it is still larger or equal to all the elements of the list except the last one, as well as larger or equal to the last one according to this last&nbsp;`if` statement.
     2. In the second case, `m` is updated to `x`, which is the last element of the list and a greater value than the original&nbsp;`m`. Then it means that `m` is still larger or equal to all the elements of the list except the last one, being larger that the original&nbsp;`m`, and larger or equal to the last one as it is in fact equals to the last one.
 
-We have now closed our induction proof and verified that our property is true for all possible lists of integers! The reasoning above is rather verbose but should actually correspond to the intuition of most programmers when reading this code.
+We have now closed our induction proof and verified that our property is true for every nonempty list of integers. The reasoning above is rather verbose but should actually correspond to the intuition of most programmers when reading this code.
 
 In practice, with formal verification, the reasoning above is done in a proof assistance such as [Coq](https://coq.inria.fr/) to help making sure that we did not forget any case, and automatically solve simple cases for us. Having a proof written in a proof language like Coq also allows us to re-run it to check that it is still valid after a change in the code, and allows third-party persons to check it without reading all the details.
 
@@ -138,7 +138,7 @@ An additional property that we did not verify is:
 
 ```python
 forall (l : list[int]),
-    exists (index : int),
+    len(l) > 0 ⇒ exists (index : int),
         0 ≤ index < len(l) and
         l[index] = my_max(l)
 ```
@@ -153,6 +153,6 @@ If you want to go into more details for the formal verification of Python progra
 
 ## Conclusion
 
-We have presented here the idea of **formal verification**, a technique to verify the absence of bugs in a program by reasoning from **first principles**. We have illustrated this idea for a simple Python example, showing how we can verify that a function computing the maximum of a list is correct **for all possible lists of integers**.
+For every nonempty list of integers, our argument shows that the result bounds every element. Showing that the result is itself an element is a second obligation. Together those two properties characterize the maximum.
 
 We will continue with more blog posts explaining what we can do with formal verification and why it matters. Feel free to share this post and to tell us what subjects you want to see covered!

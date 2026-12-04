@@ -4,20 +4,17 @@ tags: [formal verification, Coq, Solidity, Yul]
 authors: []
 ---
 
-In this blog post we explain how we specify and formally verify a whole [ERC-20 smart contract](https://github.com/ethereum/solidity,/blob/develop/test/libsolidity/semanticTests/various/erc20.sol) using our tool [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity), which translates [Solidity](https://soliditylang.org/) code to the proof assistant [Coq&nbsp;🐓](https://coq.inria.fr/).
+In this blog post we explain how we specify and formally verify a whole [ERC-20 smart contract](https://github.com/ethereum/solidity/blob/develop/test/libsolidity/semanticTests/various/erc20.sol) using our tool [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity), which translates [Solidity](https://soliditylang.org/) code to the proof assistant [Coq&nbsp;🐓](https://coq.inria.fr/).
 
-The proofs are still tedious for now, as there are around 1,000 lines of proofs for 100 lines of Solidity. We plan to automate this work as much as possible in the subsequent iterations of the tool. One good thing about the interactive theorem prover Coq is that we know we can never be stuck, so we can always make progress in our proof techniques and verify complex properties even if it takes time&nbsp;✨.
+The proofs are still tedious for now, as there are around 1,000 lines of proofs for 100 lines of Solidity. We plan to automate this work as much as possible in the subsequent iterations of the tool.
 
-Formal verification with an interactive proof assistant is the strongest way to verify programs since:
-
-- it covers all possible inputs and program states,
-- it checks any kind of properties.
+The equivalence proof covers the storage operations and revert behavior in our specification. We abstract away events and the payload of a revert.
 
 <!-- truncate -->
 
 :::success Get started
 
-To audit your smart contracts and make sure they contain no bugs, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land).
+To discuss which contract properties we can verify, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land).
 
 We refund our work if we missed a high/critical severity bug.
 

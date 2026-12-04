@@ -5,7 +5,7 @@ title: rocq-of-llzk
 
 :::info
 
-This is a tool to translate the [LLZK](https://github.com/Veridise/llzk-lib) universal zero-knowledge circuit language to the [Rocq](https://rocq-prover.org/) formal verification language, to be used together with our [🌱&nbsp;Garden](https://github.com/formal-land/garden) framework to formally verify the security of such circuits.
+This is a tool to translate the [LLZK](https://github.com/Veridise/llzk-lib) zero-knowledge circuit language to the [Rocq](https://rocq-prover.org/) formal verification language, to be used together with our [🌱&nbsp;Garden](https://github.com/formal-land/garden) framework to prove properties of circuits within the supported subset of LLZK.
 
 :::
 

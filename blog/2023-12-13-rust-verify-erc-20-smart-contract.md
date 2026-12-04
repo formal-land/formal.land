@@ -4,7 +4,7 @@ tags: [Aleph-Zero, coq-of-rust, Rust, Coq, ERC-20, ink!]
 authors: []
 ---
 
-Our tool [coq-of-rust](https://github.com/formal-land/coq-of-rust) enables formal verification of [🦀&nbsp;Rust](https://www.rust-lang.org/) code to make sure that a program has no bugs given a precise specification. We work by translating Rust programs to the general proof system [🐓&nbsp;Coq](https://coq.inria.fr/).
+Our tool [coq-of-rust](https://github.com/formal-land/coq-of-rust) translates 🦀&nbsp;Rust code into Coq. There we can specify what a function should do and prove that its translation satisfies the specification.
 
 Here, we show how we formally verify an [ERC-20 smart contract](https://github.com/use-ink/ink/blob/master/integration-tests/public/erc20/lib.rs) written in Rust for the [Aleph Zero](https://alephzero.org/) blockchain. [ERC-20](https://en.wikipedia.org/wiki/Ethereum#ERC20) smart contracts are used to create new kinds of tokens in an existing blockchain. Examples are stable coins such as the [💲USDT](https://tether.to/).
 
@@ -12,7 +12,7 @@ Here, we show how we formally verify an [ERC-20 smart contract](https://github.c
 
 :::tip Purchase
 
-To formally verify your Rust codebase and improve the security of your application, email us at&nbsp;[&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)! Formal verification is the only way to prevent all bugs by exploring all possible executions of your program.
+To formally verify your Rust codebase and improve the security of your application, email us at&nbsp;[&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!
 
 :::
 

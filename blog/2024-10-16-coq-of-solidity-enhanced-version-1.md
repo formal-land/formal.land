@@ -4,7 +4,7 @@ tags: [Solidity, monad, effects, Yul, loops, mutations]
 authors: []
 ---
 
-We present improvements we made to our tool [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) to formally verify [Solidity](https://soliditylang.org/) smart contracts for any advanced properties, relying on the proof assistant [🐓&nbsp;Coq](https://coq.inria.fr/). The idea is to be able to prove the **full absence of bugs&nbsp;✨** in **very complex contracts**, like L1 verifiers for **zero-knowledge L2s&nbsp;🕵️**, or contracts with **very large amounts of money&nbsp;💰** (in the billions).
+We present improvements we made to our tool [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) to formally verify [Solidity](https://soliditylang.org/) smart contracts against specifications of their behavior, relying on the proof assistant [🐓&nbsp;Coq](https://coq.inria.fr/). One target is the contract on L1 that checks a zero-knowledge proof from an L2. A specification must say exactly which proofs the contract should accept.
 
 In this blog post, we present how we developed an effect inference mechanism to translate optimized [Yul](https://docs.soliditylang.org/en/latest/yul.html) code combining variable mutations and control flow with loops and nested premature returns (`break`, `continue`, and `leave`) to a clean&nbsp;🧼 purely functional representation in the proof system Coq.
 
@@ -18,11 +18,7 @@ We will be talking about this work at the [Encode London Conference](https://lu.
 
 :::success Get started
 
-To ensure your code is secure today, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
-
-Formal verification goes further than traditional audits to make 100% sure you cannot lose your funds. It can be integrated into your CI pipeline to make sure that every commit is correct without running a full audit again.
-
-We make bugs such as the [DAO hack](https://www.gemini.com/fr-fr/cryptopedia/the-dao-hack-makerdao) ($60 million stolen) virtually impossible to happen again.
+To discuss a property of your code, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
 
 :::
 

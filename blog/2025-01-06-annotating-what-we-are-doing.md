@@ -10,15 +10,9 @@ According to many publications about using generative AI to help formal verifica
 
 <!-- truncate -->
 
-:::success Ask for the highest security!
+:::success Work with us
 
-How do you ensure your security audits are exhaustive?
-
-When millions are at stake, bug bounties are not enough.
-
-The only way to do this is to use **formal verification** to _prove_ your code is correct.
-
-This is what we provide as a service. **Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to ensure your code is safe!&nbsp;🚀
+**Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to discuss a property of your code.
 
 We cover **Rust**, **Solidity**, and soon **zk circuits**.
 

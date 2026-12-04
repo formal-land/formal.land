@@ -4,9 +4,9 @@ tags: [coq-of-hs, Haskell, Coq, translation]
 authors: []
 ---
 
-We present an experiment [coq-of-hs](https://github.com/formal-land/coq-of-hs-experiment) that we have made on the translation of [Haskell](https://www.haskell.org/) programs to the proof system [Coq&nbsp;🐓](https://coq.inria.fr/). The goal is to formally verify Haskell programs to make them totally bug-free.
+We present an experiment [coq-of-hs](https://github.com/formal-land/coq-of-hs-experiment) that we have made on the translation of [Haskell](https://www.haskell.org/) programs to the proof system [Coq&nbsp;🐓](https://coq.inria.fr/). The goal is to use the translation to prove properties of Haskell functions.
 
-Indeed, even with the use of a strict type system, there can still be bugs for properties that cannot be expressed with types. An example of such a property is the backward compatibility of an API endpoint for the new release of a web service when there has been code refactoring. Only formal verification can cover all execution cases and kinds of properties.
+Indeed, even with the use of a strict type system, there can still be bugs for properties that cannot be expressed with types. An example of such a property is the backward compatibility of an API endpoint for the new release of a web service when there has been code refactoring. A compatibility proof would need to specify which requests and responses the endpoint must preserve.
 
 The code of the tool is at: [github.com/formal-land/coq-of-hs-experiment](https://github.com/formal-land/coq-of-hs-experiment) (AGPL license)
 

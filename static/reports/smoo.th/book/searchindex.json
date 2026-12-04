@@ -22,7 +22,7 @@
           "title": 1
         },
         "2": {
-          "body": 102,
+          "body": 119,
           "breadcrumbs": 3,
           "title": 2
         },
@@ -61,13 +61,13 @@
           "title": "📚 Library"
         },
         "2": {
-          "body": "Our verification is not complete as of today. You can find the current state of our work in the folder https://github.com/formal-land/rocq-of-solidity/tree/develop/coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4 . We have verified the following: The addition operation ecAddn2 is implemented as in the specification. The doubling and negation operation ecDblNeg is implemented as in the specification, in an inlined manner. The pre-computations of the sums of the possible combinations of points is correct. The retrieval of the pre-computed sums from the current bits of the scalars is correct. We are currently blocked by the complexity of our representation for the library in Coq. We are verifying the Yul code after the optimization pass of the Solidity compiler. This pass adds complexity as many variable names disappear and are replaced by arbitrary locations in the memory. Keeping all the names would simplify keeping the verification effort aligned to the source code and expressing the invariants about data in the loops. So, verifying the code before the optimization passes is the a first improvement that we see. There are probably further improvements we could make, for example, on the reasoning principles of field arithmetic. There are a few dedicated Coq libraries for this problem that we need to investigate.",
+          "body": "At this milestone, the proof script contains completed lemmas for individual operations. The enclosing routine still ends in Admitted. The script covers the following parts of the calculation. Some steps occur inside the unfinished proof for the enclosing routine: The addition operation ecAddn2 is implemented as in the specification. The doubling and negation operation ecDblNeg is implemented as in the specification, in an inlined manner. We worked through the precomputed combinations of points in the enclosing routine. The lookup lemmas relate the scalar bits to a precomputed point. The bit-selection argument uses an admitted helper. We are currently blocked by the complexity of our representation for the library in Coq. We are verifying the Yul code after the optimization pass of the Solidity compiler. This pass adds complexity as many variable names disappear and are replaced by arbitrary locations in the memory. Keeping all the names would simplify keeping the verification effort aligned to the source code and expressing the invariants about data in the loops. So, verifying the code before the optimization passes is the a first improvement that we see. There are probably further improvements we could make, for example, on the reasoning principles of field arithmetic. There are a few dedicated Coq libraries for this problem that we need to investigate.",
           "breadcrumbs": "Report » ✅ Formal verification",
           "id": "2",
           "title": "✅ Formal verification"
         },
         "3": {
-          "body": "We do our verification by: Translating the code to Coq using coq-of-solidity. More precisely, we use our script coq/scripts/shallow_embed.py to generate a translation as a shallow embedding in Coq. In contrast to a deep embedding, a shallow embedding has a form that is simpler to reason about, as it more directly uses the features of the target language. From this step, we obtain the file coq/contracts/scl/mulmuladdX_fullgen_b4/shallow.v . Executing the contract step by step in a symbolic manner, to show it equivalent to a simpler and idiomatic Coq definition. This is done in the file coq/contracts/scl/mulmuladdX_fullgen_b4/run.v . Note that this is still a work in progress. Showing that the idiomatic Coq version is equivalent to the canonical definition of the elliptic curve operations. This is a work that remains to be done, which will involve reasoning about the two loops implemented in the code, to find the most significant bits of the scalars and to perform the additions and doubling of the points bit by bit.",
+          "body": "We do our verification by: Translating the code to Coq using coq-of-solidity. More precisely, we use our script coq/scripts/shallow_embed.py to generate a translation as a shallow embedding in Coq. In contrast to a deep embedding, a shallow embedding has a form that is simpler to reason about, as it more directly uses the features of the target language. From this step, we obtain the file coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4/shallow.v . Executing the contract step by step in a symbolic manner, to show it equivalent to a simpler and idiomatic Coq definition. This is done in the file coq/CoqOfSolidity/contracts/scl/mulmuladdX_fullgen_b4/run.v . Note that this is still a work in progress. Showing that the idiomatic Coq version is equivalent to the canonical definition of the elliptic curve operations. This is a work that remains to be done, which will involve reasoning about the two loops implemented in the code, to find the most significant bits of the scalars and to perform the additions and doubling of the points bit by bit.",
           "breadcrumbs": "Report » 🧭 How",
           "id": "3",
           "title": "🧭 How"
@@ -162,7 +162,23 @@
                 }
               },
               "df": 0,
-              "docs": {}
+              "docs": {},
+              "m": {
+                "df": 0,
+                "docs": {},
+                "i": {
+                  "df": 0,
+                  "docs": {},
+                  "t": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.4142135623730951
+                      }
+                    }
+                  }
+                }
+              }
             },
             "df": 0,
             "docs": {},
@@ -273,6 +289,34 @@
               },
               "df": 0,
               "docs": {},
+              "g": {
+                "df": 0,
+                "docs": {},
+                "u": {
+                  "df": 0,
+                  "docs": {},
+                  "m": {
+                    "df": 0,
+                    "docs": {},
+                    "e": {
+                      "df": 0,
+                      "docs": {},
+                      "n": {
+                        "df": 0,
+                        "docs": {},
+                        "t": {
+                          "df": 1,
+                          "docs": {
+                            "2": {
+                              "tf": 1.0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "i": {
                 "df": 0,
                 "docs": {},
@@ -468,7 +512,7 @@
                     "tf": 1.0
                   },
                   "2": {
-                    "tf": 1.0
+                    "tf": 1.4142135623730951
                   },
                   "3": {
                     "tf": 1.7320508075688772
@@ -553,6 +597,26 @@
             "a": {
               "df": 0,
               "docs": {},
+              "l": {
+                "c": {
+                  "df": 0,
+                  "docs": {},
+                  "u": {
+                    "df": 0,
+                    "docs": {},
+                    "l": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.0
+                        }
+                      }
+                    }
+                  }
+                },
+                "df": 0,
+                "docs": {}
+              },
               "n": {
                 "df": 0,
                 "docs": {},
@@ -745,18 +809,6 @@
                         }
                       }
                     }
-                  },
-                  "u": {
-                    "df": 0,
-                    "docs": {},
-                    "t": {
-                      "df": 1,
-                      "docs": {
-                        "2": {
-                          "tf": 1.4142135623730951
-                        }
-                      }
-                    }
                   }
                 }
               },
@@ -830,7 +882,19 @@
                       }
                     },
                     "df": 0,
-                    "docs": {}
+                    "docs": {},
+                    "i": {
+                      "df": 0,
+                      "docs": {},
+                      "n": {
+                        "df": 1,
+                        "docs": {
+                          "2": {
+                            "tf": 1.0
+                          }
+                        }
+                      }
+                    }
                   },
                   "df": 0,
                   "docs": {},
@@ -876,137 +940,197 @@
                     "o": {
                       "df": 0,
                       "docs": {},
-                      "n": {
+                      "q": {
                         "df": 0,
                         "docs": {},
-                        "t": {
+                        "o": {
                           "df": 0,
                           "docs": {},
-                          "r": {
-                            "a": {
-                              "c": {
+                          "f": {
+                            "df": 0,
+                            "docs": {},
+                            "s": {
+                              "df": 0,
+                              "docs": {},
+                              "o": {
                                 "df": 0,
                                 "docs": {},
-                                "t": {
+                                "l": {
                                   "df": 0,
                                   "docs": {},
-                                  "s": {
-                                    "/": {
+                                  "i": {
+                                    "d": {
                                       "df": 0,
                                       "docs": {},
-                                      "s": {
-                                        "c": {
+                                      "i": {
+                                        "df": 0,
+                                        "docs": {},
+                                        "t": {
                                           "df": 0,
                                           "docs": {},
-                                          "l": {
+                                          "y": {
                                             "/": {
-                                              "df": 0,
-                                              "docs": {},
-                                              "m": {
+                                              "c": {
                                                 "df": 0,
                                                 "docs": {},
-                                                "u": {
+                                                "o": {
                                                   "df": 0,
                                                   "docs": {},
-                                                  "l": {
+                                                  "n": {
                                                     "df": 0,
                                                     "docs": {},
-                                                    "m": {
+                                                    "t": {
                                                       "df": 0,
                                                       "docs": {},
-                                                      "u": {
-                                                        "df": 0,
-                                                        "docs": {},
-                                                        "l": {
-                                                          "a": {
-                                                            "d": {
-                                                              "d": {
-                                                                "df": 0,
-                                                                "docs": {},
-                                                                "x": {
-                                                                  "_": {
-                                                                    "df": 0,
-                                                                    "docs": {},
-                                                                    "f": {
+                                                      "r": {
+                                                        "a": {
+                                                          "c": {
+                                                            "df": 0,
+                                                            "docs": {},
+                                                            "t": {
+                                                              "df": 0,
+                                                              "docs": {},
+                                                              "s": {
+                                                                "/": {
+                                                                  "df": 0,
+                                                                  "docs": {},
+                                                                  "s": {
+                                                                    "c": {
                                                                       "df": 0,
                                                                       "docs": {},
-                                                                      "u": {
-                                                                        "df": 0,
-                                                                        "docs": {},
-                                                                        "l": {
+                                                                      "l": {
+                                                                        "/": {
                                                                           "df": 0,
                                                                           "docs": {},
-                                                                          "l": {
+                                                                          "m": {
                                                                             "df": 0,
                                                                             "docs": {},
-                                                                            "g": {
+                                                                            "u": {
                                                                               "df": 0,
                                                                               "docs": {},
-                                                                              "e": {
+                                                                              "l": {
                                                                                 "df": 0,
                                                                                 "docs": {},
-                                                                                "n": {
-                                                                                  "_": {
-                                                                                    "b": {
-                                                                                      "4": {
-                                                                                        "/": {
-                                                                                          "df": 0,
-                                                                                          "docs": {},
-                                                                                          "r": {
+                                                                                "m": {
+                                                                                  "df": 0,
+                                                                                  "docs": {},
+                                                                                  "u": {
+                                                                                    "df": 0,
+                                                                                    "docs": {},
+                                                                                    "l": {
+                                                                                      "a": {
+                                                                                        "d": {
+                                                                                          "d": {
                                                                                             "df": 0,
                                                                                             "docs": {},
-                                                                                            "u": {
-                                                                                              "df": 0,
-                                                                                              "docs": {},
-                                                                                              "n": {
-                                                                                                ".": {
-                                                                                                  "df": 0,
-                                                                                                  "docs": {},
-                                                                                                  "v": {
-                                                                                                    "df": 1,
-                                                                                                    "docs": {
-                                                                                                      "3": {
-                                                                                                        "tf": 1.0
-                                                                                                      }
-                                                                                                    }
-                                                                                                  }
-                                                                                                },
-                                                                                                "df": 0,
-                                                                                                "docs": {}
-                                                                                              }
-                                                                                            }
-                                                                                          },
-                                                                                          "s": {
-                                                                                            "df": 0,
-                                                                                            "docs": {},
-                                                                                            "h": {
-                                                                                              "a": {
+                                                                                            "x": {
+                                                                                              "_": {
                                                                                                 "df": 0,
                                                                                                 "docs": {},
-                                                                                                "l": {
+                                                                                                "f": {
                                                                                                   "df": 0,
                                                                                                   "docs": {},
-                                                                                                  "l": {
+                                                                                                  "u": {
                                                                                                     "df": 0,
                                                                                                     "docs": {},
-                                                                                                    "o": {
+                                                                                                    "l": {
                                                                                                       "df": 0,
                                                                                                       "docs": {},
-                                                                                                      "w": {
-                                                                                                        ".": {
+                                                                                                      "l": {
+                                                                                                        "df": 0,
+                                                                                                        "docs": {},
+                                                                                                        "g": {
                                                                                                           "df": 0,
                                                                                                           "docs": {},
-                                                                                                          "v": {
-                                                                                                            "df": 1,
-                                                                                                            "docs": {
-                                                                                                              "3": {
-                                                                                                                "tf": 1.0
-                                                                                                              }
+                                                                                                          "e": {
+                                                                                                            "df": 0,
+                                                                                                            "docs": {},
+                                                                                                            "n": {
+                                                                                                              "_": {
+                                                                                                                "b": {
+                                                                                                                  "4": {
+                                                                                                                    "/": {
+                                                                                                                      "df": 0,
+                                                                                                                      "docs": {},
+                                                                                                                      "r": {
+                                                                                                                        "df": 0,
+                                                                                                                        "docs": {},
+                                                                                                                        "u": {
+                                                                                                                          "df": 0,
+                                                                                                                          "docs": {},
+                                                                                                                          "n": {
+                                                                                                                            ".": {
+                                                                                                                              "df": 0,
+                                                                                                                              "docs": {},
+                                                                                                                              "v": {
+                                                                                                                                "df": 1,
+                                                                                                                                "docs": {
+                                                                                                                                  "3": {
+                                                                                                                                    "tf": 1.0
+                                                                                                                                  }
+                                                                                                                                }
+                                                                                                                              }
+                                                                                                                            },
+                                                                                                                            "df": 0,
+                                                                                                                            "docs": {}
+                                                                                                                          }
+                                                                                                                        }
+                                                                                                                      },
+                                                                                                                      "s": {
+                                                                                                                        "df": 0,
+                                                                                                                        "docs": {},
+                                                                                                                        "h": {
+                                                                                                                          "a": {
+                                                                                                                            "df": 0,
+                                                                                                                            "docs": {},
+                                                                                                                            "l": {
+                                                                                                                              "df": 0,
+                                                                                                                              "docs": {},
+                                                                                                                              "l": {
+                                                                                                                                "df": 0,
+                                                                                                                                "docs": {},
+                                                                                                                                "o": {
+                                                                                                                                  "df": 0,
+                                                                                                                                  "docs": {},
+                                                                                                                                  "w": {
+                                                                                                                                    ".": {
+                                                                                                                                      "df": 0,
+                                                                                                                                      "docs": {},
+                                                                                                                                      "v": {
+                                                                                                                                        "df": 1,
+                                                                                                                                        "docs": {
+                                                                                                                                          "3": {
+                                                                                                                                            "tf": 1.0
+                                                                                                                                          }
+                                                                                                                                        }
+                                                                                                                                      }
+                                                                                                                                    },
+                                                                                                                                    "df": 0,
+                                                                                                                                    "docs": {}
+                                                                                                                                  }
+                                                                                                                                }
+                                                                                                                              }
+                                                                                                                            }
+                                                                                                                          },
+                                                                                                                          "df": 0,
+                                                                                                                          "docs": {}
+                                                                                                                        }
+                                                                                                                      }
+                                                                                                                    },
+                                                                                                                    "df": 0,
+                                                                                                                    "docs": {}
+                                                                                                                  },
+                                                                                                                  "df": 0,
+                                                                                                                  "docs": {}
+                                                                                                                },
+                                                                                                                "df": 0,
+                                                                                                                "docs": {}
+                                                                                                              },
+                                                                                                              "df": 0,
+                                                                                                              "docs": {}
                                                                                                             }
                                                                                                           }
-                                                                                                        },
-                                                                                                        "df": 0,
-                                                                                                        "docs": {}
+                                                                                                        }
                                                                                                       }
                                                                                                     }
                                                                                                   }
@@ -1015,64 +1139,60 @@
                                                                                               "df": 0,
                                                                                               "docs": {}
                                                                                             }
-                                                                                          }
+                                                                                          },
+                                                                                          "df": 0,
+                                                                                          "docs": {}
                                                                                         },
                                                                                         "df": 0,
                                                                                         "docs": {}
                                                                                       },
                                                                                       "df": 0,
                                                                                       "docs": {}
-                                                                                    },
-                                                                                    "df": 0,
-                                                                                    "docs": {}
-                                                                                  },
-                                                                                  "df": 0,
-                                                                                  "docs": {}
+                                                                                    }
+                                                                                  }
                                                                                 }
                                                                               }
                                                                             }
                                                                           }
-                                                                        }
+                                                                        },
+                                                                        "df": 0,
+                                                                        "docs": {}
                                                                       }
-                                                                    }
-                                                                  },
-                                                                  "df": 0,
-                                                                  "docs": {}
-                                                                }
-                                                              },
-                                                              "df": 0,
-                                                              "docs": {}
-                                                            },
-                                                            "df": 0,
-                                                            "docs": {}
+                                                                    },
+                                                                    "df": 0,
+                                                                    "docs": {}
+                                                                  }
+                                                                },
+                                                                "df": 0,
+                                                                "docs": {}
+                                                              }
+                                                            }
                                                           },
                                                           "df": 0,
                                                           "docs": {}
-                                                        }
+                                                        },
+                                                        "df": 0,
+                                                        "docs": {}
                                                       }
                                                     }
                                                   }
                                                 }
-                                              }
+                                              },
+                                              "df": 0,
+                                              "docs": {}
                                             },
                                             "df": 0,
                                             "docs": {}
                                           }
-                                        },
-                                        "df": 0,
-                                        "docs": {}
+                                        }
                                       }
                                     },
                                     "df": 0,
                                     "docs": {}
                                   }
                                 }
-                              },
-                              "df": 0,
-                              "docs": {}
-                            },
-                            "df": 0,
-                            "docs": {}
+                              }
+                            }
                           }
                         }
                       }
@@ -1229,27 +1349,19 @@
                   }
                 }
               },
-              "r": {
+              "v": {
                 "df": 0,
                 "docs": {},
-                "r": {
+                "e": {
                   "df": 0,
                   "docs": {},
-                  "e": {
-                    "c": {
-                      "df": 0,
-                      "docs": {},
-                      "t": {
-                        "df": 1,
-                        "docs": {
-                          "2": {
-                            "tf": 1.4142135623730951
-                          }
-                        }
+                  "r": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.0
                       }
-                    },
-                    "df": 0,
-                    "docs": {}
+                    }
                   }
                 }
               }
@@ -1321,7 +1433,7 @@
                         "df": 1,
                         "docs": {
                           "2": {
-                            "tf": 1.7320508075688772
+                            "tf": 1.0
                           }
                         }
                       }
@@ -1686,6 +1798,34 @@
               "docs": {}
             },
             "n": {
+              "c": {
+                "df": 0,
+                "docs": {},
+                "l": {
+                  "df": 0,
+                  "docs": {},
+                  "o": {
+                    "df": 0,
+                    "docs": {},
+                    "s": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.7320508075688772
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "d": {
+                "df": 1,
+                "docs": {
+                  "2": {
+                    "tf": 1.0
+                  }
+                }
+              },
               "df": 0,
               "docs": {},
               "h": {
@@ -1903,11 +2043,8 @@
               },
               "n": {
                 "d": {
-                  "df": 2,
+                  "df": 1,
                   "docs": {
-                    "2": {
-                      "tf": 1.0
-                    },
                     "3": {
                       "tf": 1.0
                     }
@@ -1947,11 +2084,8 @@
                     "df": 0,
                     "docs": {},
                     "r": {
-                      "df": 2,
+                      "df": 1,
                       "docs": {
-                        "2": {
-                          "tf": 1.0
-                        },
                         "4": {
                           "tf": 1.0
                         }
@@ -2136,6 +2270,26 @@
             "e": {
               "df": 0,
               "docs": {},
+              "l": {
+                "df": 0,
+                "docs": {},
+                "p": {
+                  "df": 0,
+                  "docs": {},
+                  "e": {
+                    "df": 0,
+                    "docs": {},
+                    "r": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.0
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "s": {
                 "df": 0,
                 "docs": {},
@@ -2327,71 +2481,7 @@
                             }
                           },
                           "df": 0,
-                          "docs": {},
-                          "g": {
-                            "df": 0,
-                            "docs": {},
-                            "i": {
-                              "df": 0,
-                              "docs": {},
-                              "t": {
-                                "df": 0,
-                                "docs": {},
-                                "h": {
-                                  "df": 0,
-                                  "docs": {},
-                                  "u": {
-                                    "b": {
-                                      ".": {
-                                        "c": {
-                                          "df": 0,
-                                          "docs": {},
-                                          "o": {
-                                            "df": 0,
-                                            "docs": {},
-                                            "m": {
-                                              "/": {
-                                                "df": 0,
-                                                "docs": {},
-                                                "f": {
-                                                  "df": 0,
-                                                  "docs": {},
-                                                  "o": {
-                                                    "df": 0,
-                                                    "docs": {},
-                                                    "r": {
-                                                      "df": 0,
-                                                      "docs": {},
-                                                      "m": {
-                                                        "df": 1,
-                                                        "docs": {
-                                                          "2": {
-                                                            "tf": 1.0
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              },
-                                              "df": 0,
-                                              "docs": {}
-                                            }
-                                          }
-                                        },
-                                        "df": 0,
-                                        "docs": {}
-                                      },
-                                      "df": 0,
-                                      "docs": {}
-                                    },
-                                    "df": 0,
-                                    "docs": {}
-                                  }
-                                }
-                              }
-                            }
-                          }
+                          "docs": {}
                         },
                         "df": 0,
                         "docs": {}
@@ -2496,6 +2586,34 @@
               }
             },
             "n": {
+              "d": {
+                "df": 0,
+                "docs": {},
+                "i": {
+                  "df": 0,
+                  "docs": {},
+                  "v": {
+                    "df": 0,
+                    "docs": {},
+                    "i": {
+                      "d": {
+                        "df": 0,
+                        "docs": {},
+                        "u": {
+                          "df": 1,
+                          "docs": {
+                            "2": {
+                              "tf": 1.0
+                            }
+                          }
+                        }
+                      },
+                      "df": 0,
+                      "docs": {}
+                    }
+                  }
+                }
+              },
               "df": 0,
               "docs": {},
               "f": {
@@ -2537,6 +2655,18 @@
               "s": {
                 "df": 0,
                 "docs": {},
+                "i": {
+                  "d": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.0
+                      }
+                    }
+                  },
+                  "df": 0,
+                  "docs": {}
+                },
                 "t": {
                   "a": {
                     "df": 0,
@@ -2661,30 +2791,6 @@
               "df": 0,
               "docs": {},
               "n": {
-                "d": {
-                  "/": {
-                    "c": {
-                      "df": 0,
-                      "docs": {},
-                      "o": {
-                        "df": 0,
-                        "docs": {},
-                        "q": {
-                          "df": 1,
-                          "docs": {
-                            "2": {
-                              "tf": 1.0
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "df": 0,
-                    "docs": {}
-                  },
-                  "df": 0,
-                  "docs": {}
-                },
                 "df": 0,
                 "docs": {},
                 "g": {
@@ -2714,6 +2820,26 @@
             },
             "df": 0,
             "docs": {},
+            "e": {
+              "df": 0,
+              "docs": {},
+              "m": {
+                "df": 0,
+                "docs": {},
+                "m": {
+                  "a": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.4142135623730951
+                      }
+                    }
+                  },
+                  "df": 0,
+                  "docs": {}
+                }
+              }
+            },
             "i": {
               "b": {
                 "df": 0,
@@ -2787,6 +2913,18 @@
                   "docs": {
                     "1": {
                       "tf": 1.0
+                    }
+                  },
+                  "u": {
+                    "df": 0,
+                    "docs": {},
+                    "p": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.0
+                        }
+                      }
                     }
                   }
                 },
@@ -2896,6 +3034,34 @@
             "i": {
               "df": 0,
               "docs": {},
+              "l": {
+                "df": 0,
+                "docs": {},
+                "e": {
+                  "df": 0,
+                  "docs": {},
+                  "s": {
+                    "df": 0,
+                    "docs": {},
+                    "t": {
+                      "df": 0,
+                      "docs": {},
+                      "o": {
+                        "df": 0,
+                        "docs": {},
+                        "n": {
+                          "df": 1,
+                          "docs": {
+                            "2": {
+                              "tf": 1.0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "n": {
                 "df": 0,
                 "docs": {},
@@ -3073,6 +3239,26 @@
                 "docs": {}
               }
             },
+            "c": {
+              "c": {
+                "df": 0,
+                "docs": {},
+                "u": {
+                  "df": 0,
+                  "docs": {},
+                  "r": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.0
+                      }
+                    }
+                  }
+                }
+              },
+              "df": 0,
+              "docs": {}
+            },
             "df": 0,
             "docs": {},
             "n": {
@@ -3096,7 +3282,7 @@
                       "tf": 1.4142135623730951
                     },
                     "2": {
-                      "tf": 1.4142135623730951
+                      "tf": 1.7320508075688772
                     },
                     "3": {
                       "tf": 1.0
@@ -3161,6 +3347,18 @@
             "a": {
               "df": 0,
               "docs": {},
+              "r": {
+                "df": 0,
+                "docs": {},
+                "t": {
+                  "df": 1,
+                  "docs": {
+                    "2": {
+                      "tf": 1.0
+                    }
+                  }
+                }
+              },
               "s": {
                 "df": 0,
                 "docs": {},
@@ -3217,7 +3415,7 @@
                     "df": 2,
                     "docs": {
                       "2": {
-                        "tf": 1.0
+                        "tf": 1.4142135623730951
                       },
                       "3": {
                         "tf": 1.0
@@ -3229,26 +3427,6 @@
               "s": {
                 "df": 0,
                 "docs": {},
-                "s": {
-                  "df": 0,
-                  "docs": {},
-                  "i": {
-                    "b": {
-                      "df": 0,
-                      "docs": {},
-                      "l": {
-                        "df": 1,
-                        "docs": {
-                          "2": {
-                            "tf": 1.0
-                          }
-                        }
-                      }
-                    },
-                    "df": 0,
-                    "docs": {}
-                  }
-                },
                 "t": {
                   "df": 1,
                   "docs": {
@@ -3277,14 +3455,34 @@
                         }
                       }
                     }
+                  },
+                  "o": {
+                    "df": 0,
+                    "docs": {},
+                    "m": {
+                      "df": 0,
+                      "docs": {},
+                      "p": {
+                        "df": 0,
+                        "docs": {},
+                        "u": {
+                          "df": 0,
+                          "docs": {},
+                          "t": {
+                            "df": 1,
+                            "docs": {
+                              "2": {
+                                "tf": 1.4142135623730951
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
                   }
                 },
-                "df": 1,
-                "docs": {
-                  "2": {
-                    "tf": 1.4142135623730951
-                  }
-                }
+                "df": 0,
+                "docs": {}
               },
               "i": {
                 "df": 0,
@@ -3381,8 +3579,11 @@
                   "df": 0,
                   "docs": {},
                   "f": {
-                    "df": 1,
+                    "df": 2,
                     "docs": {
+                      "2": {
+                        "tf": 1.4142135623730951
+                      },
                       "4": {
                         "tf": 1.4142135623730951
                       }
@@ -3480,6 +3681,22 @@
                 "4": {
                   "tf": 1.0
                 }
+              },
+              "l": {
+                "a": {
+                  "df": 0,
+                  "docs": {},
+                  "t": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.0
+                      }
+                    }
+                  }
+                },
+                "df": 0,
+                "docs": {}
               },
               "m": {
                 "a": {
@@ -3587,25 +3804,25 @@
                     "docs": {}
                   }
                 }
-              },
-              "t": {
+              }
+            },
+            "o": {
+              "df": 0,
+              "docs": {},
+              "u": {
                 "df": 0,
                 "docs": {},
-                "r": {
+                "t": {
                   "df": 0,
                   "docs": {},
                   "i": {
                     "df": 0,
                     "docs": {},
-                    "e": {
-                      "df": 0,
-                      "docs": {},
-                      "v": {
-                        "df": 1,
-                        "docs": {
-                          "2": {
-                            "tf": 1.0
-                          }
+                    "n": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.7320508075688772
                         }
                       }
                     }
@@ -3802,8 +4019,11 @@
                     "df": 0,
                     "docs": {},
                     "t": {
-                      "df": 1,
+                      "df": 2,
                       "docs": {
+                        "2": {
+                          "tf": 1.4142135623730951
+                        },
                         "3": {
                           "tf": 1.0
                         }
@@ -3920,6 +4140,26 @@
                   "2": {
                     "tf": 1.0
                   }
+                }
+              },
+              "l": {
+                "df": 0,
+                "docs": {},
+                "e": {
+                  "c": {
+                    "df": 0,
+                    "docs": {},
+                    "t": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.0
+                        }
+                      }
+                    }
+                  },
+                  "df": 0,
+                  "docs": {}
                 }
               }
             },
@@ -4170,278 +4410,6 @@
                               }
                             }
                           },
-                          "/": {
-                            "df": 0,
-                            "docs": {},
-                            "t": {
-                              "df": 0,
-                              "docs": {},
-                              "r": {
-                                "df": 0,
-                                "docs": {},
-                                "e": {
-                                  "df": 0,
-                                  "docs": {},
-                                  "e": {
-                                    "/": {
-                                      "d": {
-                                        "df": 0,
-                                        "docs": {},
-                                        "e": {
-                                          "df": 0,
-                                          "docs": {},
-                                          "v": {
-                                            "df": 0,
-                                            "docs": {},
-                                            "e": {
-                                              "df": 0,
-                                              "docs": {},
-                                              "l": {
-                                                "df": 0,
-                                                "docs": {},
-                                                "o": {
-                                                  "df": 0,
-                                                  "docs": {},
-                                                  "p": {
-                                                    "/": {
-                                                      "c": {
-                                                        "df": 0,
-                                                        "docs": {},
-                                                        "o": {
-                                                          "df": 0,
-                                                          "docs": {},
-                                                          "q": {
-                                                            "/": {
-                                                              "c": {
-                                                                "df": 0,
-                                                                "docs": {},
-                                                                "o": {
-                                                                  "df": 0,
-                                                                  "docs": {},
-                                                                  "q": {
-                                                                    "df": 0,
-                                                                    "docs": {},
-                                                                    "o": {
-                                                                      "df": 0,
-                                                                      "docs": {},
-                                                                      "f": {
-                                                                        "df": 0,
-                                                                        "docs": {},
-                                                                        "s": {
-                                                                          "df": 0,
-                                                                          "docs": {},
-                                                                          "o": {
-                                                                            "df": 0,
-                                                                            "docs": {},
-                                                                            "l": {
-                                                                              "df": 0,
-                                                                              "docs": {},
-                                                                              "i": {
-                                                                                "d": {
-                                                                                  "df": 0,
-                                                                                  "docs": {},
-                                                                                  "i": {
-                                                                                    "df": 0,
-                                                                                    "docs": {},
-                                                                                    "t": {
-                                                                                      "df": 0,
-                                                                                      "docs": {},
-                                                                                      "y": {
-                                                                                        "/": {
-                                                                                          "c": {
-                                                                                            "df": 0,
-                                                                                            "docs": {},
-                                                                                            "o": {
-                                                                                              "df": 0,
-                                                                                              "docs": {},
-                                                                                              "n": {
-                                                                                                "df": 0,
-                                                                                                "docs": {},
-                                                                                                "t": {
-                                                                                                  "df": 0,
-                                                                                                  "docs": {},
-                                                                                                  "r": {
-                                                                                                    "a": {
-                                                                                                      "c": {
-                                                                                                        "df": 0,
-                                                                                                        "docs": {},
-                                                                                                        "t": {
-                                                                                                          "df": 0,
-                                                                                                          "docs": {},
-                                                                                                          "s": {
-                                                                                                            "/": {
-                                                                                                              "df": 0,
-                                                                                                              "docs": {},
-                                                                                                              "s": {
-                                                                                                                "c": {
-                                                                                                                  "df": 0,
-                                                                                                                  "docs": {},
-                                                                                                                  "l": {
-                                                                                                                    "/": {
-                                                                                                                      "df": 0,
-                                                                                                                      "docs": {},
-                                                                                                                      "m": {
-                                                                                                                        "df": 0,
-                                                                                                                        "docs": {},
-                                                                                                                        "u": {
-                                                                                                                          "df": 0,
-                                                                                                                          "docs": {},
-                                                                                                                          "l": {
-                                                                                                                            "df": 0,
-                                                                                                                            "docs": {},
-                                                                                                                            "m": {
-                                                                                                                              "df": 0,
-                                                                                                                              "docs": {},
-                                                                                                                              "u": {
-                                                                                                                                "df": 0,
-                                                                                                                                "docs": {},
-                                                                                                                                "l": {
-                                                                                                                                  "a": {
-                                                                                                                                    "d": {
-                                                                                                                                      "d": {
-                                                                                                                                        "df": 0,
-                                                                                                                                        "docs": {},
-                                                                                                                                        "x": {
-                                                                                                                                          "_": {
-                                                                                                                                            "df": 0,
-                                                                                                                                            "docs": {},
-                                                                                                                                            "f": {
-                                                                                                                                              "df": 0,
-                                                                                                                                              "docs": {},
-                                                                                                                                              "u": {
-                                                                                                                                                "df": 0,
-                                                                                                                                                "docs": {},
-                                                                                                                                                "l": {
-                                                                                                                                                  "df": 0,
-                                                                                                                                                  "docs": {},
-                                                                                                                                                  "l": {
-                                                                                                                                                    "df": 0,
-                                                                                                                                                    "docs": {},
-                                                                                                                                                    "g": {
-                                                                                                                                                      "df": 0,
-                                                                                                                                                      "docs": {},
-                                                                                                                                                      "e": {
-                                                                                                                                                        "df": 0,
-                                                                                                                                                        "docs": {},
-                                                                                                                                                        "n": {
-                                                                                                                                                          "_": {
-                                                                                                                                                            "b": {
-                                                                                                                                                              "4": {
-                                                                                                                                                                "df": 1,
-                                                                                                                                                                "docs": {
-                                                                                                                                                                  "2": {
-                                                                                                                                                                    "tf": 1.0
-                                                                                                                                                                  }
-                                                                                                                                                                }
-                                                                                                                                                              },
-                                                                                                                                                              "df": 0,
-                                                                                                                                                              "docs": {}
-                                                                                                                                                            },
-                                                                                                                                                            "df": 0,
-                                                                                                                                                            "docs": {}
-                                                                                                                                                          },
-                                                                                                                                                          "df": 0,
-                                                                                                                                                          "docs": {}
-                                                                                                                                                        }
-                                                                                                                                                      }
-                                                                                                                                                    }
-                                                                                                                                                  }
-                                                                                                                                                }
-                                                                                                                                              }
-                                                                                                                                            }
-                                                                                                                                          },
-                                                                                                                                          "df": 0,
-                                                                                                                                          "docs": {}
-                                                                                                                                        }
-                                                                                                                                      },
-                                                                                                                                      "df": 0,
-                                                                                                                                      "docs": {}
-                                                                                                                                    },
-                                                                                                                                    "df": 0,
-                                                                                                                                    "docs": {}
-                                                                                                                                  },
-                                                                                                                                  "df": 0,
-                                                                                                                                  "docs": {}
-                                                                                                                                }
-                                                                                                                              }
-                                                                                                                            }
-                                                                                                                          }
-                                                                                                                        }
-                                                                                                                      }
-                                                                                                                    },
-                                                                                                                    "df": 0,
-                                                                                                                    "docs": {}
-                                                                                                                  }
-                                                                                                                },
-                                                                                                                "df": 0,
-                                                                                                                "docs": {}
-                                                                                                              }
-                                                                                                            },
-                                                                                                            "df": 0,
-                                                                                                            "docs": {}
-                                                                                                          }
-                                                                                                        }
-                                                                                                      },
-                                                                                                      "df": 0,
-                                                                                                      "docs": {}
-                                                                                                    },
-                                                                                                    "df": 0,
-                                                                                                    "docs": {}
-                                                                                                  }
-                                                                                                }
-                                                                                              }
-                                                                                            }
-                                                                                          },
-                                                                                          "df": 0,
-                                                                                          "docs": {}
-                                                                                        },
-                                                                                        "df": 0,
-                                                                                        "docs": {}
-                                                                                      }
-                                                                                    }
-                                                                                  }
-                                                                                },
-                                                                                "df": 0,
-                                                                                "docs": {}
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              },
-                                                              "df": 0,
-                                                              "docs": {}
-                                                            },
-                                                            "df": 0,
-                                                            "docs": {}
-                                                          }
-                                                        }
-                                                      },
-                                                      "df": 0,
-                                                      "docs": {}
-                                                    },
-                                                    "df": 0,
-                                                    "docs": {}
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "df": 0,
-                                      "docs": {}
-                                    },
-                                    "df": 0,
-                                    "docs": {}
-                                  }
-                                }
-                              }
-                            }
-                          },
                           "df": 0,
                           "docs": {}
                         }
@@ -4513,30 +4481,17 @@
               }
             },
             "t": {
-              "a": {
-                "df": 0,
-                "docs": {},
-                "t": {
-                  "df": 0,
-                  "docs": {},
-                  "e": {
-                    "df": 1,
-                    "docs": {
-                      "2": {
-                        "tf": 1.0
-                      }
-                    }
-                  }
-                }
-              },
               "df": 0,
               "docs": {},
               "e": {
                 "df": 0,
                 "docs": {},
                 "p": {
-                  "df": 1,
+                  "df": 2,
                   "docs": {
+                    "2": {
+                      "tf": 1.0
+                    },
                     "3": {
                       "tf": 1.7320508075688772
                     }
@@ -4550,24 +4505,15 @@
                   "df": 0,
                   "docs": {},
                   "l": {
-                    "df": 1,
+                    "df": 2,
                     "docs": {
+                      "2": {
+                        "tf": 1.0
+                      },
                       "3": {
                         "tf": 1.0
                       }
                     }
-                  }
-                }
-              }
-            },
-            "u": {
-              "df": 0,
-              "docs": {},
-              "m": {
-                "df": 1,
-                "docs": {
-                  "2": {
-                    "tf": 1.4142135623730951
                   }
                 }
               }
@@ -4656,25 +4602,33 @@
             },
             "df": 0,
             "docs": {},
-            "o": {
-              "d": {
-                "a": {
+            "h": {
+              "df": 0,
+              "docs": {},
+              "r": {
+                "df": 0,
+                "docs": {},
+                "o": {
                   "df": 0,
                   "docs": {},
-                  "y": {
-                    "df": 1,
-                    "docs": {
-                      "2": {
-                        "tf": 1.0
+                  "u": {
+                    "df": 0,
+                    "docs": {},
+                    "g": {
+                      "df": 0,
+                      "docs": {},
+                      "h": {
+                        "df": 1,
+                        "docs": {
+                          "2": {
+                            "tf": 1.0
+                          }
+                        }
                       }
                     }
                   }
-                },
-                "df": 0,
-                "docs": {}
-              },
-              "df": 0,
-              "docs": {}
+                }
+              }
             },
             "r": {
               "a": {
@@ -4727,6 +4681,34 @@
             "n": {
               "df": 0,
               "docs": {},
+              "f": {
+                "df": 0,
+                "docs": {},
+                "i": {
+                  "df": 0,
+                  "docs": {},
+                  "n": {
+                    "df": 0,
+                    "docs": {},
+                    "i": {
+                      "df": 0,
+                      "docs": {},
+                      "s": {
+                        "df": 0,
+                        "docs": {},
+                        "h": {
+                          "df": 1,
+                          "docs": {
+                            "2": {
+                              "tf": 1.0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "o": {
                 "df": 0,
                 "docs": {},
@@ -4753,9 +4735,12 @@
               }
             },
             "s": {
-              "df": 2,
+              "df": 3,
               "docs": {
                 "1": {
+                  "tf": 1.0
+                },
+                "2": {
                   "tf": 1.0
                 },
                 "3": {
@@ -4808,7 +4793,7 @@
                     "df": 3,
                     "docs": {
                       "2": {
-                        "tf": 1.7320508075688772
+                        "tf": 1.4142135623730951
                       },
                       "3": {
                         "tf": 1.0
@@ -4821,7 +4806,7 @@
                       "df": 1,
                       "docs": {
                         "2": {
-                          "tf": 1.7320508075688772
+                          "tf": 1.4142135623730951
                         }
                       }
                     }
@@ -4994,7 +4979,23 @@
                 }
               },
               "df": 0,
-              "docs": {}
+              "docs": {},
+              "m": {
+                "df": 0,
+                "docs": {},
+                "i": {
+                  "df": 0,
+                  "docs": {},
+                  "t": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.4142135623730951
+                      }
+                    }
+                  }
+                }
+              }
             },
             "df": 0,
             "docs": {},
@@ -5105,6 +5106,34 @@
               },
               "df": 0,
               "docs": {},
+              "g": {
+                "df": 0,
+                "docs": {},
+                "u": {
+                  "df": 0,
+                  "docs": {},
+                  "m": {
+                    "df": 0,
+                    "docs": {},
+                    "e": {
+                      "df": 0,
+                      "docs": {},
+                      "n": {
+                        "df": 0,
+                        "docs": {},
+                        "t": {
+                          "df": 1,
+                          "docs": {
+                            "2": {
+                              "tf": 1.0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "i": {
                 "df": 0,
                 "docs": {},
@@ -5300,7 +5329,7 @@
                     "tf": 1.0
                   },
                   "2": {
-                    "tf": 1.0
+                    "tf": 1.4142135623730951
                   },
                   "3": {
                     "tf": 1.7320508075688772
@@ -5385,6 +5414,26 @@
             "a": {
               "df": 0,
               "docs": {},
+              "l": {
+                "c": {
+                  "df": 0,
+                  "docs": {},
+                  "u": {
+                    "df": 0,
+                    "docs": {},
+                    "l": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.0
+                        }
+                      }
+                    }
+                  }
+                },
+                "df": 0,
+                "docs": {}
+              },
               "n": {
                 "df": 0,
                 "docs": {},
@@ -5577,18 +5626,6 @@
                         }
                       }
                     }
-                  },
-                  "u": {
-                    "df": 0,
-                    "docs": {},
-                    "t": {
-                      "df": 1,
-                      "docs": {
-                        "2": {
-                          "tf": 1.4142135623730951
-                        }
-                      }
-                    }
                   }
                 }
               },
@@ -5662,7 +5699,19 @@
                       }
                     },
                     "df": 0,
-                    "docs": {}
+                    "docs": {},
+                    "i": {
+                      "df": 0,
+                      "docs": {},
+                      "n": {
+                        "df": 1,
+                        "docs": {
+                          "2": {
+                            "tf": 1.0
+                          }
+                        }
+                      }
+                    }
                   },
                   "df": 0,
                   "docs": {},
@@ -5708,137 +5757,197 @@
                     "o": {
                       "df": 0,
                       "docs": {},
-                      "n": {
+                      "q": {
                         "df": 0,
                         "docs": {},
-                        "t": {
+                        "o": {
                           "df": 0,
                           "docs": {},
-                          "r": {
-                            "a": {
-                              "c": {
+                          "f": {
+                            "df": 0,
+                            "docs": {},
+                            "s": {
+                              "df": 0,
+                              "docs": {},
+                              "o": {
                                 "df": 0,
                                 "docs": {},
-                                "t": {
+                                "l": {
                                   "df": 0,
                                   "docs": {},
-                                  "s": {
-                                    "/": {
+                                  "i": {
+                                    "d": {
                                       "df": 0,
                                       "docs": {},
-                                      "s": {
-                                        "c": {
+                                      "i": {
+                                        "df": 0,
+                                        "docs": {},
+                                        "t": {
                                           "df": 0,
                                           "docs": {},
-                                          "l": {
+                                          "y": {
                                             "/": {
-                                              "df": 0,
-                                              "docs": {},
-                                              "m": {
+                                              "c": {
                                                 "df": 0,
                                                 "docs": {},
-                                                "u": {
+                                                "o": {
                                                   "df": 0,
                                                   "docs": {},
-                                                  "l": {
+                                                  "n": {
                                                     "df": 0,
                                                     "docs": {},
-                                                    "m": {
+                                                    "t": {
                                                       "df": 0,
                                                       "docs": {},
-                                                      "u": {
-                                                        "df": 0,
-                                                        "docs": {},
-                                                        "l": {
-                                                          "a": {
-                                                            "d": {
-                                                              "d": {
-                                                                "df": 0,
-                                                                "docs": {},
-                                                                "x": {
-                                                                  "_": {
-                                                                    "df": 0,
-                                                                    "docs": {},
-                                                                    "f": {
+                                                      "r": {
+                                                        "a": {
+                                                          "c": {
+                                                            "df": 0,
+                                                            "docs": {},
+                                                            "t": {
+                                                              "df": 0,
+                                                              "docs": {},
+                                                              "s": {
+                                                                "/": {
+                                                                  "df": 0,
+                                                                  "docs": {},
+                                                                  "s": {
+                                                                    "c": {
                                                                       "df": 0,
                                                                       "docs": {},
-                                                                      "u": {
-                                                                        "df": 0,
-                                                                        "docs": {},
-                                                                        "l": {
+                                                                      "l": {
+                                                                        "/": {
                                                                           "df": 0,
                                                                           "docs": {},
-                                                                          "l": {
+                                                                          "m": {
                                                                             "df": 0,
                                                                             "docs": {},
-                                                                            "g": {
+                                                                            "u": {
                                                                               "df": 0,
                                                                               "docs": {},
-                                                                              "e": {
+                                                                              "l": {
                                                                                 "df": 0,
                                                                                 "docs": {},
-                                                                                "n": {
-                                                                                  "_": {
-                                                                                    "b": {
-                                                                                      "4": {
-                                                                                        "/": {
-                                                                                          "df": 0,
-                                                                                          "docs": {},
-                                                                                          "r": {
+                                                                                "m": {
+                                                                                  "df": 0,
+                                                                                  "docs": {},
+                                                                                  "u": {
+                                                                                    "df": 0,
+                                                                                    "docs": {},
+                                                                                    "l": {
+                                                                                      "a": {
+                                                                                        "d": {
+                                                                                          "d": {
                                                                                             "df": 0,
                                                                                             "docs": {},
-                                                                                            "u": {
-                                                                                              "df": 0,
-                                                                                              "docs": {},
-                                                                                              "n": {
-                                                                                                ".": {
-                                                                                                  "df": 0,
-                                                                                                  "docs": {},
-                                                                                                  "v": {
-                                                                                                    "df": 1,
-                                                                                                    "docs": {
-                                                                                                      "3": {
-                                                                                                        "tf": 1.0
-                                                                                                      }
-                                                                                                    }
-                                                                                                  }
-                                                                                                },
-                                                                                                "df": 0,
-                                                                                                "docs": {}
-                                                                                              }
-                                                                                            }
-                                                                                          },
-                                                                                          "s": {
-                                                                                            "df": 0,
-                                                                                            "docs": {},
-                                                                                            "h": {
-                                                                                              "a": {
+                                                                                            "x": {
+                                                                                              "_": {
                                                                                                 "df": 0,
                                                                                                 "docs": {},
-                                                                                                "l": {
+                                                                                                "f": {
                                                                                                   "df": 0,
                                                                                                   "docs": {},
-                                                                                                  "l": {
+                                                                                                  "u": {
                                                                                                     "df": 0,
                                                                                                     "docs": {},
-                                                                                                    "o": {
+                                                                                                    "l": {
                                                                                                       "df": 0,
                                                                                                       "docs": {},
-                                                                                                      "w": {
-                                                                                                        ".": {
+                                                                                                      "l": {
+                                                                                                        "df": 0,
+                                                                                                        "docs": {},
+                                                                                                        "g": {
                                                                                                           "df": 0,
                                                                                                           "docs": {},
-                                                                                                          "v": {
-                                                                                                            "df": 1,
-                                                                                                            "docs": {
-                                                                                                              "3": {
-                                                                                                                "tf": 1.0
-                                                                                                              }
+                                                                                                          "e": {
+                                                                                                            "df": 0,
+                                                                                                            "docs": {},
+                                                                                                            "n": {
+                                                                                                              "_": {
+                                                                                                                "b": {
+                                                                                                                  "4": {
+                                                                                                                    "/": {
+                                                                                                                      "df": 0,
+                                                                                                                      "docs": {},
+                                                                                                                      "r": {
+                                                                                                                        "df": 0,
+                                                                                                                        "docs": {},
+                                                                                                                        "u": {
+                                                                                                                          "df": 0,
+                                                                                                                          "docs": {},
+                                                                                                                          "n": {
+                                                                                                                            ".": {
+                                                                                                                              "df": 0,
+                                                                                                                              "docs": {},
+                                                                                                                              "v": {
+                                                                                                                                "df": 1,
+                                                                                                                                "docs": {
+                                                                                                                                  "3": {
+                                                                                                                                    "tf": 1.0
+                                                                                                                                  }
+                                                                                                                                }
+                                                                                                                              }
+                                                                                                                            },
+                                                                                                                            "df": 0,
+                                                                                                                            "docs": {}
+                                                                                                                          }
+                                                                                                                        }
+                                                                                                                      },
+                                                                                                                      "s": {
+                                                                                                                        "df": 0,
+                                                                                                                        "docs": {},
+                                                                                                                        "h": {
+                                                                                                                          "a": {
+                                                                                                                            "df": 0,
+                                                                                                                            "docs": {},
+                                                                                                                            "l": {
+                                                                                                                              "df": 0,
+                                                                                                                              "docs": {},
+                                                                                                                              "l": {
+                                                                                                                                "df": 0,
+                                                                                                                                "docs": {},
+                                                                                                                                "o": {
+                                                                                                                                  "df": 0,
+                                                                                                                                  "docs": {},
+                                                                                                                                  "w": {
+                                                                                                                                    ".": {
+                                                                                                                                      "df": 0,
+                                                                                                                                      "docs": {},
+                                                                                                                                      "v": {
+                                                                                                                                        "df": 1,
+                                                                                                                                        "docs": {
+                                                                                                                                          "3": {
+                                                                                                                                            "tf": 1.0
+                                                                                                                                          }
+                                                                                                                                        }
+                                                                                                                                      }
+                                                                                                                                    },
+                                                                                                                                    "df": 0,
+                                                                                                                                    "docs": {}
+                                                                                                                                  }
+                                                                                                                                }
+                                                                                                                              }
+                                                                                                                            }
+                                                                                                                          },
+                                                                                                                          "df": 0,
+                                                                                                                          "docs": {}
+                                                                                                                        }
+                                                                                                                      }
+                                                                                                                    },
+                                                                                                                    "df": 0,
+                                                                                                                    "docs": {}
+                                                                                                                  },
+                                                                                                                  "df": 0,
+                                                                                                                  "docs": {}
+                                                                                                                },
+                                                                                                                "df": 0,
+                                                                                                                "docs": {}
+                                                                                                              },
+                                                                                                              "df": 0,
+                                                                                                              "docs": {}
                                                                                                             }
                                                                                                           }
-                                                                                                        },
-                                                                                                        "df": 0,
-                                                                                                        "docs": {}
+                                                                                                        }
                                                                                                       }
                                                                                                     }
                                                                                                   }
@@ -5847,64 +5956,60 @@
                                                                                               "df": 0,
                                                                                               "docs": {}
                                                                                             }
-                                                                                          }
+                                                                                          },
+                                                                                          "df": 0,
+                                                                                          "docs": {}
                                                                                         },
                                                                                         "df": 0,
                                                                                         "docs": {}
                                                                                       },
                                                                                       "df": 0,
                                                                                       "docs": {}
-                                                                                    },
-                                                                                    "df": 0,
-                                                                                    "docs": {}
-                                                                                  },
-                                                                                  "df": 0,
-                                                                                  "docs": {}
+                                                                                    }
+                                                                                  }
                                                                                 }
                                                                               }
                                                                             }
                                                                           }
-                                                                        }
+                                                                        },
+                                                                        "df": 0,
+                                                                        "docs": {}
                                                                       }
-                                                                    }
-                                                                  },
-                                                                  "df": 0,
-                                                                  "docs": {}
-                                                                }
-                                                              },
-                                                              "df": 0,
-                                                              "docs": {}
-                                                            },
-                                                            "df": 0,
-                                                            "docs": {}
+                                                                    },
+                                                                    "df": 0,
+                                                                    "docs": {}
+                                                                  }
+                                                                },
+                                                                "df": 0,
+                                                                "docs": {}
+                                                              }
+                                                            }
                                                           },
                                                           "df": 0,
                                                           "docs": {}
-                                                        }
+                                                        },
+                                                        "df": 0,
+                                                        "docs": {}
                                                       }
                                                     }
                                                   }
                                                 }
-                                              }
+                                              },
+                                              "df": 0,
+                                              "docs": {}
                                             },
                                             "df": 0,
                                             "docs": {}
                                           }
-                                        },
-                                        "df": 0,
-                                        "docs": {}
+                                        }
                                       }
                                     },
                                     "df": 0,
                                     "docs": {}
                                   }
                                 }
-                              },
-                              "df": 0,
-                              "docs": {}
-                            },
-                            "df": 0,
-                            "docs": {}
+                              }
+                            }
                           }
                         }
                       }
@@ -6061,27 +6166,19 @@
                   }
                 }
               },
-              "r": {
+              "v": {
                 "df": 0,
                 "docs": {},
-                "r": {
+                "e": {
                   "df": 0,
                   "docs": {},
-                  "e": {
-                    "c": {
-                      "df": 0,
-                      "docs": {},
-                      "t": {
-                        "df": 1,
-                        "docs": {
-                          "2": {
-                            "tf": 1.4142135623730951
-                          }
-                        }
+                  "r": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.0
                       }
-                    },
-                    "df": 0,
-                    "docs": {}
+                    }
                   }
                 }
               }
@@ -6153,7 +6250,7 @@
                         "df": 1,
                         "docs": {
                           "2": {
-                            "tf": 1.7320508075688772
+                            "tf": 1.0
                           }
                         }
                       }
@@ -6518,6 +6615,34 @@
               "docs": {}
             },
             "n": {
+              "c": {
+                "df": 0,
+                "docs": {},
+                "l": {
+                  "df": 0,
+                  "docs": {},
+                  "o": {
+                    "df": 0,
+                    "docs": {},
+                    "s": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.7320508075688772
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "d": {
+                "df": 1,
+                "docs": {
+                  "2": {
+                    "tf": 1.0
+                  }
+                }
+              },
               "df": 0,
               "docs": {},
               "h": {
@@ -6735,11 +6860,8 @@
               },
               "n": {
                 "d": {
-                  "df": 2,
+                  "df": 1,
                   "docs": {
-                    "2": {
-                      "tf": 1.0
-                    },
                     "3": {
                       "tf": 1.0
                     }
@@ -6779,11 +6901,8 @@
                     "df": 0,
                     "docs": {},
                     "r": {
-                      "df": 2,
+                      "df": 1,
                       "docs": {
-                        "2": {
-                          "tf": 1.0
-                        },
                         "4": {
                           "tf": 1.0
                         }
@@ -6968,6 +7087,26 @@
             "e": {
               "df": 0,
               "docs": {},
+              "l": {
+                "df": 0,
+                "docs": {},
+                "p": {
+                  "df": 0,
+                  "docs": {},
+                  "e": {
+                    "df": 0,
+                    "docs": {},
+                    "r": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.0
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "s": {
                 "df": 0,
                 "docs": {},
@@ -7159,71 +7298,7 @@
                             }
                           },
                           "df": 0,
-                          "docs": {},
-                          "g": {
-                            "df": 0,
-                            "docs": {},
-                            "i": {
-                              "df": 0,
-                              "docs": {},
-                              "t": {
-                                "df": 0,
-                                "docs": {},
-                                "h": {
-                                  "df": 0,
-                                  "docs": {},
-                                  "u": {
-                                    "b": {
-                                      ".": {
-                                        "c": {
-                                          "df": 0,
-                                          "docs": {},
-                                          "o": {
-                                            "df": 0,
-                                            "docs": {},
-                                            "m": {
-                                              "/": {
-                                                "df": 0,
-                                                "docs": {},
-                                                "f": {
-                                                  "df": 0,
-                                                  "docs": {},
-                                                  "o": {
-                                                    "df": 0,
-                                                    "docs": {},
-                                                    "r": {
-                                                      "df": 0,
-                                                      "docs": {},
-                                                      "m": {
-                                                        "df": 1,
-                                                        "docs": {
-                                                          "2": {
-                                                            "tf": 1.0
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              },
-                                              "df": 0,
-                                              "docs": {}
-                                            }
-                                          }
-                                        },
-                                        "df": 0,
-                                        "docs": {}
-                                      },
-                                      "df": 0,
-                                      "docs": {}
-                                    },
-                                    "df": 0,
-                                    "docs": {}
-                                  }
-                                }
-                              }
-                            }
-                          }
+                          "docs": {}
                         },
                         "df": 0,
                         "docs": {}
@@ -7328,6 +7403,34 @@
               }
             },
             "n": {
+              "d": {
+                "df": 0,
+                "docs": {},
+                "i": {
+                  "df": 0,
+                  "docs": {},
+                  "v": {
+                    "df": 0,
+                    "docs": {},
+                    "i": {
+                      "d": {
+                        "df": 0,
+                        "docs": {},
+                        "u": {
+                          "df": 1,
+                          "docs": {
+                            "2": {
+                              "tf": 1.0
+                            }
+                          }
+                        }
+                      },
+                      "df": 0,
+                      "docs": {}
+                    }
+                  }
+                }
+              },
               "df": 0,
               "docs": {},
               "f": {
@@ -7369,6 +7472,18 @@
               "s": {
                 "df": 0,
                 "docs": {},
+                "i": {
+                  "d": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.0
+                      }
+                    }
+                  },
+                  "df": 0,
+                  "docs": {}
+                },
                 "t": {
                   "a": {
                     "df": 0,
@@ -7493,30 +7608,6 @@
               "df": 0,
               "docs": {},
               "n": {
-                "d": {
-                  "/": {
-                    "c": {
-                      "df": 0,
-                      "docs": {},
-                      "o": {
-                        "df": 0,
-                        "docs": {},
-                        "q": {
-                          "df": 1,
-                          "docs": {
-                            "2": {
-                              "tf": 1.0
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "df": 0,
-                    "docs": {}
-                  },
-                  "df": 0,
-                  "docs": {}
-                },
                 "df": 0,
                 "docs": {},
                 "g": {
@@ -7546,6 +7637,26 @@
             },
             "df": 0,
             "docs": {},
+            "e": {
+              "df": 0,
+              "docs": {},
+              "m": {
+                "df": 0,
+                "docs": {},
+                "m": {
+                  "a": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.4142135623730951
+                      }
+                    }
+                  },
+                  "df": 0,
+                  "docs": {}
+                }
+              }
+            },
             "i": {
               "b": {
                 "df": 0,
@@ -7619,6 +7730,18 @@
                   "docs": {
                     "1": {
                       "tf": 1.0
+                    }
+                  },
+                  "u": {
+                    "df": 0,
+                    "docs": {},
+                    "p": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.0
+                        }
+                      }
                     }
                   }
                 },
@@ -7728,6 +7851,34 @@
             "i": {
               "df": 0,
               "docs": {},
+              "l": {
+                "df": 0,
+                "docs": {},
+                "e": {
+                  "df": 0,
+                  "docs": {},
+                  "s": {
+                    "df": 0,
+                    "docs": {},
+                    "t": {
+                      "df": 0,
+                      "docs": {},
+                      "o": {
+                        "df": 0,
+                        "docs": {},
+                        "n": {
+                          "df": 1,
+                          "docs": {
+                            "2": {
+                              "tf": 1.0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "n": {
                 "df": 0,
                 "docs": {},
@@ -7905,6 +8056,26 @@
                 "docs": {}
               }
             },
+            "c": {
+              "c": {
+                "df": 0,
+                "docs": {},
+                "u": {
+                  "df": 0,
+                  "docs": {},
+                  "r": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.0
+                      }
+                    }
+                  }
+                }
+              },
+              "df": 0,
+              "docs": {}
+            },
             "df": 0,
             "docs": {},
             "n": {
@@ -7928,7 +8099,7 @@
                       "tf": 1.4142135623730951
                     },
                     "2": {
-                      "tf": 1.4142135623730951
+                      "tf": 1.7320508075688772
                     },
                     "3": {
                       "tf": 1.0
@@ -7993,6 +8164,18 @@
             "a": {
               "df": 0,
               "docs": {},
+              "r": {
+                "df": 0,
+                "docs": {},
+                "t": {
+                  "df": 1,
+                  "docs": {
+                    "2": {
+                      "tf": 1.0
+                    }
+                  }
+                }
+              },
               "s": {
                 "df": 0,
                 "docs": {},
@@ -8049,7 +8232,7 @@
                     "df": 2,
                     "docs": {
                       "2": {
-                        "tf": 1.0
+                        "tf": 1.4142135623730951
                       },
                       "3": {
                         "tf": 1.0
@@ -8061,26 +8244,6 @@
               "s": {
                 "df": 0,
                 "docs": {},
-                "s": {
-                  "df": 0,
-                  "docs": {},
-                  "i": {
-                    "b": {
-                      "df": 0,
-                      "docs": {},
-                      "l": {
-                        "df": 1,
-                        "docs": {
-                          "2": {
-                            "tf": 1.0
-                          }
-                        }
-                      }
-                    },
-                    "df": 0,
-                    "docs": {}
-                  }
-                },
                 "t": {
                   "df": 1,
                   "docs": {
@@ -8109,14 +8272,34 @@
                         }
                       }
                     }
+                  },
+                  "o": {
+                    "df": 0,
+                    "docs": {},
+                    "m": {
+                      "df": 0,
+                      "docs": {},
+                      "p": {
+                        "df": 0,
+                        "docs": {},
+                        "u": {
+                          "df": 0,
+                          "docs": {},
+                          "t": {
+                            "df": 1,
+                            "docs": {
+                              "2": {
+                                "tf": 1.4142135623730951
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
                   }
                 },
-                "df": 1,
-                "docs": {
-                  "2": {
-                    "tf": 1.4142135623730951
-                  }
-                }
+                "df": 0,
+                "docs": {}
               },
               "i": {
                 "df": 0,
@@ -8213,8 +8396,11 @@
                   "df": 0,
                   "docs": {},
                   "f": {
-                    "df": 1,
+                    "df": 2,
                     "docs": {
+                      "2": {
+                        "tf": 1.4142135623730951
+                      },
                       "4": {
                         "tf": 1.4142135623730951
                       }
@@ -8312,6 +8498,22 @@
                 "4": {
                   "tf": 1.0
                 }
+              },
+              "l": {
+                "a": {
+                  "df": 0,
+                  "docs": {},
+                  "t": {
+                    "df": 1,
+                    "docs": {
+                      "2": {
+                        "tf": 1.0
+                      }
+                    }
+                  }
+                },
+                "df": 0,
+                "docs": {}
               },
               "m": {
                 "a": {
@@ -8434,25 +8636,25 @@
                     "docs": {}
                   }
                 }
-              },
-              "t": {
+              }
+            },
+            "o": {
+              "df": 0,
+              "docs": {},
+              "u": {
                 "df": 0,
                 "docs": {},
-                "r": {
+                "t": {
                   "df": 0,
                   "docs": {},
                   "i": {
                     "df": 0,
                     "docs": {},
-                    "e": {
-                      "df": 0,
-                      "docs": {},
-                      "v": {
-                        "df": 1,
-                        "docs": {
-                          "2": {
-                            "tf": 1.0
-                          }
+                    "n": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.7320508075688772
                         }
                       }
                     }
@@ -8649,8 +8851,11 @@
                     "df": 0,
                     "docs": {},
                     "t": {
-                      "df": 1,
+                      "df": 2,
                       "docs": {
+                        "2": {
+                          "tf": 1.4142135623730951
+                        },
                         "3": {
                           "tf": 1.0
                         }
@@ -8767,6 +8972,26 @@
                   "2": {
                     "tf": 1.0
                   }
+                }
+              },
+              "l": {
+                "df": 0,
+                "docs": {},
+                "e": {
+                  "c": {
+                    "df": 0,
+                    "docs": {},
+                    "t": {
+                      "df": 1,
+                      "docs": {
+                        "2": {
+                          "tf": 1.0
+                        }
+                      }
+                    }
+                  },
+                  "df": 0,
+                  "docs": {}
                 }
               }
             },
@@ -9017,278 +9242,6 @@
                               }
                             }
                           },
-                          "/": {
-                            "df": 0,
-                            "docs": {},
-                            "t": {
-                              "df": 0,
-                              "docs": {},
-                              "r": {
-                                "df": 0,
-                                "docs": {},
-                                "e": {
-                                  "df": 0,
-                                  "docs": {},
-                                  "e": {
-                                    "/": {
-                                      "d": {
-                                        "df": 0,
-                                        "docs": {},
-                                        "e": {
-                                          "df": 0,
-                                          "docs": {},
-                                          "v": {
-                                            "df": 0,
-                                            "docs": {},
-                                            "e": {
-                                              "df": 0,
-                                              "docs": {},
-                                              "l": {
-                                                "df": 0,
-                                                "docs": {},
-                                                "o": {
-                                                  "df": 0,
-                                                  "docs": {},
-                                                  "p": {
-                                                    "/": {
-                                                      "c": {
-                                                        "df": 0,
-                                                        "docs": {},
-                                                        "o": {
-                                                          "df": 0,
-                                                          "docs": {},
-                                                          "q": {
-                                                            "/": {
-                                                              "c": {
-                                                                "df": 0,
-                                                                "docs": {},
-                                                                "o": {
-                                                                  "df": 0,
-                                                                  "docs": {},
-                                                                  "q": {
-                                                                    "df": 0,
-                                                                    "docs": {},
-                                                                    "o": {
-                                                                      "df": 0,
-                                                                      "docs": {},
-                                                                      "f": {
-                                                                        "df": 0,
-                                                                        "docs": {},
-                                                                        "s": {
-                                                                          "df": 0,
-                                                                          "docs": {},
-                                                                          "o": {
-                                                                            "df": 0,
-                                                                            "docs": {},
-                                                                            "l": {
-                                                                              "df": 0,
-                                                                              "docs": {},
-                                                                              "i": {
-                                                                                "d": {
-                                                                                  "df": 0,
-                                                                                  "docs": {},
-                                                                                  "i": {
-                                                                                    "df": 0,
-                                                                                    "docs": {},
-                                                                                    "t": {
-                                                                                      "df": 0,
-                                                                                      "docs": {},
-                                                                                      "y": {
-                                                                                        "/": {
-                                                                                          "c": {
-                                                                                            "df": 0,
-                                                                                            "docs": {},
-                                                                                            "o": {
-                                                                                              "df": 0,
-                                                                                              "docs": {},
-                                                                                              "n": {
-                                                                                                "df": 0,
-                                                                                                "docs": {},
-                                                                                                "t": {
-                                                                                                  "df": 0,
-                                                                                                  "docs": {},
-                                                                                                  "r": {
-                                                                                                    "a": {
-                                                                                                      "c": {
-                                                                                                        "df": 0,
-                                                                                                        "docs": {},
-                                                                                                        "t": {
-                                                                                                          "df": 0,
-                                                                                                          "docs": {},
-                                                                                                          "s": {
-                                                                                                            "/": {
-                                                                                                              "df": 0,
-                                                                                                              "docs": {},
-                                                                                                              "s": {
-                                                                                                                "c": {
-                                                                                                                  "df": 0,
-                                                                                                                  "docs": {},
-                                                                                                                  "l": {
-                                                                                                                    "/": {
-                                                                                                                      "df": 0,
-                                                                                                                      "docs": {},
-                                                                                                                      "m": {
-                                                                                                                        "df": 0,
-                                                                                                                        "docs": {},
-                                                                                                                        "u": {
-                                                                                                                          "df": 0,
-                                                                                                                          "docs": {},
-                                                                                                                          "l": {
-                                                                                                                            "df": 0,
-                                                                                                                            "docs": {},
-                                                                                                                            "m": {
-                                                                                                                              "df": 0,
-                                                                                                                              "docs": {},
-                                                                                                                              "u": {
-                                                                                                                                "df": 0,
-                                                                                                                                "docs": {},
-                                                                                                                                "l": {
-                                                                                                                                  "a": {
-                                                                                                                                    "d": {
-                                                                                                                                      "d": {
-                                                                                                                                        "df": 0,
-                                                                                                                                        "docs": {},
-                                                                                                                                        "x": {
-                                                                                                                                          "_": {
-                                                                                                                                            "df": 0,
-                                                                                                                                            "docs": {},
-                                                                                                                                            "f": {
-                                                                                                                                              "df": 0,
-                                                                                                                                              "docs": {},
-                                                                                                                                              "u": {
-                                                                                                                                                "df": 0,
-                                                                                                                                                "docs": {},
-                                                                                                                                                "l": {
-                                                                                                                                                  "df": 0,
-                                                                                                                                                  "docs": {},
-                                                                                                                                                  "l": {
-                                                                                                                                                    "df": 0,
-                                                                                                                                                    "docs": {},
-                                                                                                                                                    "g": {
-                                                                                                                                                      "df": 0,
-                                                                                                                                                      "docs": {},
-                                                                                                                                                      "e": {
-                                                                                                                                                        "df": 0,
-                                                                                                                                                        "docs": {},
-                                                                                                                                                        "n": {
-                                                                                                                                                          "_": {
-                                                                                                                                                            "b": {
-                                                                                                                                                              "4": {
-                                                                                                                                                                "df": 1,
-                                                                                                                                                                "docs": {
-                                                                                                                                                                  "2": {
-                                                                                                                                                                    "tf": 1.0
-                                                                                                                                                                  }
-                                                                                                                                                                }
-                                                                                                                                                              },
-                                                                                                                                                              "df": 0,
-                                                                                                                                                              "docs": {}
-                                                                                                                                                            },
-                                                                                                                                                            "df": 0,
-                                                                                                                                                            "docs": {}
-                                                                                                                                                          },
-                                                                                                                                                          "df": 0,
-                                                                                                                                                          "docs": {}
-                                                                                                                                                        }
-                                                                                                                                                      }
-                                                                                                                                                    }
-                                                                                                                                                  }
-                                                                                                                                                }
-                                                                                                                                              }
-                                                                                                                                            }
-                                                                                                                                          },
-                                                                                                                                          "df": 0,
-                                                                                                                                          "docs": {}
-                                                                                                                                        }
-                                                                                                                                      },
-                                                                                                                                      "df": 0,
-                                                                                                                                      "docs": {}
-                                                                                                                                    },
-                                                                                                                                    "df": 0,
-                                                                                                                                    "docs": {}
-                                                                                                                                  },
-                                                                                                                                  "df": 0,
-                                                                                                                                  "docs": {}
-                                                                                                                                }
-                                                                                                                              }
-                                                                                                                            }
-                                                                                                                          }
-                                                                                                                        }
-                                                                                                                      }
-                                                                                                                    },
-                                                                                                                    "df": 0,
-                                                                                                                    "docs": {}
-                                                                                                                  }
-                                                                                                                },
-                                                                                                                "df": 0,
-                                                                                                                "docs": {}
-                                                                                                              }
-                                                                                                            },
-                                                                                                            "df": 0,
-                                                                                                            "docs": {}
-                                                                                                          }
-                                                                                                        }
-                                                                                                      },
-                                                                                                      "df": 0,
-                                                                                                      "docs": {}
-                                                                                                    },
-                                                                                                    "df": 0,
-                                                                                                    "docs": {}
-                                                                                                  }
-                                                                                                }
-                                                                                              }
-                                                                                            }
-                                                                                          },
-                                                                                          "df": 0,
-                                                                                          "docs": {}
-                                                                                        },
-                                                                                        "df": 0,
-                                                                                        "docs": {}
-                                                                                      }
-                                                                                    }
-                                                                                  }
-                                                                                },
-                                                                                "df": 0,
-                                                                                "docs": {}
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              },
-                                                              "df": 0,
-                                                              "docs": {}
-                                                            },
-                                                            "df": 0,
-                                                            "docs": {}
-                                                          }
-                                                        }
-                                                      },
-                                                      "df": 0,
-                                                      "docs": {}
-                                                    },
-                                                    "df": 0,
-                                                    "docs": {}
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "df": 0,
-                                      "docs": {}
-                                    },
-                                    "df": 0,
-                                    "docs": {}
-                                  }
-                                }
-                              }
-                            }
-                          },
                           "df": 0,
                           "docs": {}
                         }
@@ -9360,30 +9313,17 @@
               }
             },
             "t": {
-              "a": {
-                "df": 0,
-                "docs": {},
-                "t": {
-                  "df": 0,
-                  "docs": {},
-                  "e": {
-                    "df": 1,
-                    "docs": {
-                      "2": {
-                        "tf": 1.0
-                      }
-                    }
-                  }
-                }
-              },
               "df": 0,
               "docs": {},
               "e": {
                 "df": 0,
                 "docs": {},
                 "p": {
-                  "df": 1,
+                  "df": 2,
                   "docs": {
+                    "2": {
+                      "tf": 1.0
+                    },
                     "3": {
                       "tf": 1.7320508075688772
                     }
@@ -9397,24 +9337,15 @@
                   "df": 0,
                   "docs": {},
                   "l": {
-                    "df": 1,
+                    "df": 2,
                     "docs": {
+                      "2": {
+                        "tf": 1.0
+                      },
                       "3": {
                         "tf": 1.0
                       }
                     }
-                  }
-                }
-              }
-            },
-            "u": {
-              "df": 0,
-              "docs": {},
-              "m": {
-                "df": 1,
-                "docs": {
-                  "2": {
-                    "tf": 1.4142135623730951
                   }
                 }
               }
@@ -9503,25 +9434,33 @@
             },
             "df": 0,
             "docs": {},
-            "o": {
-              "d": {
-                "a": {
+            "h": {
+              "df": 0,
+              "docs": {},
+              "r": {
+                "df": 0,
+                "docs": {},
+                "o": {
                   "df": 0,
                   "docs": {},
-                  "y": {
-                    "df": 1,
-                    "docs": {
-                      "2": {
-                        "tf": 1.0
+                  "u": {
+                    "df": 0,
+                    "docs": {},
+                    "g": {
+                      "df": 0,
+                      "docs": {},
+                      "h": {
+                        "df": 1,
+                        "docs": {
+                          "2": {
+                            "tf": 1.0
+                          }
+                        }
                       }
                     }
                   }
-                },
-                "df": 0,
-                "docs": {}
-              },
-              "df": 0,
-              "docs": {}
+                }
+              }
             },
             "r": {
               "a": {
@@ -9574,6 +9513,34 @@
             "n": {
               "df": 0,
               "docs": {},
+              "f": {
+                "df": 0,
+                "docs": {},
+                "i": {
+                  "df": 0,
+                  "docs": {},
+                  "n": {
+                    "df": 0,
+                    "docs": {},
+                    "i": {
+                      "df": 0,
+                      "docs": {},
+                      "s": {
+                        "df": 0,
+                        "docs": {},
+                        "h": {
+                          "df": 1,
+                          "docs": {
+                            "2": {
+                              "tf": 1.0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
               "o": {
                 "df": 0,
                 "docs": {},
@@ -9600,9 +9567,12 @@
               }
             },
             "s": {
-              "df": 2,
+              "df": 3,
               "docs": {
                 "1": {
+                  "tf": 1.0
+                },
+                "2": {
                   "tf": 1.0
                 },
                 "3": {
@@ -9655,7 +9625,7 @@
                     "df": 3,
                     "docs": {
                       "2": {
-                        "tf": 2.0
+                        "tf": 1.7320508075688772
                       },
                       "3": {
                         "tf": 1.0
@@ -9668,7 +9638,7 @@
                       "df": 1,
                       "docs": {
                         "2": {
-                          "tf": 1.7320508075688772
+                          "tf": 1.4142135623730951
                         }
                       }
                     }

@@ -4,16 +4,13 @@ tags: [Rust, EVM, rocq-of-rust, formal specification, Revm]
 authors: []
 ---
 
-We have completed a formal specification of [Revm](https://github.com/bluealloy/revm), the main Rust implementation of the Ethereum Virtual Machine (EVM), covering 94% of the EVM instructions, considering the function of their definitions. Using our tool [rocq-of-rust](https://github.com/formal-land/rocq-of-rust), we translated the Rust code into the [Rocq](https://rocq-prover.org/) theorem prover and wrote purely functional specifications proven equivalent to the original code. In total, we produced about 50,000 lines of Rocq, and also proved the absence of panics for all covered instructions. We publish our full report: [Formal Specification of Revm](/reports/2026-02-15_revm-formal-specification.pdf).
+For the [Revm](https://github.com/bluealloy/revm) revision in our February report, we completed equivalence proofs for 94% of the EVM instruction functions in scope. We used [rocq-of-rust](https://github.com/formal-land/rocq-of-rust) to translate the Rust instruction bodies and proved that the covered translations agree with their functional specifications in [Rocq](https://rocq-prover.org/). The no-panic results assume the specifications of the dependencies they call. The work produced about 50,000 lines of Rocq. [Read the full report](/reports/2026-02-15_revm-formal-specification.pdf).
 
 <!-- truncate -->
 
-The important part of the verification is at [RocqOfRust/revm/revm_interpreter/instructions/simulate](https://github.com/formal-land/rocq-of-rust/tree/main/RocqOfRust/revm/revm_interpreter/instructions/simulate).
+The important part of the verification is at [RocqOfRust/revm/revm_interpreter/instructions/simulate](https://github.com/formal-land/rocq-of-rust/tree/db703a2d66830b1480e5ee45d0aae19c9db0630f/RocqOfRust/revm/revm_interpreter/instructions/simulate).
 
-A strength of our approach is that we do not need to modify the Rust code we verify. This means that:
-
-- We can keep all the optimizations, so that there is no downside to the verification.
-- We can, given enough time, verify the entire codebase of Revm including all the dependencies, so that we do not miss bugs outside of the scope.
+We worked from an unmodified Rust snapshot, including its optimizations. This let us specify the code that developers were already maintaining.
 
 :::info
 
@@ -35,11 +32,11 @@ We assume correct our translation tool `rocq-of-rust` from the Rust syntax tree 
 
 Revm is a widely used Rust implementation of the EVM, the execution engine of Ethereum. Ensuring its correctness is essential: bugs in an EVM implementation can lead to consensus failures, network splits, or exploitable vulnerabilities in smart contracts.
 
-Our approach is to formally verify the Revm code by translating it to the Rocq theorem prover and writing purely functional specifications that are proven equivalent to the original Rust code. This gives a high level of assurance, as the proofs are mechanically checked and cover all possible inputs.
+For each completed equivalence proof we can reason about the functional specification in place of the translated instruction body, under the assumptions listed above.
 
 ## What we get from it
 
-Having a verified functional specification for the Rust code of Revm is important to:
+These instruction specifications provide a starting point for several further projects:
 
 - **Build a formally verified RISC-V bytecode** to run Revm on top of a RISC-V zkVM.
 - **Show the absence of runtime errors** in the Revm implementation.
@@ -57,7 +54,7 @@ At a high level, we formally verify a translation from the imperative Rust imple
 
 ## Coverage
 
-The codebase of Revm contains one function per instruction. We specify and verify the instructions grouped by category. Here is the status (`✓` = fully proven with `Qed`, `✗` = admitted):
+The table lists the instruction functions in the February snapshot. A check mark means that the equivalence lemma closes with `Qed` under the assumptions on its dependencies. A cross marks an admitted lemma. Two functions had no translation yet.
 
 | Category | Instructions | Status |
 |---|---|---|
@@ -73,7 +70,7 @@ The codebase of Revm contains one function per instruction. We specify and verif
 | **system/** | `address`, `calldatacopy`, `calldatasize`, `caller`, `callvalue`, `codecopy`, `codesize`, `gas`, `keccak256`, `memory_resize`, `returndatacopy`, `returndatasize` | all ✓ |
 | **system/** | `calldataload` | ✗ |
 | **tx_info/** | `gasprice` | all ✓ |
-| **tx_info/** | `origin`, `block_hash` | ✗ |
+| **tx_info/** | `origin`, `blob_hash` | No translation |
 
 We do not look at the EOF opcodes, as they are not part of the current EVM specification.
 
@@ -180,7 +177,7 @@ There are several directions that we think we can work on in the future, with th
 
 ## Conclusion
 
-We have produced a formal specification of 94% of the EVM instructions as implemented in Revm, totaling about 50,000 lines of Rocq. This work demonstrates that our methodology, based on the `rocq-of-rust` tool, is applicable to a wide variety of *safe* Rust code. Our tool is one of the few, if not the only, tools capable of handling such general translations. We do not rely on the borrow checker, so the techniques in use could also be applied to other languages such as Go or C.
+For this Revm snapshot, we completed the functional specifications and equivalence proofs for 94% of the instruction functions in scope. Other functions and some dependencies still have open obligations. The method does not rely on the Rust borrow checker, which makes related approaches worth exploring for Go or C.
 
 You can read the full report here: [Formal Specification of Revm - Report](/reports/2026-02-15_revm-formal-specification.pdf).
 

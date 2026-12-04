@@ -12,11 +12,7 @@ In this blog post, we present how we test this translation to ensure it is corre
 
 :::success Get started
 
-To ensure your code is secure today, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
-
-Formal verification goes further than traditional audits to make 100% sure you cannot lose your funds. It can be integrated into your CI pipeline to make sure that every commit is correct without running a full audit again.
-
-We make bugs such as the [DAO hack](https://www.gemini.com/fr-fr/cryptopedia/the-dao-hack-makerdao) ($60 million stolen) virtually impossible to happen again.
+To discuss a property of your code, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
 
 :::
 
@@ -63,7 +59,7 @@ else
 
 The two code extracts above seem very similar, but how to make sure that they are indeed the same, and that we made no typos or misunderstanding in the 3,200 lines of translation?
 
-To answer that question, we choose to write unit tests on the Rust side covering all the execution paths (success and error, all the opcodes) and to run the same tests on the Coq side after a manual/AI assisted translation of these tests. We will compare the results of the tests to ensure that the Coq code behaves exactly like the Rust code.
+We run corresponding tests on the Rust and Coq implementations, including success and error cases across opcodes. A difference reveals a problem in the model or the test translation. Agreement is evidence for the cases exercised.
 
 The tests on the Rust side are in the file [move-bytecode-verifier/src/type_safety_tests/mod.rs](https://github.com/formal-land/move-sui/blob/main/crates/move-bytecode-verifier/src/type_safety_tests/mod.rs), which is a 3,000-line file with&nbsp;176 tests. For example, for the addition we have:
 
@@ -171,22 +167,22 @@ Qed.
 
 We convert the test that iterates assertions to an anonymous proof goal that uses the `List.Forall` predicate to verify a series of equalities. The `List.Forall` predicate is defined as "the following property is valid for all elements of the list".
 
-Fortunately for us, GitHub Copilot was extremely efficient in the translation of these tests with a success rate of about&nbsp;%95 (we did not make a precise measurement). These end result is in [move_sui/simulations/move_bytecode_verifier/type_safety_tests/mod.v](https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/simulations/move_bytecode_verifier/type_safety_tests/mod.v) that contains more than 6,000 lines of Coq code excluding comments.
+Fortunately for us, GitHub Copilot was extremely efficient in the translation of these tests with a success rate of about 95% (we did not make a precise measurement). The result is in [move_sui/simulations/move_bytecode_verifier/type_safety_tests/mod.v](https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/simulations/move_bytecode_verifier/type_safety_tests/mod.v) that contains more than 6,000 lines of Coq code excluding comments.
 
 ## Detected issues
 
-About&nbsp;%20 of our translated Coq tests failed&nbsp;💥, which we actually consider a very good success&nbsp;💪 as the translated Coq code of the type-checker was not run before. Apart from one misunderstanding of the Rust code, all the issues were due to typos in the translation. We had about a dozen of them, such as a missing negation in a condition, some of them generating multiple test failures. It took about one day to fix all of them by changing our Coq translation of the type-checker accordingly. Now all the tests work&nbsp;🎉!
+About 20% of our translated Coq tests failed&nbsp;💥, which we actually consider a very good success&nbsp;💪 as the translated Coq code of the type-checker was not run before. Apart from one misunderstanding of the Rust code, all the issues were due to typos in the translation. We had about a dozen of them, such as a missing negation in a condition, some of them generating multiple test failures. It took about one day to fix all of them by changing our Coq translation of the type-checker accordingly. Now all the tests work&nbsp;🎉!
 
-A few errors where also due to incorrectly translated tests, typically with a missing line. We did a manual review, but we do not know for sure if there are tests with a mistake that by chance fix an error in the translation of the type-checker. We have not seen any such case yet.
+A few errors were also due to incorrectly translated tests, typically with a missing line. We did a manual review, but we do not know for sure if there are tests with a mistake that by chance fix an error in the translation of the type-checker. We have not seen any such case yet.
 
 ## Conclusion
 
-We now have an idiomatic 🐓&nbsp;Coq translation of the type-checker of the Move bytecode in Rust. In addition, we test the result of this translation for every opcode and error case.
+We now have an idiomatic Coq translation of the Rust type-checker. Running the translated tests caught errors in both the model and the tests.
 
-Now that we are confident enough in the translation, we can start the specification and formal verification of the type-checker. This will involve reasoning on both the type-checker and the bytecode interpreter, showing that:
+The next stage is to relate the type-checker to the bytecode interpreter. We plan to investigate two properties.
 
-- ✅ The interpreter preserves the well-typedness of the code as it steps through the opcodes.
-- ✅ When a program is accepted by the type checker, the interpreter will not fail at runtime with a type error.
+- The interpreter preserves the well-typedness of the code as it steps through the opcodes.
+- When a program is accepted by the type checker, the interpreter will not fail at runtime with a type error.
 
 :::success For more
 

@@ -4,7 +4,7 @@ tags: [zkVM, zero-knowledge, completeness]
 authors: []
 ---
 
-In our previous blog post [🥷 Formal verification of an OpenVM chip](2025-08-13-verification-of-openvm-branch-eq.md), we have seen how to verify the determinism of the `branch_eq` chip of OpenVM. Now, we will see how to verify its completeness, meaning that it always accepts a valid witness for any possible input.
+Our [previous article](2025-08-13-verification-of-openvm-branch-eq.md) describes the determinism proof for the OpenVM `branch_eq` chip. Here we show that the modeled constraints accept the expected branch result when supplied with a marker satisfying the oracle condition.
 
 <!-- truncate -->
 
@@ -142,7 +142,7 @@ This is a long statement, but here is the gist of it:
 - We expect the final result to be the result of the function `get_expected_result` applied to its parameters. This represents a structure containing various polynomial expressions, which will be useful later to combine this sub-circuit with others.
 - The columns `a`, `b`, and `imm` can be anything. They are input variables.
 - The columns `opcode_beq_flag` and `opcode_bne_flag` are also input variables, but must be consistent: only one of them can be equal to `1`; the other one must be equal to `0`.
-- The column `diff_inv_marker` is an oracle variable. We assume that it has the expected property described by the predicate `H_diff_inv_marker`. Note that with this statement we do not assume that an oracle value exists, and assume that this is obvious. It could be verified in a second step.
+- The column `diff_inv_marker` is an oracle variable. This lemma assumes `H_diff_inv_marker`. A full existence proof would also need to construct a suitable marker for each valid input.
 - The column `cmp_result` is the only output variable. We compute it with `get_expected_cmp_result`, and it must be a boolean (`0` or `1` in the field modulo $p$).
 
 This is thanks to the setting of the output value to `get_expected_cmp_result`, which allows us to execute the circuit and validate all the constraints. The definition of this function is:
@@ -193,7 +193,7 @@ There are no automations for now to verify the completeness, but we plan on addi
 
 ## ✒️ Conclusion
 
-We have seen here what the definition of completeness is for a circuit, how we define it in our framework Garden through reasoning rules, and how we can verify it for the `branch_eq` chip of OpenVM.
+For this chip, we proved that the expected branch result and a suitable marker satisfy the constraints. The report leaves the existence of the marker as a separate obligation.
 
 > You want to secure your zkVM? Discuss with us to check what is possible! ⇨ [&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)
 

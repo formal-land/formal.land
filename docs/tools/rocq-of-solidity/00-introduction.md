@@ -13,11 +13,11 @@ This project was funded by the [Aleph Zero Foundation](https://alephzero.org/).
 
 [**rocq-of-solidity**](https://github.com/formal-land/rocq-of-solidity) is a **formal verification** tool with **interactive theorem proving&nbsp;💫** for the **[🪁&nbsp;Solidity](https://soliditylang.org/) smart contract language**.
 
-It converts Solidity smart contracts to the [🐓&nbsp;Rocq](https://rocq-prover.org/) proof assistant. It enables **formal verification** of Solidity smart contracts, that is to say code audits that cover all possible executions. The `rocq-of-solidity` tool is open source. It makes the Rocq translation from the [Yul](https://docs.soliditylang.org/en/latest/yul.html) intermediate representation used by the Solidity compiler. The generated Rocq code is more verbose than the source Solidity as it explicates low-level details of the execution model.
+The open-source translator reads the [Yul](https://docs.soliditylang.org/en/latest/yul.html) intermediate representation produced by the Solidity compiler. In Rocq we can specify what a contract function may do to storage and prove that the translated function respects that rule. The proof relies on the compiler’s Solidity-to-Yul translation and our semantics for the Yul operations used.
 
 :::tip Service
 
-Formal verification with **interactive theorem proving&nbsp;💫** provides the highest level of security so it would be a big miss not to use it. This is the only way to ensure full protection even against state-level actors&nbsp;🦸.
+We can help specify a contract or verify a change to it. In our <a href="/reports/smoo.th/book/">Smoo.th report</a> we describe the elliptic-curve operations we checked and the loop proofs that were still open.
 
 <Link
   className="button button--secondary button--lg custom-not-underlined"
@@ -42,6 +42,6 @@ Some of this work can be verbose and repetitive, but tools like [Github Copilot]
 
 ## Benefits
 
-- **Comprehensive security:** Formal verification covers all possible inputs and execution paths.
+- A proof can cover every call satisfying the function’s preconditions, including inputs absent from the test suite.
 - **Reusable proofs:** Verification can be re-run as the contract evolves.
-- **Higher assurance:** Provides mathematical guarantees beyond traditional testing and auditing.
+- The proof states what it assumes about the contract’s environment and dependencies.

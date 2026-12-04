@@ -12,7 +12,7 @@ We will formally verify the part that checks that the bytecode is well-typed, so
 
 :::success Get started
 
-To formally verify your Rust code and ensure it contains no bugs or vulnerabilities, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land).
+To discuss a Rust function or invariant you want to verify, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land).
 
 The cost is €10 per line of Rust code (excluding comments) and €20 per line for concurrent code.
 
@@ -36,9 +36,11 @@ The plan for this project is as follows:
     - the interpreter preserves the well-typedness of the code as it steps through the opcodes,
     - when a program is accepted by the type checker, the interpreter will not fail at runtime with a type error.
 
+The <a href="/reports/sui-type-checker/book/03_verification.html">final report</a> records which parts of this plan we completed. We tested the hand-written models against Rust and proved properties of selected instructions in those models.
+
 ## What is done
 
-For now, we have written a simulation for the type checker in [CoqOfRust/move_sui/simulations/move_bytecode_verifier/type_safety.v](https://github.com/formal-land/coq-of-rust/blob/main/CoqOfRust/move_sui/simulations/move_bytecode_verifier/type_safety.v). We are now:
+For now, we have written a simulation for the type checker in [CoqOfRust/move_sui/simulations/move_bytecode_verifier/type_safety.v](https://github.com/formal-land/coq-of-rust/blob/2aba0712a8819dd7e5a87a27b3414f405e4e7a93/CoqOfRust/move_sui/simulations/move_bytecode_verifier/type_safety.v). We are now:
 
 - adding tests to compare this simulation with the original Rust code,
 - writing the simulation for the interpreter of the Move bytecode.

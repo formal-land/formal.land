@@ -14,13 +14,9 @@ This is the continuation of the following article:
 
 - [🦀 Typing and naming of Rust code in Rocq (1/3)](/blog/2025/01/30/links-for-rust-in-rocq)
 
-:::success Ask for the highest security!
+:::success Work with us
 
-When millions are at stake, bug bounties are not enough. How do you ensure your security audits are exhaustive?
-
-The best way is to use **formal verification**.
-
-**Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to make sure your code is safe!&nbsp;🛡️
+**Contact us** at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to discuss a property of your code.
 
 We cover **Rust**, **Solidity**, and **ZK systems**.
 

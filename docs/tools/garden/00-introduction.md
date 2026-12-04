@@ -14,11 +14,7 @@ Link: [github.com/formal-land/garden](https://github.com/formal-land/garden) Thi
 
 ## Overview
 
-Zero-knowledge cryptography is a new technology coming to the blockchain space, offering applications that are both scalable and privacy-preserving. As an important application, the next version of Ethereum should be [rewritten entirely in zero-knowledge](https://www.youtube.com/watch?v=8mJDt8TGebc) with the Beam project.
-
-Due to this technology being complex, making sure that the code is free of vulnerabilities is a challenge. This is where [Garden](https://github.com/formal-land/garden) comes to help.
-
-By relying on formal verification techniques, that is to say, a mathematical analysis of the code, we can make sure that no attacks are possible. Formal verification is considered by the community as a requirement to ensure the security of zero-knowledge applications, given their complexity.
+A circuit can accept a witness while leaving an output insufficiently constrained. With Garden we can ask whether every assignment satisfying the constraints also satisfies the intended input/output relation. A separate completeness proof asks whether a satisfying assignment exists for each admissible input.
 
 ## Focus
 
@@ -28,4 +24,4 @@ We use the formal verification tool [Rocq](https://rocq-prover.org/), which we s
 
 ## Status
 
-This is a work in progress. We intend to be fully ready in the summer of 2025. If you have need to audit your circuits, please reach out to us. Book a [free 15-minute call](https://calendly.com/guillaume-claret) with us to discuss your needs.
+Our [Keccak report](/slides/2025-ef-zk-reports/keccak.pdf) proves determinism and agreement with a boolean specification for the modeled Plonky3 circuit. Completeness and the Rust witness generator were outside that proof. You can [book a call](https://calendly.com/guillaume-claret) to discuss a circuit.

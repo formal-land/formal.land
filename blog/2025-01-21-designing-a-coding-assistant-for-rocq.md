@@ -8,11 +8,9 @@ This blog post provides a review of the existing literature on agent-based syste
 
 <!-- truncate -->
 
-:::success Ask for the highest security!
+:::success Work with us
 
-To ensure your code is fully secure today, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
-
-We exclusively focus on formal verification to offer you the highest degree of security for your application.
+To discuss a property of your code, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
 
 We cover **Rust**, **Solidity**, and **zero-knowledge** projects.
 

@@ -6,12 +6,7 @@ authors: []
 
 In this blog post, we present our work to formally verify the determinism of the Keccak precompile ZK circuits in [Plonky3](https://github.com/Plonky3/Plonky3) using our [🍀&nbsp;Garden](https://github.com/formal-land/garden) framework.
 
-Concretely, this means that:
-
-- This complex circuit is safe for use with all the zkVMs based on Plonky3.
-- The 🍀&nbsp;Garden framework is very expressive and can verify arbitrary circuits, as optimized precompiles are one of the most complex ZK circuits.
-
-The formal verification of the determinism of ZK circuits is important, as this is one of the main sources of critical bugs in zkVMs, and these bugs cannot be found by other means, like testing, while most of the unverified zkVMs have at least one such bug.
+For the Plonky3 constraints we modeled, the output lanes are determined by the input and agree with a boolean specification of Keccak. The [report](/slides/2025-ef-zk-reports/keccak.pdf) gives the assumptions about the rows and round transitions. Completeness and the Rust witness generator are outside this result.
 
 <!-- truncate -->
 
@@ -27,7 +22,7 @@ This work was funded by a grant from the [Ethereum Foundation](https://ethereum.
 
 ## Source code
 
-The code of the Keccak circuit in Plonky3 is in [keccak-air/src/air.rs](https://github.com/Plonky3/Plonky3/blob/main/keccak-air/src/air.rs). This is a Rust code generating a list of polynomial constraints whose unique solution is the Keccak hash of the input. Here is an extract for one of the loops:
+The code of the Keccak circuit in Plonky3 is in [keccak-air/src/air.rs](https://github.com/Plonky3/Plonky3/blob/main/keccak-air/src/air.rs). This is a Rust code generating a list of polynomial constraints that constrain the output lanes to the Keccak hash of the input when the trace satisfies the model’s hypotheses. Here is an extract for one of the loops:
 
 ```rust
 for x in 0..5 {
@@ -179,7 +174,7 @@ Definition compute_a_prime
   |}.
 ```
 
-Then we show that combining all the equations of the circuit, the only possible solution, if it exists, is the same as one round of the canonical Keccak definition. The whole lemma is:
+For one round, the constraints determine the output limbs from the input lanes. The following lemma identifies those limbs with the result of our boolean round function.
 
 ```coq
 Lemma post_implies_round_computation {p} `{Prime p}
@@ -214,9 +209,9 @@ It uses the core verification lemmas made just before to handle all the tricks o
 
 ## All the rounds
 
-The Keccak hash function runs by applying the same round several times. There are some polynomial constraints to handle these iterations, by counting the number of steps and making sure we start each new round from the result of the previous round.
+The Keccak-f permutation applies 24 rounds. The constraints link successive rows and identify the first and last rounds of each permutation.
 
-Here is the final statement, ensuring the safety of the circuit:
+The final statement relates the output limbs on the last row to our boolean definition of the permutation.
 
 ```coq
 (** We are computing a full round of Keccak every [NUM_ROUNDS] rows. *)
@@ -258,22 +253,20 @@ We represent the matrix of field variables with indexed columns, in the variable
 
 :::note Remark
 
-In addition to having verified the determinism of the circuit, we have also proven functional correctness. Indeed, we state that if there is a solution, then it must be the same as the canonical definition of Keccak.
+For rows satisfying the hypotheses, the last output agrees with `ComputeKeccak.compute_keccak` on the supplied input. The theorem leaves room for different internal witnesses that produce that same output. Comparing the boolean reference with an independent implementation is a separate task.
 
 :::
 
 :::note Remark
 
-We also show that we can optimize the circuit a bit, as we do not rely on all the constraints, in particular the ones related to the `preimage` column.
+This output proof does not use all of the constraints on the `preimage` column. Removing any from the implementation would require checking their other uses, including how the circuit is connected to its caller.
 
 :::
 
 
 ## ✒️ Conclusion
 
-Verifying the determinism of ZK circuits is mandatory, as this is a major source of vulnerabilities in zkVMs. We have seen here the summary of how to verify a very complex example, with the Keccak circuit of Plonky3 using the Garden framework and theorem proving.
-
-The same principles extend to arbitrary circuits, including RISC-V circuits, other precompiles, and recursion circuits, or circuits containing other primitive operations such as lookups.
+The proof follows the data from a single round through the last row of the Plonky3 Keccak circuit. An open question is whether every valid input admits a witness. Verifying the Rust code that generates that witness would address a different part of the implementation.
 
 > You want to secure your zkVM? Discuss with us to know what is possible! ⇨ [&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)
 

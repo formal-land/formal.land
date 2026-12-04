@@ -2,7 +2,7 @@
 
 We started in 2021. We specialize in **formal verification** for **critical software**. Our current public case studies are concentrated in blockchain and financial infrastructure, but our methods apply more broadly to embedded, systems, and other high-assurance software. Most of our code is eventually **[open-sourced](https://github.com/formal-land)** and relies on the proof assistant <a href="https://rocq-prover.org/">Rocq</a>.
 
-Exhaustively testing a program is a difficult task, as the set of possible program inputs is generally **infinite**. With formal verification, we make a **mathematical analysis** of the code to ensure that it behaves as expected in all possible situations. As this mathematical analysis is complex, we use the **proof system Rocq** to make sure that our reasoning is correct. You can then replay these proofs on your computer to **verify our claims**. When the code changes, we can **replay existing proofs** to check if nothing broke. This contrasts with manual code reviews where the most rigorous work is often difficult to preserve across code upgrades.
+A test checks a particular execution. A proof can cover every input allowed by its hypotheses, even when there are infinitely many. We use Rocq to check proofs about a formal model. You can inspect the specification, see which dependencies are assumed, and rerun the proofs. When the code changes, rechecking against the updated model tells us whether the stated properties still hold.
 
 Here are our main past and current projects:
 

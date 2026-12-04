@@ -30,12 +30,7 @@ import ProgressChart from '@site/src/components/ProgressChart';
 
 Our goal is to formally specify the implementation of [Revm](https://github.com/bluealloy/revm), a Rust implementation of the EVM (the Ethereum Virtual Machine).
 
-This is the critical first step to enable:
-
-- The verification of full backward compatibility between Revm releases, lowering the rist of incorrect block handling ✅.
-- The verification of full absence of runtime errors, so that no blocks can halt the node ✅.
-- The verification of full compatibility with [Geth](https://github.com/ethereum/go-ethereum), the most popular Ethereum client ✅.
-- The verification of full correctness of the RISC-V binary of Revm, a necessary step to make the zkVMs running Revm to be ready for the L1 ✅. See more details on [Ethproofs.org](https://ethproofs.org/).
+The specifications give us a starting point for further work on compatibility between Revm releases, equivalence with [Geth](https://github.com/ethereum/go-ethereum), and correctness of a compiled RISC-V binary. Each of these goals requires additional proofs.
 
 If you want to discuss about this project, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!
 
@@ -57,19 +52,13 @@ This project is under development. We represent the Rust code in the formal lang
 
 The translation goes through three steps:
 
-1. Make an automated translation of the Rust source code of Revm to Rocq using [rocq-of-rust](https://github.com/formal-land/rocq-of-rust). The generated code is a direct copy of the original Rust code, with all the macros and implicit operations expanded. It behaves as the original Rust code but it is about ten times more verbose.
-2. Make a refinement of the translated code that we call a "link", which is equivalent to the original code but with type information and name resolution added back. There information are lost during the translation, as it is hard to come up with a general way to keep them.
+1. Make an automated translation of the Rust source code of Revm to Rocq using [rocq-of-rust](https://github.com/formal-land/rocq-of-rust). The translation expands macros and makes implicit operations explicit. We trust this translation and our semantics for the Rust operations.
+2. Make a refinement of the translated code that we call a "link", which relates the translation to typed values and resolves trait methods.
 3. Make a second refinement to a purely functional or monadic code, that we call a "simulation". This is the step in which we handle the Rust memory, by representing it as a state monad instead of a pointer-based memory.
 
 ## What we have
 
-The current completion of the three translation steps is as follows:
-
-1. Rust to Rocq with `rocq-of-rust`: **100%**
-2. Link: **95%**
-3. Simulation: **2.5%**
-
-We continue working on the _simulation_ step, where we need to improve our method to make it more scalable.
+For the source revision in the [February 2026 report](/reports/2026-02-15_revm-formal-specification.pdf), we proved equivalence for 94% of the instruction functions in scope. This measures instruction bodies. Some dependencies are axiomatized, and the report lists the admitted instruction lemmas separately. The [Revm v102 update](/blog/2026/07/14/revm-v102-upgrade) describes what carried forward and what had to be repaired for the later revision.
 
 ## Example
 
@@ -205,4 +194,4 @@ Let us look at the three translation steps for the `ADD` instruction, for which 
         )
       }}.
     ```
-    Note that this is a lemma presenting the definition of the simulation and a statement stating that it is equivalent to the original Rust code.
+    Note that this is a lemma presenting the definition of the simulation and a statement stating that it is equivalent to the translated instruction under the lemma’s hypotheses.

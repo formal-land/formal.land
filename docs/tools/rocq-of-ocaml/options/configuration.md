@@ -691,7 +691,7 @@ This option turns off the flag `Guard Checking`:
 ```coq
 Unset Guard Checking.
 ```
-Thus it is possible to write fixpoints which are not syntactically terminating. To help the evaluation tactics to terminate in the proofs, we can combine this setting with the [coq_struct](/docs/tools/rocq-of-ocaml/options/attributes#coq_struct) attribute.
+Rocq will accept a recursive definition without checking that it terminates. A nonterminating definition admitted this way can make the logic inconsistent. `Print Assumptions` on a theorem lists the unchecked fixpoints it depends on. To help the evaluation tactics to terminate in the proofs, we can combine this setting with the [coq_struct](/docs/tools/rocq-of-ocaml/options/attributes#coq_struct) attribute.
 
 For example, the following OCaml code:
 ```ocaml

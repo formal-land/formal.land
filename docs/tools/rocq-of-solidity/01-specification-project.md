@@ -11,12 +11,9 @@ Repository: [github.com/formal-land/100-specification-smart-contracts](https://g
 
 This is a research project to improve the state-of-the-art of the specification of smart contracts.
 
-The goal is to make sure a smart contract specification is complete and to fully express that "a user cannot steal or block a smart contract".
+We are researching how to specify two risks in a smart contract. Can someone transfer tokens without the owner’s consent? Can the contract reach a state that prevents a legitimate withdrawal? To state these questions precisely we need a model of ownership, permitted calls, and progress.
 
-As the specification is the single point of failure in formal verification (if we assume the tooling correct), we would obtain a way to guarantee that a smart contract cannot be attacked. This means:
-
-- For auditors: a way to find all vulnerabilities in a smart contract and win contests, at the expense of getting into the complexity of formal methods.
-- For smart contract companies: a way to make sure their assets are safe and to get a competitive advantage.
+Auditors can use these specifications to check particular contracts and to identify behavior the specification leaves open. A proof would cover the stated transfer and withdrawal rules under the model’s assumptions.
 
 Having code that can be considered as "the law" is also one of the initial dreams of the web3 movement.
 
@@ -33,7 +30,7 @@ Here is what we have as an input:
 
 On the side of formal verification, we can leverage these techniques:
 
-- The use of the interactive theorem prover [Rocq](https://rocq-prover.org/). It is more powerful than most alternatives in this space, which tend to focus more on full automation and hence limit the kind of properties that can be stated and verified. To extract the semantics of a Solidity smart contract we use our tool [rocq-of-solidity](https://github.com/formal-land/rocq-of-solidity).
+- The interactive theorem prover [Rocq](https://rocq-prover.org/) lets us state properties involving sequences of calls and write the arguments needed to prove them. We use [rocq-of-solidity](https://github.com/formal-land/rocq-of-solidity) to translate the compiler’s Yul output.
 - The definition of a Domain Specific Language (DSL) to represent the contracts in a more high-level manner, while still being proven as equivalent to the original Solidity code.
 - In this DSL the use of high-level primitives to express the most common patterns, in a way that is less efficient to execute but easier to reason about. This includes:
   - A notion of user.

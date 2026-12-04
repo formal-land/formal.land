@@ -4,14 +4,11 @@ tags: [formal verification, Coq, Solidity, Yul]
 authors: []
 ---
 
-We continue to strengthen the security of smart contracts with our tool [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) 🛠️. It checks for vulnerabilities or bugs in [Solidity](https://soliditylang.org/) code. It uses formal verification with an interactive theorem prover ([Coq&nbsp;🐓](https://coq.inria.fr/)) to make sure that we cover:
-
-- all possible user inputs/storage states, even if there are infinite possibilities,
-- for any security properties.
+With [coq-of-solidity](https://github.com/formal-land/coq-of-solidity) we can prove properties of the Solidity compiler’s Yul output in [Coq](https://coq.inria.fr/). For the allowance update below we specify the storage change, the checks on the two addresses, and which details the specification abstracts away.
 
 This is very important as a single bug can lead to the loss of millions of dollars in smart contracts, as we have regularly seen in the past, and we can never be sure that a human review of the code did not miss anything.
 
-Our tool `coq-of-solidity` is one of the only tools using an interactive theorem prover for Solidity, together with [Clear](https://github.com/NethermindEth/Clear) from [Nethermind](https://www.nethermind.io/). This might be the most powerful approach to making code without bugs, as exemplified in this [PLDI paper](https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf) comparing the reliability of various C compilers. They found numerous bugs in each compiler except in the [formally verified one](https://github.com/AbsInt/CompCert)!
+Another project applying an interactive theorem prover to Solidity is [Clear](https://github.com/NethermindEth/Clear) from [Nethermind](https://www.nethermind.io/).
 
 In this blog post we show how we functionally specify and verify the `_approve` function of an [ERC-20 smart contract](https://github.com/ethereum/solidity/blob/develop/test/libsolidity/semanticTests/various/erc20.sol). We will see how we prove that a refined version of the function is equivalent to the original one.
 
@@ -43,7 +40,7 @@ function _approve(address owner, address spender, uint256 value) internal {
 }
 ```
 
-It modifies an item in the `_allowances` map and emits an `Approval` event after a few sanity checks. We will now write a functional specification of this function in Coq. The idea is to explain what this function is supposed to do describing its behavior with an idiomatic Coq code. This will be useful to make sure there are no mistakes in the smart contract, although here we have a very simple example. From the functional specification, we will also be able to check higher-level properties of the smart contract, such as the fact that the total amount of tokens is always conserved.
+It modifies an item in the `_allowances` map and emits an `Approval` event after a few sanity checks. We will now write a functional specification of this function in Coq. The idea is to explain what this function is supposed to do describing its behavior with an idiomatic Coq code. This lets us compare the storage update in the implementation with the one in our specification. From the functional specification, we will also be able to check higher-level properties of the smart contract, such as the fact that the total amount of tokens is always conserved.
 
 Here is the Coq version of the `_approve` function:
 ```coq
@@ -165,7 +162,7 @@ This lemma of equivalence requires some parameters:
 - an `s` that is the state of storage of the smart contract before the execution of the `_approve` function,
 - an `H_owner` and `H_spender` proofs that the `owner` and `spender` are valid addresses. These two proofs are required to execute the function as expected and always available, thanks to runtime checks made at the entrypoints of the smart contract.
 
-The lemma will hold for any possible values of the parameters above, even if there are infinite possibilities. This is the power of formal verification: we can prove that our smart contract is correct for all possible inputs and states.
+The lemma will hold for any possible values of the parameters above, even if there are infinite possibilities. The conclusion concerns this allowance update under the hypotheses of the lemma.
 
 The core statement uses the predicate:
 ```coq
@@ -327,7 +324,7 @@ Qed.
 
 :::success Get started
 
-To audit your smart contracts and make sure they contain no bugs, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land).
+To discuss which contract properties we can verify, contact us at&nbsp;[&nbsp;📧&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land).
 
 We refund our work in case we missed any high/critical severity bugs.
 

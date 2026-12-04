@@ -1,10 +1,10 @@
 ---
-title: 🦀 Functional correctness of STATIC_CALL in Revm
+title: 🦀 Functional correctness of STATICCALL in Revm
 tags: [Rust, EVM, rocq-of-rust, functional correctness]
 authors: []
 ---
 
-In this blog post, we show how we state the functional correctness of the implementation of the `STATIC_CALL` instruction in [Revm](https://github.com/bluealloy/revm), an implementation of the Ethereum's virtual machine EVM in Rust. This involves running [rocq-of-rust](https://github.com/formal-land/rocq-of-rust) to translate the Rust code to the theorem prover [Rocq](https://rocq-prover.org/), and then making a proof by refinements until obtaining a specification of the code written in purely functional style, optimized for formal verification. This also proves the code cannot panic, as our specifications are free of panics.
+In this blog post, we show how we state the functional correctness of the implementation of the `STATICCALL` instruction in [Revm](https://github.com/bluealloy/revm), an implementation of the Ethereum's virtual machine EVM in Rust. This involves running [rocq-of-rust](https://github.com/formal-land/rocq-of-rust) to translate the Rust code to the theorem prover [Rocq](https://rocq-prover.org/), and then making a proof by refinements until obtaining a specification of the code written in purely functional style, optimized for formal verification. Under the hypotheses of the equivalence lemma, including its assumptions about called operations, the translated instruction body cannot panic.
 
 <!-- truncate -->
 
@@ -37,7 +37,7 @@ We will step through the three main phases of the translation of Rust to Rocq:
 
 ## Source code
 
-Here is the body of the function implementing the `STATIC_CALL` instruction in Revm, from the file [interpreter/src/instructions/contract.rs](https://github.com/formal-land/revm/blob/80099a7702084332b8de4a99dabe0095b5cde705/crates/interpreter/src/instructions/contract.rs):
+Here is the body of the function implementing the `STATICCALL` instruction in Revm, from the file [interpreter/src/instructions/contract.rs](https://github.com/formal-land/revm/blob/80099a7702084332b8de4a99dabe0095b5cde705/crates/interpreter/src/instructions/contract.rs):
 
 ```rust
 pub fn static_call<WIRE: InterpreterTypes, H: Host + ?Sized>(
@@ -175,7 +175,7 @@ We aim to keep the structure of the Rust code, using the `check_macro` and `popn
 
 ## Translation of the THIR
 
-Running the command `cargo rocq-of-rust`, after installing the tool, automatically extracts the THIR intermediate representation of the Rust code of Revm to Rocq. The representation is typically very verbose, with around 1,000 lines, for example, for the `STATIC_CALL` function. You can look at the extracted code in [revm_interpreter/instructions/contract.v](https://github.com/formal-land/rocq-of-rust/blob/main/RocqOfRust/revm/revm_interpreter/instructions/contract.v). This is mostly a deep-embedding; it starts like this:
+Running the command `cargo rocq-of-rust`, after installing the tool, automatically extracts the THIR intermediate representation of the Rust code of Revm to Rocq. The representation is typically very verbose, with around 1,000 lines, for example, for the `static_call` function. You can look at the extracted code in [revm_interpreter/instructions/contract.v](https://github.com/formal-land/rocq-of-rust/blob/main/RocqOfRust/revm/revm_interpreter/instructions/contract.v). This is mostly a deep-embedding; it starts like this:
 
 ```coq
 Definition static_call (ε : list Value.t) (τ : list Ty.t) (α : list Value.t) : M :=
@@ -252,7 +252,7 @@ with an injection&nbsp;$\varphi$ to go to the type of Rust values:
 
 The bulk of the type-checking phase is about showing that we can view all the untyped values as images of typed values, both for the inputs and outputs of functions, through the canonical injection&nbsp;$\varphi$ defined for each type.
 
-Here is the typing statement for the `STATIC_CALL` function, from the file [revm_interpreter/instructions/links/contract/static_call.v](https://github.com/formal-land/rocq-of-rust/blob/main/RocqOfRust/revm/revm_interpreter/instructions/links/contract/static_call.v):
+Here is the typing statement for the `static_call` function, from the file [revm_interpreter/instructions/links/contract/static_call.v](https://github.com/formal-land/rocq-of-rust/blob/main/RocqOfRust/revm/revm_interpreter/instructions/links/contract/static_call.v):
 
 ```coq
 Instance run_static_call
@@ -359,7 +359,7 @@ stepping through the function calls for:
 
 ## ✒️ Conclusion
 
-We have seen how to formally verify the functional correctness of the Rust implementation for the `STATIC_CALL` instruction of the EVM using `rocq-of-rust`. These techniques are general, and enable the formal verification at scale of programs for a large subset of Rust, for arbitrary security properties using the theorem prover Rocq.
+We have seen how to formally verify the functional correctness of Revm’s `static_call` function against a functional specification. Its equivalence proof uses assumptions about the interpreter traits on which the function depends.
 
 > You want to secure critical applications? Discuss with us to know what is possible at [&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land).
 

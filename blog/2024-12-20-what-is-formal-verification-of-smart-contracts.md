@@ -13,11 +13,9 @@ We make here a general presentation about how the formal verification of smart c
 
 <!-- truncate -->
 
-:::success Ask for the highest security!
+:::success Work with us
 
-To ensure your code is fully secure today, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
-
-Formal verification goes further than traditional audits to make 100% sure you cannot lose your funds, thanks to **mathematical reasoning on the code**. It can also be integrated into your CI pipeline to check that every commit is fully correct **without doing a whole audit again**.
+To discuss a property of your code, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
 
 We are already working with some of the leading blockchain entities such as:
 
@@ -53,9 +51,9 @@ To give an idea of the amounts that are at risk of attacks on the blockchain, th
 
 So, where does formal verification stand in all that?
 
-As it is the idea to mathematically reason about code to show the total absence of bugs in a protocol, formal verification seems to be the ideal tool to ensure the absence of vulnerabilities in a smart contract. In fact, most popular platforms do not take the risk of deploying new versions without a formal verification step, mainly with the leading tool [Certora](https://www.certora.com/).
+A contract proof needs a stated property. For example, the specification might require that a transfer leaves the total token supply unchanged. A successful proof covers that rule in the modeled contract. [Certora](https://www.certora.com/) is one tool for writing and checking such rules.
 
-As the verification is, at the end of the day, a mathematical proof, we can be sure that the code is correct for any possible user inputs, for a given and explicit _specification_. In addition, when the code changes, there is no need to review everything again: you can just formally verify the code that changed, as you would do when writing tests. This saves you time and money.
+When the implementation changes, we can rerun the affected proofs. A change to a dependency or to the specification can also require us to revisit a proof.
 
 ## 🚧 Limitations
 
@@ -66,17 +64,11 @@ So, what are the limitations? Here are a few:
 - **Specification** You still to have write the correct specification of your code! This is what defines what is a bug and what is a feature.
 - **Complexity** Formal verification requires some specific knowledge which most developers do not have (This is why we are here to help you!&nbsp;😄).
 
-Another one is completeness. Some formal verification tools aim to _fully automate_ the proof part, so that you only need to write the specifications. But then:
-
-- Some properties are unprovable, or need to be cut into smaller ones in non-trivial ways.
-- Some parts of the code are not verified. Typically, loops are only unrolled a few times (two or three times), instead of covering all the possible iterations.
-- Some properties cannot even be expressed!
-
-This is a _real_ concern, according to the security teams of a few blockchain companies we talked to. Popular tools such as Certora or [Halmos](https://github.com/a16z/halmos) fall into this category.
+Proof automation can time out or leave an obligation open. For a loop checked only up to a fixed bound, the result covers executions within that bound. An invariant can express a property across an arbitrary number of iterations.
 
 ## 🌟 How to do better?
 
-Using interactive theorem provers, such as [🐓&nbsp;Coq](https://coq.inria.fr/) or Lean, you overcome the limitations of automated provers as presented above. Here are a few tools you can use:
+Interactive theorem provers such as [Coq](https://rocq-prover.org/) and Lean let the engineer supply loop invariants, prove helper lemmas, and guide an induction. The specification and any unproved assumptions still need review. Here are two Solidity projects that use this approach.
 
 - [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) using the Coq theorem prover. This is the tool we made!&nbsp;🎉
 - [Clear](https://github.com/NethermindEth/Clear) using the Lean theorem prover. This is a tool made by the company [Nethermind](https://nethermind.io/).

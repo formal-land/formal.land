@@ -4,7 +4,7 @@ tags: [Solidity, Yul, elliptic curves]
 authors: []
 ---
 
-In this blog post, we present the formal verification effort we started to show the absence of bugs in the [⚈&nbsp;Smoo.th](https://smoo.th/) library, a library for optimized [〰️&nbsp;elliptic curve](https://en.wikipedia.org/wiki/Elliptic_curve) operations in [Solidity](https://soliditylang.org/). We are using our tool [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) to make this non-trivial verification using the generic proof assistant [🐓&nbsp;Coq](https://coq.inria.fr/).
+In this blog post, we present the formal verification effort we started to check the implementation of elliptic curve arithmetic in the [⚈&nbsp;Smoo.th](https://smoo.th/) library, a library for optimized [〰️&nbsp;elliptic curve](https://en.wikipedia.org/wiki/Elliptic_curve) operations in [Solidity](https://soliditylang.org/). We are using our tool [coq-of-solidity](https://github.com/formal-land/rocq-of-solidity) to make this non-trivial verification using the generic proof assistant [🐓&nbsp;Coq](https://coq.inria.fr/).
 
 The **Smoo.th** library is interesting as elliptic curves are at the core of many cryptographic protocols, including authentication protocols, and having a generic and fast implementation simplifies the development of [dApps](https://en.wikipedia.org/wiki/Decentralized_application) in environments with missing pre-compiled (like L1s) or missing circuits (like zero-knowledge layers).
 
@@ -14,11 +14,7 @@ From a verification point of view, it is very challenging as it combines low-lev
 
 :::success Get started
 
-To ensure your code is secure today, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
-
-Formal verification goes further than traditional audits to make 100% sure you cannot lose your funds, thanks to a **mathematical reasoning on the code**. It can be integrated into your CI pipeline to check that every commit is fully correct **without doing a whole audit again**.
-
-We make bugs such as the [DAO hack](https://www.gemini.com/fr-fr/cryptopedia/the-dao-hack-makerdao) ($60 million stolen) virtually **impossible to happen again**.
+To discuss a property of your code, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!&nbsp;🚀
 
 :::
 
@@ -44,7 +40,7 @@ Here is a diagram to summarize the workflow of the library&nbsp;🤓:
 
 You can find more details about the algorithms used in the library in the complete [audit report](https://github.com/get-smooth/crypto-lib/blob/main/doc/Audits/CRX_smooth_report_2024_07_11_v1.2.pdf) by [CryptoExperts](https://www.cryptoexperts.com/).
 
-Our goal is to show that all these steps are equivalent to doing the naive operation of adding the points $u \cdot G$ and $v \cdot Q$ on the elliptic curve, ignoring a higher gas consumption and that the library is then free of bugs. Note that there are a few exceptional points, for example, when $G$ is the opposite of $Q$, where the library does not work as it is and runs another algorithm instead. We need to make these points explicit in the proof and assume we are not in these special cases.
+Our goal is to show that all these steps are equivalent to doing the naive operation of adding the points $u \cdot G$ and $v \cdot Q$ on the elliptic curve, under the stated input assumptions. This comparison concerns the computed point and abstracts away gas consumption. Note that there are a few exceptional points, for example, when $G$ is the opposite of $Q$, where the library does not work as it is and runs another algorithm instead. We need to make these points explicit in the proof and assume we are not in these special cases.
 
 ## 🐓 Translation to Coq
 

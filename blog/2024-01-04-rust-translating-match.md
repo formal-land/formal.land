@@ -4,7 +4,7 @@ tags: [coq-of-rust, Rust, Coq, Aleph-Zero]
 authors: []
 ---
 
-Our tool [coq-of-rust](https://github.com/formal-land/coq-of-rust) enables [formal verification](https://en.wikipedia.org/wiki/Formal_verification) of [🦀&nbsp;Rust](https://www.rust-lang.org/) code to make sure that a program has no bugs. This technique checks all possible execution paths using mathematical techniques. This is important for example to ensure the security of smart contracts written in Rust language.
+Our tool [coq-of-rust](https://github.com/formal-land/coq-of-rust) translates 🦀&nbsp;Rust code into Coq. There we can specify what a function should do and prove that its translation satisfies the specification.
 
 Our tool `coq-of-rust` works by translating Rust programs to the general proof system [🐓&nbsp;Coq](https://coq.inria.fr/). Here we explain how we translate[&nbsp;`match` patterns](https://doc.rust-lang.org/book/ch06-02-match.html) from Rust to Coq. The specificity of Rust patterns is to be able to match values either by value or reference.
 
@@ -12,7 +12,7 @@ Our tool `coq-of-rust` works by translating Rust programs to the general proof s
 
 :::tip Purchase
 
-To formally verify your Rust codebase and improve the security of your application, email us at&nbsp;[&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)! Formal verification is the only way to prevent all bugs by exploring all possible executions of your program.
+To formally verify your Rust codebase and improve the security of your application, email us at&nbsp;[&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!
 
 :::
 
