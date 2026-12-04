@@ -330,6 +330,18 @@ const FaqList: FaqItem[] = [
       </p>
     ),
   },
+  {
+    question: 'Do you verify software outside Web3?',
+    answer: (
+      <p>
+        Yes. We can help verify critical libraries, embedded software, and
+        systems code. With <a href="https://me2lon.com/">ME2LON</a>, we’re
+        working to bring formal verification to general-purpose software.
+        {' '}<a href={contactHref}>Tell us about your component</a> and what it
+        must guarantee. We’ll help you verify it.
+      </p>
+    ),
+  },
   /*
   {
     question: "What's the refund guarantee?",
@@ -449,7 +461,7 @@ function OffersSection() {
       <div className="container">
         <SectionHeader
           title="Formal verification engagements"
-          description="We scope work around the small parts of a system where proof adds the most value."
+          description="Here are the three typical kinds of engagement that we provide."
         />
         <div className={styles.offerGrid}>
           {OfferList.map(({title, icon, description}) => (
@@ -504,7 +516,7 @@ const researchProjects = [
   {
     name: 'rocq-of-rust',
     href: '/docs/tools/rocq-of-rust/introduction',
-    description: 'We use this tool to formally verify Rust programs in Rocq, including the Revm interpreter. A private, more scalable version is available on request.',
+    description: 'We made this tool to formally verify Rust programs in Rocq, including the Revm interpreter. A private, more scalable version is available on request.',
   },
   {
     name: 'rocq-of-solidity',

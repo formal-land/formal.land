@@ -104,7 +104,8 @@
   vertical-align: middle;
 }
 
-.researchList a {
+.researchList a,
+.faqAnswer a {
   color: var(--moss);
   text-decoration: underline;
   text-underline-offset: 0.18em;
