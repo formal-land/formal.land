@@ -545,7 +545,7 @@ const researchProjects = [
   },
   {
     name: 'A new separation logic',
-    description: 'Separation logic is key for reasoning about imperative code like C. We are developing new forms of logic to verify much larger codebases with AI.',
+    description: 'Separation logic is key for reasoning about imperative code like C. We are developing a new form of logic to verify much larger codebases with AI.',
   },
   {
     name: 'ME2LON',
