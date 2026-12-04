@@ -1,6 +1,4 @@
 .section {
-  --ifm-link-color: var(--moss);
-  --ifm-link-hover-color: var(--ink);
   background: var(--paper);
   color: var(--ink);
   padding: clamp(56px, 7vw, 96px) var(--page-gutter);

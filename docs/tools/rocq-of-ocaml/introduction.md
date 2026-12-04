@@ -22,7 +22,7 @@ This project was funded by the French Government and the [Tezos Foundation](http
 We use `rocq-of-ocaml` to prove properties of OCaml components. For example, we can check that a decoder recovers the value written by its encoder for all values satisfying a type invariant.
 
 <Link
-  className="button button--secondary button--lg custom-not-underlined"
+  className="button button--primary button--lg custom-not-underlined"
   href="mailto:&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;"
 >
   Contact us

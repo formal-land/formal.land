@@ -2,8 +2,6 @@
 title: Audits
 ---
 
-import Link from '@docusaurus/Link';
-
 ## Audit Reports
 
 These reports cover proofs, specifications, tooling, and benchmarks. Each describes the code examined and the results for that milestone.
@@ -29,12 +27,7 @@ Engagements can take the form of:
 - a **subscription** to verify your code as it evolves,
 - **consulting** to train you to use our tools or formal verification in general.
 
-<Link
-  className="button button--warning button--lg"
-  href="mailto:contact@formal.land?subject=Formal%20verification%20project"
->
-  Email us about a project
-</Link>
+To discuss a project, email [contact@formal.land](mailto:contact@formal.land?subject=Formal%20verification%20project).
 
 We use **formal verification** and **interactive theorem proving** with [Rocq](https://rocq-prover.org/) and [Lean](https://lean-lang.org/) to cover software behaviors that are difficult to validate exhaustively with tests alone.
 
@@ -43,5 +36,3 @@ The output is a **machine-checked proof** for specified properties of the softwa
 We can rerun the proofs when the code changes. A change to a dependency can also require updates to the specifications and proofs that rely on it.
 
 Our tools are **open source**, documented, and available on our [GitHub](https://github.com/formal-land). We rely on the proof system Rocq so that the verification work remains inspectable and maintainable on your side as well.
-
-<!-- Contact us on [📧 &#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land) to get started! -->

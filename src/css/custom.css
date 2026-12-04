@@ -1,31 +1,175 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
-:root {
-  --formal-land-green-dark: #173f33;
-  --ifm-color-primary: var(--formal-land-green-dark);
-  --ifm-color-primary-dark: #14382e;
-  --ifm-color-primary-darker: #113228;
-  --ifm-color-primary-darkest: #0c241d;
-  --ifm-color-primary-light: #1f5444;
-  --ifm-color-primary-lighter: #286a56;
-  --ifm-color-primary-lightest: #337f68;
-  --ifm-code-font-size: 95%;
-  --ifm-footer-padding-vertical: 32px;
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../fonts/instrument-serif/regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
-html[data-theme='dark'] {
-  --ifm-color-primary: #88c12f;
-  --ifm-color-primary-dark: #7aad2a;
-  --ifm-color-primary-darker: #6d9a25;
-  --ifm-color-primary-darkest: #5f8522;
-  --ifm-color-primary-light: #9fd446;
-  --ifm-color-primary-lighter: #b6e56c;
-  --ifm-color-primary-lightest: #c9ef92;
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../fonts/instrument-serif/italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f5eb;
+  --card-paper: #fffdf6;
+  --ink: #203d30;
+  --body-ink: #425247;
+  --moss: #526638;
+  --rule: #cecfc0;
+  --plate-disc: #eaebda;
+  --plate-ring: #dadcc9;
+  --forest: #1c3c31;
+  --cream: #faf6e9;
+  --gold: #efbd67;
+  --display-type: 'Instrument Serif', Georgia, serif;
+  --page-gutter: clamp(1.25rem, 5.5vw, 6rem);
+  --page-width: 77rem;
+  --action: #06773f;
+  --action-hover: #065f33;
+  --ifm-code-font-size: 95%;
+  --ifm-footer-padding-vertical: 32px;
+  --ifm-navbar-background-color: var(--paper);
+  --ifm-navbar-link-color: var(--ink);
+  --ifm-navbar-link-hover-color: var(--moss);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-height: 4.25rem;
+}
+
+:root[data-theme='dark'] {
+  --paper: #1c2a23;
+  --card-paper: #26372c;
+  --ink: #f4f1de;
+  --body-ink: #d3dbc9;
+  --moss: #becd98;
+  --rule: #435247;
+  --plate-disc: #303e2d;
+  --plate-ring: #414e38;
+  --forest: #122a22;
+}
+
+:root,
+:root[data-theme='dark'] {
+  --ifm-background-color: var(--paper);
+  --ifm-background-surface-color: var(--card-paper);
+  --ifm-color-content: var(--ink);
+  --ifm-color-content-secondary: var(--body-ink);
+  --ifm-font-color-base: var(--body-ink);
+  --ifm-heading-color: var(--ink);
+  --ifm-color-primary: var(--moss);
+  --ifm-color-primary-dark: color-mix(in srgb, var(--moss) 90%, black);
+  --ifm-color-primary-darker: color-mix(in srgb, var(--moss) 85%, black);
+  --ifm-color-primary-darkest: color-mix(in srgb, var(--moss) 70%, black);
+  --ifm-color-primary-light: color-mix(in srgb, var(--moss) 90%, white);
+  --ifm-color-primary-lighter: color-mix(in srgb, var(--moss) 85%, white);
+  --ifm-color-primary-lightest: color-mix(in srgb, var(--moss) 70%, white);
+  --ifm-link-color: var(--moss);
+  --ifm-link-hover-color: var(--ink);
+  --ifm-menu-color: var(--body-ink);
+  --ifm-menu-color-active: var(--ink);
+  --ifm-menu-color-background-active: var(--plate-disc);
+  --ifm-menu-color-background-hover: var(--plate-disc);
+  --ifm-breadcrumb-item-background-active: var(--plate-disc);
+  --ifm-toc-border-color: var(--rule);
+  --ifm-hr-background-color: var(--rule);
+  --ifm-code-background: var(--plate-disc);
+}
+
+div[role='banner'] {
+  border: 0;
+}
+
+.navbar {
+  background-color: color-mix(in srgb, var(--paper) 96%, transparent);
+  border-bottom: 1px solid var(--rule);
+  padding-inline: var(--page-gutter);
+}
+
+.navbar__inner {
+  margin-inline: auto;
+  max-width: var(--page-width);
+}
+
+.navbar__brand {
+  color: var(--ink);
+  margin-right: clamp(1rem, 3vw, 3rem);
+}
+
+.navbar__title {
+  font: 400 1.8rem/1 var(--display-type);
+  letter-spacing: -0.02em;
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+}
+
+.footer--dark {
+  --ifm-footer-background-color: var(--forest);
+  --ifm-footer-color: var(--cream);
+  --ifm-footer-title-color: var(--cream);
+  --ifm-footer-link-color: #d9e3d6;
+  --ifm-footer-link-hover-color: var(--gold);
+  padding-inline: var(--page-gutter);
+}
+
+.footer .container {
+  max-width: var(--page-width);
+  padding-inline: 0;
+}
+
+:is(.theme-doc-markdown, .blog-wrapper main) :is(h1, h2) {
+  color: var(--ink);
+  font-family: var(--display-type);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+:is(.theme-doc-markdown, .blog-wrapper main) h1 {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+}
+
+:is(.theme-doc-markdown, .blog-wrapper main) h2 {
+  font-size: clamp(2.05rem, 3vw, 2.8rem);
+}
+
+.markdown a:not(.button, .hash-link) {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.markdown .button--primary {
+  --ifm-button-background-color: var(--action);
+  --ifm-button-border-color: var(--action);
+  --ifm-button-color: var(--cream);
+  border-radius: 0.25rem;
+}
+
+.markdown .button--primary:is(:hover, :focus-visible) {
+  --ifm-button-background-color: var(--action-hover);
+  --ifm-button-border-color: var(--action-hover);
+  color: var(--cream);
+}
+
+@media (min-width: 997px) {
+  :is(.docs-wrapper, .blog-wrapper) .main-wrapper {
+    margin-inline: auto;
+    max-width: var(--page-width);
+    width: calc(100% - var(--page-gutter) - var(--page-gutter));
+  }
+
+  .docs-wrapper .main-wrapper {
+    --doc-sidebar-width: clamp(12.5rem, 16vw, 15rem);
+  }
+
+  .docs-wrapper main > .container {
+    padding-inline-start: clamp(1.5rem, 3vw, 3rem);
+  }
 }
 
 .docusaurus-highlight-code-line {

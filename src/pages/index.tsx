@@ -2,7 +2,6 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {HtmlClassNameProvider} from '@docusaurus/theme-common';
 import HomepageFeatures from '../components/HomepageFeatures';
 import styles from './index.module.css';
 
@@ -122,17 +121,15 @@ export default function Home(): JSX.Element {
   const {siteConfig} = useDocusaurusContext();
 
   return (
-    <HtmlClassNameProvider className={styles.fieldGuideHome}>
-      <Layout
-        title={siteConfig.tagline}
-        description="Formal Land uses Rocq and Lean to verify Rust programs, smart contracts, and zero-knowledge circuits."
-      >
-        <main>
-          <HomepageHeader />
-          <FieldGuide />
-          <HomepageFeatures />
-        </main>
-      </Layout>
-    </HtmlClassNameProvider>
+    <Layout
+      title={siteConfig.tagline}
+      description="Formal Land uses Rocq and Lean to verify Rust programs, smart contracts, and zero-knowledge circuits."
+    >
+      <main>
+        <HomepageHeader />
+        <FieldGuide />
+        <HomepageFeatures />
+      </main>
+    </Layout>
   );
 }
