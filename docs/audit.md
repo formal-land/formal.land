@@ -1,5 +1,5 @@
 ---
-title: Web3 audits
+title: Audits
 ---
 
 import Link from '@docusaurus/Link';

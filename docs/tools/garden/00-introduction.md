@@ -9,7 +9,7 @@ title: Introduction
 
 :::
 
-Link: [github.com/formal-land/garden](https://github.com/formal-land/garden) This project is funded thanks to the [Ethereum Foundation&nbsp;✨](https://ethereum.foundation/) and the [Verified zkEVM](https://verified-zkevm.org/) project.
+Link: [github.com/formal-land/garden](https://github.com/formal-land/garden) This project is funded thanks to the [Ethereum Foundation](https://ethereum.foundation/) and the [Verified zkEVM](https://verified-zkevm.org/) project.
 
 
 ## Overview

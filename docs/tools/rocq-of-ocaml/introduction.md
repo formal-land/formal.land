@@ -7,13 +7,13 @@ import Link from '@docusaurus/Link';
 
 :::note
 
-This project was funded by the French Government&nbsp;🇫🇷 and the [Tezos Foundation](https://tezos.foundation/).
+This project was funded by the French Government and the [Tezos Foundation](https://tezos.foundation/).
 
 :::
 
-[**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) is a **formal verification** tool with **interactive theorem proving&nbsp;💫** for the **[🐫&nbsp;OCaml](https://ocaml.org/) programming language**.
+[**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) is a **formal verification** tool with **interactive theorem proving** for the **[OCaml](https://ocaml.org/) programming language**.
 
-[**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) is a transpiler from the OCaml programming language to the [🐓&nbsp;Rocq](https://rocq-prover.org/) proof language. It allows **formal verification** on OCaml programs. We developed it for the [Tezos](https://tezos.com/) crypto-currency, translating the protocol and proving properties of selected modules in [Coq Tezos of OCaml&nbsp;💫](https://formal-land.gitlab.io/coq-tezos-of-ocaml/). The <a href="/reports/tezos/book/">milestone reports</a> distinguish completed proofs from assumptions. The sources are on [Github](https://github.com/formal-land/rocq-of-ocaml).
+[**rocq-of-ocaml**](https://github.com/formal-land/rocq-of-ocaml) is a transpiler from the OCaml programming language to the [Rocq](https://rocq-prover.org/) proof language. It allows **formal verification** on OCaml programs. We developed it for the [Tezos](https://tezos.com/) crypto-currency, translating the protocol and proving properties of selected modules in [Coq Tezos of OCaml](https://formal-land.gitlab.io/coq-tezos-of-ocaml/). The <a href="/reports/tezos/book/">milestone reports</a> distinguish completed proofs from assumptions. The sources are on [Github](https://github.com/formal-land/rocq-of-ocaml).
 
 `rocq-of-ocaml` generates idiomatic and human readable Rocq code. Technically speaking, this is a [shallow embedding](https://cstheory.stackexchange.com/questions/1370/shallow-versus-deep-embeddings) of OCaml into Rocq. We support the purely functional parts of OCaml, including advanced features such as functors, first-class modules, and GADTs. Side-effects in an OCaml program can be translated when represented by a monad.
 
@@ -25,7 +25,7 @@ We use `rocq-of-ocaml` to prove properties of OCaml components. For example, we 
   className="button button--secondary button--lg custom-not-underlined"
   href="mailto:&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;"
 >
-  <span>🦸&nbsp;Contact us!</span>
+  Contact us
 </Link>
 
 :::

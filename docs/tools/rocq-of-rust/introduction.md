@@ -3,8 +3,6 @@ id: introduction
 title: Introduction
 ---
 
-import Link from '@docusaurus/Link';
-
 :::note
 
 This project was funded by the [Ethereum Foundation](https://ethereum.foundation/) and the [Aleph Zero Foundation](https://alephzero.org/).
@@ -13,22 +11,9 @@ This project was funded by the [Ethereum Foundation](https://ethereum.foundation
 
 [**rocq-of-rust**](https://github.com/formal-land/rocq-of-rust) translates Rust code into Rocq. We write a specification for the function we want to check, then prove that its translation satisfies the specification. A proof covers every input allowed by its hypotheses. Applying it to the Rust program also relies on the translator, the Rust semantics in Rocq, and any assumptions about dependencies.
 
-:::tip Service
-
-For an example, see [how we specified Revm’s `CALLDATASIZE` instruction](/blog/2026/02/23/revm-formal-specification-report#walkthrough-the-calldatasize-instruction). The report records which instruction proofs we finished and which obligations remain open.
-
-<Link
-  className="button button--secondary button--lg custom-not-underlined"
-  href="mailto:&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;"
->
-  <span>🦸&nbsp;Contact us!&nbsp;</span>
-</Link>
-
-:::
-
 ## How it works
 
-It converts Rust programs to the [🐓&nbsp;Rocq](https://rocq-prover.org/) proof system. You access the source on [GitHub](https://github.com/formal-land/rocq-of-rust). `rocq-of-rust` represents the Rust syntax explicitly in Rocq. We run the translation from the [THIR](https://rustc-dev-guide.rust-lang.org/thir.html) level of the Rust compiler. The generated Rocq code is more verbose than the source Rust as we explicit all the low-level details, such as the sequencing of effects or the implicit borrowing/dereferencing.
+It converts Rust programs to the [Rocq](https://rocq-prover.org/) proof system. You access the source on [GitHub](https://github.com/formal-land/rocq-of-rust). `rocq-of-rust` represents the Rust syntax explicitly in Rocq. We run the translation from the [THIR](https://rustc-dev-guide.rust-lang.org/thir.html) level of the Rust compiler. The generated Rocq code is more verbose than the source Rust as we explicit all the low-level details, such as the sequencing of effects or the implicit borrowing/dereferencing.
 
 ## Example
 

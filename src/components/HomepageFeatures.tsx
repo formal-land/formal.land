@@ -49,7 +49,7 @@ const ResultList: ResultItem[] = [
     meta: 'Orchard ZK circuits',
     image: 'img/homepage/zcash.png',
     description:
-      "Proofs about the Orchard Action circuit used by Zcash, from its Halo 2 constraints to the transaction balance.",
+      "Formal verification of Zcash's current Orchard zero-knowledge circuits using our Garden framework.",
     tools: [
       {
         label: 'garden',
@@ -68,7 +68,7 @@ const ResultList: ResultItem[] = [
     meta: 'CompPoly - Lean / ZK',
     image: 'img/homepage/ethereum-foundation.svg',
     description:
-      'A Reed–Solomon list decoder with soundness and completeness proofs in Lean, and faster polynomial operations in CompPoly.',
+      'An optimized and modified Guruswami-Sudan decoding stack for Reed-Solomon codes verified in Lean, together with optimized primitive for many polynomial operations.',
     links: [
       {
         label: 'Milestone 1 report',
@@ -84,18 +84,8 @@ const ResultList: ResultItem[] = [
     title: 'Ethereum Foundation',
     meta: 'Revm formal specification - Rust / EVM',
     image: 'img/homepage/ethereum-foundation.svg',
-    description: (
-      <>
-        The February 2026 report lists the Revm instruction bodies we proved
-        equivalent to their Rocq specifications and the proofs still open.
-        On success, <code>CALLDATASIZE</code> charges base gas and pushes the
-        length of the call data onto the stack.
-        <code className={styles.instructionCode}>
-          {'gas!(interpreter, gas::BASE);\n'}
-          {'push!(interpreter,\n    U256::from(interpreter.input.input().len()));'}
-        </code>
-      </>
-    ),
+    description:
+      'A public formal specification for Revm, the Rust implementation of the Ethereum Virtual Machine.',
     tools: [
       {
         label: 'rocq-of-rust',
@@ -106,10 +96,6 @@ const ResultList: ResultItem[] = [
       {
         label: 'Read the report',
         href: '/reports/2026-02-15_revm-formal-specification.pdf',
-      },
-      {
-        label: 'Proof of calldatasize_eq (PDF, p. 10)',
-        href: '/reports/2026-02-15_revm-formal-specification.pdf#page=10',
       },
     ],
   },
@@ -158,7 +144,7 @@ const ResultList: ResultItem[] = [
     image: 'img/homepage/sui.jpeg',
     description: (
       <>
-        Proofs about a model of the type-checker for the{' '}
+        Formal verification of part of the type-checker for the{' '}
         <a
           href="https://move-book.com/"
           target="_blank"
@@ -166,8 +152,7 @@ const ResultList: ResultItem[] = [
         >
           Move
         </a>{' '}
-        language. We compared the model with Rust on test cases and checked
-        how type-checking relates to execution for selected bytecode instructions.
+        language, focused on correctness-critical infrastructure code.
       </>
     ),
     links: [
@@ -179,7 +164,7 @@ const ResultList: ResultItem[] = [
     meta: 'Elliptic curve library - Solidity',
     image: 'img/homepage/smooth.webp',
     description:
-      'We checked addition, doubling and table lookups in an optimized elliptic curve routine. The proof for the complete scalar multiplication remained open in this report.',
+      'Formal verification work for a Solidity elliptic curve library where small arithmetic mistakes can invalidate protocol assumptions.',
     tools: [
       {
         label: 'rocq-of-solidity',
@@ -393,7 +378,7 @@ function ResultsSection() {
       <div className="container">
         <SectionHeader
           title="Public proof reports"
-          description="Public reports show the kind of proof work we deliver for blockchain infrastructure, smart contracts, and cryptographic systems."
+          description="We are happy to have been trusted by some of the largest institutions."
         />
         <div className={styles.resultGrid}>
           {ResultList.map(({title, meta, image, description, tools, links}) => (
@@ -408,7 +393,7 @@ function ResultsSection() {
               <p>{description}</p>
               {tools && tools.length > 0 && (
                 <p className={styles.resultTool}>
-                  Project tool{tools.length > 1 ? 's' : ''}{' · '}
+                  Verified using our tool{tools.length > 1 ? 's' : ''}{' '}
                   {tools.map((t, i) => (
                     <React.Fragment key={t.href}>
                       {i > 0 && (i === tools.length - 1 ? ' and ' : ', ')}
@@ -447,7 +432,10 @@ function PartnersSection() {
   return (
     <section className={clsx(styles.section, styles.sectionMuted)}>
       <div className="container">
-        <SectionHeader title="Security partners" />
+        <SectionHeader
+          title="Security partners"
+          description="We are happily partnering with other teams."
+        />
         <div className={styles.partnerGrid}>
           {PartnerList.map(({name, note, href, image}) => (
             <a

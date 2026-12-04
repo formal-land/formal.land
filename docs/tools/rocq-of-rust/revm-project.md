@@ -32,11 +32,11 @@ Our goal is to formally specify the implementation of [Revm](https://github.com/
 
 The specifications give us a starting point for further work on compatibility between Revm releases, equivalence with [Geth](https://github.com/ethereum/go-ethereum), and correctness of a compiled RISC-V binary. Each of these goals requires additional proofs.
 
-If you want to discuss about this project, contact us at&nbsp;[&nbsp;💌&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!
+If you want to discuss about this project, contact us at [&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;](mailto:contact@formal.land)!
 
 :::note Ethereum Foundation
 
-This project is funded by the [🪁&nbsp;Ethereum Foundation](https://ethereum.foundation/), to whom we are grateful.
+This project is funded by the [Ethereum Foundation](https://ethereum.foundation/), to whom we are grateful.
 
 :::
 

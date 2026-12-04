@@ -26,7 +26,7 @@ Here is what we have as an input:
 - Lists of known vulnerabilities:
   - A GitHub repository grouping the vulnerabilities in main categories: [github.com/kadenzipfel/smart-contract-vulnerabilities](https://github.com/kadenzipfel/smart-contract-vulnerabilities)
   - The list of audit reports from Code4rena: [code4rena.com/reports](https://code4rena.com/reports)
-  - The [🐸&nbsp;rekt blog](https://rekt.news/)
+  - The [rekt blog](https://rekt.news/)
 
 On the side of formal verification, we can leverage these techniques:
 

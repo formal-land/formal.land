@@ -84,9 +84,7 @@ function HomepageHeader() {
 function RustValueExample() {
   return (
     <figure className={styles.specimen}>
-      <figcaption className={styles.sourceLabel}>
-        Rocq · simplified Rust values (with <code>-impredicative-set</code>)
-      </figcaption>
+      <figcaption className={styles.sourceLabel}>Rocq</figcaption>
       <pre className={styles.source}>
         <code>
           <i>Inductive</i> Value : <i>Set</i>{' '}<span className={styles.definitionSymbol}>:=</span>{'\n'}

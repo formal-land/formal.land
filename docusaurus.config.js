@@ -196,7 +196,7 @@ const config = {
             title: 'Content',
             items: [
               {
-                label: 'Web3 audits',
+                label: 'Audits',
                 to: '/docs/audit',
               },
               {

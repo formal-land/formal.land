@@ -237,17 +237,6 @@
   line-height: 1.6;
 }
 
-.instructionCode {
-  background: var(--paper);
-  color: var(--ink);
-  display: block;
-  font-size: 0.85rem;
-  margin-top: 0.75rem;
-  overflow-wrap: anywhere;
-  padding: 0.65rem 0.85rem;
-  white-space: pre-wrap;
-}
-
 .resultTool {
   color: var(--body-ink) !important;
   font-size: 0.92rem;

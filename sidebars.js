@@ -15,11 +15,7 @@ module.exports = {
 
   // But you can create a sidebar manually
   sidebar: [
-    {
-      type: 'doc',
-      id: 'audit',
-      label: 'Web3 audits',
-    },
+    'audit',
     {
       type: 'category',
       label: 'Tools',
