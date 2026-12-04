@@ -138,17 +138,11 @@
   max-width: 31rem;
 }
 
-.contact,
-.textLink {
+.contact {
   align-items: center;
   display: inline-flex;
-  font-size: 0.95rem;
   font-weight: 600;
-  gap: 0.75rem;
   min-height: 44px;
-}
-
-.contact {
   background: #06773f;
   border-radius: 0.25rem;
   color: var(--cream);
@@ -224,18 +218,6 @@
   50% { transform: translate(1px, -1px); }
 }
 
-.textLink,
-.textLink:hover {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--rule);
-  text-underline-offset: 0.3em;
-}
-
-.textLink:hover {
-  text-decoration-color: currentColor;
-}
-
 .plate {
   margin: 0;
 }
@@ -304,22 +286,9 @@
   max-width: 31rem;
 }
 
-.observation code {
-  background: transparent;
-  border: 0;
-  color: var(--cream);
-  padding: 0;
-}
-
-.fieldNote .textLink {
-  text-decoration-color: #839a88;
-}
-
-.fieldNote .textLink:hover {
-  text-decoration-color: var(--cream);
-}
-
 .specimen {
+  container-type: inline-size;
+  margin: 0;
   background: #162f27;
   border: 1px solid #53695a;
   border-radius: 0.3rem;
@@ -328,26 +297,24 @@
 }
 
 .sourceLabel {
-  align-items: baseline;
   color: #c4cfbf;
-  display: flex;
-  font: 0.8rem/1.5 var(--ifm-font-family-monospace);
-  justify-content: space-between;
-}
-
-.sourceLabel span:last-child {
-  color: var(--gold);
+  font: 0.8rem/1.5 var(--ifm-font-family-base);
 }
 
 .source {
   background: transparent;
-  border-bottom: 1px solid #435c4e;
   border-radius: 0;
   color: var(--cream);
-  font: clamp(0.9rem, 1.5vw, 1.25rem)/1.5 var(--ifm-font-family-monospace);
+  font: 400 clamp(0.95rem, 5.6cqi, 1.9rem)/1.45 var(--display-type);
   margin: 0;
-  padding: 0.8rem 0 1.25rem;
-  white-space: pre-wrap;
+  padding: 0.8rem 0 0;
+  white-space: pre;
+}
+
+.definitionSymbol {
+  color: var(--gold);
+  font: 0.8em/1 'Cambria Math', 'STIX Two Math', 'STIX Math', Georgia, serif;
+  letter-spacing: -0.035em;
 }
 
 .source code {
@@ -355,80 +322,28 @@
   font: inherit;
 }
 
-.source b,
-.equation strong {
+.source b {
   color: var(--gold);
   font-weight: 400;
 }
 
-.cases {
-  border: 0;
-  display: flex;
-  gap: 0.4rem;
-  margin: 1rem 0 0.4rem;
-  padding: 0;
+.source i {
+  color: #cbdcbd;
+  font-style: italic;
 }
 
-.cases label {
-  cursor: pointer;
-  position: relative;
-}
-
-.cases label span {
-  border: 1px solid #647766;
-  border-radius: 0.2rem;
-  color: #e0e7dc;
-  display: block;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  padding: 0.3rem 0.65rem;
-}
-
-.cases input:checked + span {
-  background: #e3e7d5;
-  border-color: #e3e7d5;
-  color: #183527;
-}
-
-.cases label:hover span {
-  border-color: var(--cream);
-}
-
-.visuallyHidden,
-.cases input {
-  clip-path: inset(50%);
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-}
-
-.cases input:focus-visible + span,
 .fieldNote a:focus-visible,
 .hero a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
-.cases input:focus-visible + span,
 .fieldNote a:focus-visible {
   outline-color: var(--gold);
 }
 
 .hero a:focus-visible {
   outline-color: var(--ink);
-}
-
-.equation {
-  display: block;
-  font: 400 clamp(1.65rem, 2.5vw, 2.35rem)/1.4 var(--display-type);
-}
-
-.equation sup {
-  font-size: 0.56em;
 }
 
 @media (max-width: 800px) {

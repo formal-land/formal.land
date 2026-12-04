@@ -26,8 +26,8 @@ type PartnerItem = {
 
 type OfferItem = {
   title: string;
+  icon: React.ReactNode;
   description: string;
-  bullets: string[];
 };
 
 type CapabilityItem = {
@@ -121,6 +121,24 @@ const ResultList: ResultItem[] = [
     ],
   },
   {
+    title: 'Solana',
+    meta: 'Smart contracts audit with AI & FV',
+    image: 'img/homepage/solana.svg',
+    description: (
+      <>
+        Excalead uses AI and Rocq to verify Solana contracts. It earned an{' '}
+        <a href="https://blog.colosseum.com/announcing-the-winners-of-the-solana-cypherpunk-hackathon/">
+          honorable mention
+        </a>{' '}
+        in the Infrastructure track of the 2025 Solana Cypherpunk Hackathon.
+      </>
+    ),
+    links: [
+      {label: 'Visit Excalead', href: 'https://excalead.github.io/'},
+      {label: 'View on GitHub', href: 'https://github.com/Excalead'},
+    ],
+  },
+  {
     title: 'Sui',
     meta: 'Move type-checker - Rust',
     image: 'img/homepage/sui.jpeg',
@@ -207,33 +225,38 @@ const PartnerList: PartnerItem[] = [
 const OfferList: OfferItem[] = [
   {
     title: 'Formal verification audit',
+    icon: (
+      <>
+        <path d="M6 2.5h8l4.5 4.5v13a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z" />
+        <path d="M14 2.5V7h4.5Z" />
+        <path d="M8 14l2.5 2.5 4.5-5" />
+      </>
+    ),
     description:
       'A focused engagement for a code snapshot where a small set of high-value properties needs stronger evidence than tests can provide.',
-    bullets: [
-      'Choose the component and properties to verify',
-      'Build machine-checked Rocq/Lean proof artifacts',
-      'Deliver a report that engineering teams can inspect',
-    ],
   },
   {
-    title: 'Ongoing verification subscription',
+    title: 'Verification subscription',
+    icon: (
+      <>
+        <path d="M3.5 9a9 9 0 0 1 17-1M20.5 3.5V8H16" />
+        <path d="M20.5 15a9 9 0 0 1-17 1M3.5 20.5V16H8" />
+        <path d="m8.5 12 2.5 2.5 4.5-5" />
+      </>
+    ),
     description:
       'A recurring workflow for teams that need proofs to remain useful as requirements, code, or dependencies change.',
-    bullets: [
-      'Track changes in selected critical components',
-      'Replay and update proofs during release work',
-      'Keep verification cost focused on what changed',
-    ],
   },
   {
-    title: 'Consulting, tooling, and training',
+    title: 'Consulting and training',
+    icon: (
+      <>
+        <path d="M20 8.5a3 3 0 0 1 2 2.8v4a3 3 0 0 1-2 2.8v3l-4.5-3H12a3 3 0 0 1-3-2.1" />
+        <path d="M5 3.5h9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H8l-4.5 3v-3.4A3 3 0 0 1 2 10.5v-4a3 3 0 0 1 3-3Z" />
+      </>
+    ),
     description:
       'Expert support for teams adopting formal methods or connecting production languages to Rocq/Lean proof workflows.',
-    bullets: [
-      'Design specifications around real engineering requirements',
-      'Build source-level translation and proof tooling',
-      'Train teams to maintain proof artifacts over time',
-    ],
   },
 ];
 
@@ -429,15 +452,20 @@ function OffersSection() {
           description="We scope work around the small parts of a system where proof adds the most value."
         />
         <div className={styles.offerGrid}>
-          {OfferList.map(({title, description, bullets}) => (
+          {OfferList.map(({title, icon, description}) => (
             <article key={title} className={styles.offerCard}>
-              <h3>{title}</h3>
+              <h3>
+                <svg
+                  className={styles.offerIcon}
+                  width="24" height="24" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" strokeWidth="1.5"
+                  strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+                >
+                  {icon}
+                </svg>
+                {title}
+              </h3>
               <p>{description}</p>
-              <ul>
-                {bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>
@@ -505,7 +533,7 @@ const researchProjects = [
   },
   {
     name: 'A new separation logic',
-    description: 'Separation logic is a key tool for reasoning about imperative code at scale, including programs written in C. We are developing new forms of separation logic to verify much larger codebases with AI.',
+    description: 'Separation logic is key for reasoning about imperative code like C. We are developing new forms of logic to verify much larger codebases with AI.',
   },
   {
     name: 'ME2LON',
@@ -522,7 +550,7 @@ const researchProjects = [
 
 function ResearchSection() {
   return (
-    <section className={styles.section} aria-labelledby="research">
+    <section className={clsx(styles.section, styles.sectionMuted)} aria-labelledby="research">
       <div className="container">
         <div className={styles.sectionHeader}>
           <h2 id="research">Research</h2>
@@ -597,11 +625,9 @@ export default function HomepageFeatures(): JSX.Element {
   return (
     <>
       <ResultsSection />
-      <PartnersSection />
-      <OffersSection />
-      <CapabilitiesSection />
       <ResearchSection />
-      <ProcessSection />
+      <OffersSection />
+      <PartnersSection />
       <FaqSection />
     </>
   );

@@ -1,6 +1,5 @@
-import React, {useState} from 'react';
+import React from 'react';
 import Layout from '@theme/Layout';
-import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {HtmlClassNameProvider} from '@docusaurus/theme-common';
@@ -82,74 +81,39 @@ function HomepageHeader() {
   );
 }
 
-function AdditionExample() {
-  const [overflow, setOverflow] = useState(true);
-
+function RustValueExample() {
   return (
-    <div className={styles.specimen}>
-      <div className={styles.sourceLabel}>
-        <span>revm / arithmetic.rs</span>
-        <span>Rust</span>
-      </div>
+    <figure className={styles.specimen}>
+      <figcaption className={styles.sourceLabel}>Rocq</figcaption>
       <pre className={styles.source}>
-        <code>*op2 = op1.<b>wrapping_add</b>(*op2);</code>
+        <code>
+          <i>Inductive</i> Value : <i>Set</i>{' '}<span className={styles.definitionSymbol}>:=</span>{'\n'}
+          {'| '}<b>Integer</b> (z : Z){'\n'}
+          {'| '}<b>Closure</b>{' {Value M : '}<i>Set</i>{'} (f : Value -> M).'}
+        </code>
       </pre>
-      <fieldset className={styles.cases}>
-        <legend className={styles.visuallyHidden}>Choose a 256-bit addition</legend>
-        <label>
-          <input
-            type="radio"
-            name="addition"
-            checked={!overflow}
-            onChange={() => setOverflow(false)}
-          />
-          <span>Below the limit</span>
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="addition"
-            checked={overflow}
-            onChange={() => setOverflow(true)}
-          />
-          <span>Overflow</span>
-        </label>
-      </fieldset>
-      <output className={styles.equation} aria-live="polite" aria-atomic="true">
-        <span aria-hidden="true">
-          (2<sup>256</sup> − {overflow ? '1' : '2'}) + 1
-          {' → '}
-          <strong>{overflow ? '0' : <>2<sup>256</sup> − 1</>}</strong>
-        </span>
-        <span className={styles.visuallyHidden}>
-          {overflow
-            ? 'The largest 256-bit value plus one wraps to zero.'
-            : 'One less than the largest 256-bit value plus one equals the largest value.'}
-        </span>
-      </output>
-    </div>
+    </figure>
   );
 }
 
 function FieldGuide() {
   return (
-    <section className={styles.fieldNote} aria-labelledby="addition-title">
+    <section className={styles.fieldNote} aria-labelledby="philosophy">
       <div className={styles.spread}>
         <div>
-          <h2 id="addition-title">When 256 bits overflow</h2>
+          <h2 id="philosophy">Philosophy</h2>
           <p className={styles.observation}>
-            The Ethereum Virtual Machine’s <code>ADD</code> instruction keeps
-            only the lowest 256 bits of a sum. Add one to the largest value it
-            can hold and the result wraps to zero.
+            We audit your blockchain code, from smart contracts to infrastructure,
+            to help you prepare for increasingly sophisticated AI-assisted attacks.
           </p>
-          <Link
-            className={styles.textLink}
-            to="/blog/2025/07/06/functional-specification-add#rocq-specification"
-          >
-            Read the Rocq specification <span aria-hidden="true">→</span>
-          </Link>
+          <p className={styles.observation}>
+            Since 2021, we’ve focused on full formal verification and invested
+            heavily in interactive theorem proving, the most advanced form of
+            verification. We work with PhD specialists and proof engineers who
+            use Rocq and Lean.
+          </p>
         </div>
-        <AdditionExample />
+        <RustValueExample />
       </div>
     </section>
   );
@@ -162,7 +126,7 @@ export default function Home(): JSX.Element {
     <HtmlClassNameProvider className={styles.fieldGuideHome}>
       <Layout
         title={siteConfig.tagline}
-        description="Formal Land uses Rocq and Lean to verify Rust programs, smart contracts, and zero-knowledge circuits. Explore a worked example from the Ethereum Virtual Machine."
+        description="Formal Land uses Rocq and Lean to verify Rust programs, smart contracts, and zero-knowledge circuits."
       >
         <main>
           <HomepageHeader />
