@@ -97,6 +97,13 @@
   font-weight: 650;
 }
 
+.researchLogo {
+  border-radius: 0.25rem;
+  margin-right: 0.55rem;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
 .researchList a {
   color: var(--moss);
   text-decoration: underline;

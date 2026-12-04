@@ -55,6 +55,7 @@
 }
 
 .fieldGuideHome :global(.navbar) {
+  background-color: color-mix(in srgb, var(--paper) 96%, transparent);
   border-bottom: 1px solid var(--rule);
   padding-inline: var(--page-gutter);
 }

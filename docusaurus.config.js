@@ -135,7 +135,7 @@ const config = {
           {
             to: 'docs/audit',
             position: 'left',
-            label: 'Web3 audits',
+            label: 'Audits',
           },
           {
             to: 'docs/tools',
