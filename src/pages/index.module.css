@@ -117,6 +117,13 @@
   display: block;
 }
 
+.since {
+  color: var(--moss);
+  display: block;
+  font: 700 1.35rem/1.2 var(--ifm-font-family-base);
+  margin-top: clamp(1.25rem, 2vw, 2rem);
+}
+
 .introduction p,
 .observation {
   font-size: clamp(1rem, 1.3vw, 1.16rem);
@@ -126,16 +133,8 @@
 
 .introduction p {
   color: var(--body-ink);
-  margin: 1.65rem 0 0;
+  margin: clamp(1.75rem, 2.7vw, 2.75rem) 0 0;
   max-width: 31rem;
-}
-
-.actions {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem 1.6rem;
-  margin-top: 1.85rem;
 }
 
 .contact,
@@ -149,16 +148,79 @@
 }
 
 .contact {
-  background: var(--ink);
+  background: #06773f;
   border-radius: 0.25rem;
-  color: var(--paper);
-  padding: 0.7rem 1.15rem;
+  color: var(--cream);
+  font-size: clamp(1.3125rem, 1.9vw, 1.75rem);
+  line-height: 1.25;
+  gap: clamp(0.5rem, 1.3vw, 1.25rem);
+  justify-content: space-between;
+  margin-top: clamp(2rem, 3.2vw, 3.25rem);
+  padding: clamp(1.375rem, 2vw, 1.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  width: min(100%, 32rem);
 }
 
 .contact:hover {
-  background: var(--moss);
-  color: var(--paper);
+  background: #065f33;
+  color: var(--cream);
   text-decoration: none;
+}
+
+.flock {
+  flex: 0 0 clamp(4.75rem, 9vw, 6.5rem);
+  overflow: hidden;
+  position: relative;
+}
+
+.bird {
+  position: absolute;
+  --phase: 0;
+  --hinge: 55%;
+}
+
+.bird:nth-child(2) { --phase: -0.25; }
+.bird:nth-child(3) { --phase: -0.5; }
+.bird:nth-child(4) { --phase: -0.75; }
+.bird:nth-child(even) { --hinge: 46%; }
+
+.bird svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  transform-origin: var(--hinge) center;
+}
+
+/* The two halves meet at the body, which stays still through each stroke. */
+.leftWing {
+  clip-path: inset(0 calc(100% - var(--hinge) - 0.25px) 0 0);
+  --stroke: -30deg;
+}
+
+.rightWing {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--hinge));
+  --stroke: 30deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact:is(:hover, :focus-visible) .bird {
+    animation: drift 2.2s ease-in-out calc(2.2s * var(--phase)) infinite;
+  }
+
+  .contact:is(:hover, :focus-visible) .bird svg {
+    animation: wingbeat 0.74s ease-in-out calc(0.74s * var(--phase)) infinite;
+  }
+}
+
+@keyframes wingbeat {
+  0%, 100% { transform: skewY(0deg); }
+  42% { transform: skewY(var(--stroke)); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(-1px, 1px); }
+  50% { transform: translate(1px, -1px); }
 }
 
 .textLink,
@@ -212,8 +274,7 @@
   margin-top: 0.25rem;
 }
 
-.plate figcaption::before,
-.kicker::before {
+.plate figcaption::before {
   background: currentColor;
   content: '';
   height: 1px;
@@ -228,23 +289,6 @@
   background: var(--forest);
   color: var(--cream);
   padding-block: clamp(2.75rem, 4.3vw, 4.5rem);
-}
-
-.kicker {
-  align-items: center;
-  color: var(--gold);
-  display: flex;
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.74rem;
-  font-weight: 600;
-  gap: 0.85rem;
-  letter-spacing: 0.11em;
-  margin: 0 0 1.1rem;
-  text-transform: uppercase;
-}
-
-.kicker::before {
-  width: 1.65rem;
 }
 
 .fieldNote h2 {
@@ -413,14 +457,5 @@
 
   .introduction h1 {
     font-size: clamp(3.05rem, 13.25vw, 4rem);
-  }
-
-  .introduction p {
-    margin-top: 1.2rem;
-  }
-
-  .actions {
-    gap: 0.5rem 1.1rem;
-    margin-top: 1.3rem;
   }
 }

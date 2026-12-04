@@ -10,6 +10,44 @@ import styles from './index.module.css';
 const contactHref =
   'mailto:contact@formal.land?subject=Formal%20verification%20project';
 
+// All coordinates are in the original 512px logo, including the space between birds.
+const flockFrame = {x: 132, y: 30, width: 208, height: 130};
+const birdCrops = [
+  {x: 206, y: 111, width: 76, height: 44},
+  {x: 164, y: 85, width: 62, height: 36},
+  {x: 255, y: 66, width: 48, height: 31},
+  {x: 208, y: 43, width: 49, height: 28},
+];
+
+function ProjectContact() {
+  const logo = useBaseUrl('/img/land-512.png');
+  return (
+    <a className={styles.contact} href={contactHref}>
+      <span>Discuss a project&nbsp;<span aria-hidden="true">↗</span></span>
+      <span className={styles.flock} aria-hidden="true"
+        style={{aspectRatio: `${flockFrame.width} / ${flockFrame.height}`}}>
+        {birdCrops.map(({x, y, width, height}) => (
+          <span
+            key={x}
+            className={styles.bird}
+            style={{
+              left: `${100 * (x - flockFrame.x) / flockFrame.width}%`,
+              top: `${100 * (y - flockFrame.y) / flockFrame.height}%`,
+              width: `${100 * width / flockFrame.width}%`,
+            }}
+          >
+            {[styles.leftWing, styles.rightWing].map(wing => (
+              <svg key={wing} className={wing} viewBox={`${x} ${y} ${width} ${height}`} focusable="false">
+                <image href={logo} width="512" height="512" />
+              </svg>
+            ))}
+          </span>
+        ))}
+      </span>
+    </a>
+  );
+}
+
 function HomepageHeader() {
   const goldcrest = useBaseUrl('/img/homepage/goldcrest.webp');
 
@@ -18,19 +56,13 @@ function HomepageHeader() {
       <div className={styles.spread}>
         <div className={styles.introduction}>
           <h1>Formal verification <em>for Web3.</em></h1>
+          <span className={styles.since}>SINCE 2021</span>
           <p>
             We use Rocq and Lean to prove that critical software meets its
             specification. We work on Rust programs, smart contracts, and
             zero-knowledge circuits.
           </p>
-          <div className={styles.actions}>
-            <a className={styles.contact} href={contactHref}>
-              Discuss a project <span aria-hidden="true">↗</span>
-            </a>
-            <Link className={styles.textLink} to="/docs/audit">
-              View reports
-            </Link>
-          </div>
+          <ProjectContact />
         </div>
         <figure className={styles.plate}>
           <div className={styles.illustration}>
@@ -104,7 +136,6 @@ function FieldGuide() {
     <section className={styles.fieldNote} aria-labelledby="addition-title">
       <div className={styles.spread}>
         <div>
-          <p className={styles.kicker}>Engineering field guide</p>
           <h2 id="addition-title">When 256 bits overflow</h2>
           <p className={styles.observation}>
             The Ethereum Virtual Machine’s <code>ADD</code> instruction keeps

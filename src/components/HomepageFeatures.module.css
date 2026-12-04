@@ -41,21 +41,83 @@
   overflow-wrap: break-word;
 }
 
+.sectionHeader h2[id] {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.researchIntro > span {
+  display: block;
+  text-wrap: balance;
+}
+
+.markedEnding {
+  white-space: nowrap;
+}
+
+.marker {
+  background: transparent;
+  color: var(--cream);
+  display: inline-block;
+  isolation: isolate;
+  line-height: 1.3;
+  padding: 0.3em 0.85em;
+  position: relative;
+  white-space: nowrap;
+}
+
+.marker::before {
+  background: url('./research-marker.svg') center / 100% 100% no-repeat;
+  content: '';
+  inset: -0.06em -0.07em;
+  position: absolute;
+  transform: rotate(-1deg);
+  z-index: -1;
+}
+
+@media (forced-colors: active) {
+  .marker { background: Mark; color: MarkText; }
+  .marker::before { display: none; }
+}
+
+.researchList {
+  margin: 0 auto;
+  max-width: 56rem;
+}
+
+.researchList > div {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 2rem;
+  padding-block: 1.15rem;
+}
+
+.researchList dt {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.researchList a {
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.researchList dd {
+  color: var(--body-ink);
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .researchList > div {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
+
 .processSection .sectionHeader p,
 .processSection .sectionHeader h2 {
   color: #f8fbf7;
-}
-
-.sectionHeader .eyebrow {
-  color: var(--moss);
-  font: 600 0.74rem/1.5 var(--ifm-font-family-monospace);
-  letter-spacing: 0.11em;
-  margin: 0 0 0.75rem;
-  text-transform: uppercase;
-}
-
-.processSection .eyebrow {
-  color: var(--gold);
 }
 
 .resultGrid,

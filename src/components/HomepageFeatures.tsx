@@ -198,7 +198,7 @@ const PartnerList: PartnerItem[] = [
   },
   {
     name: 'Security4Web3',
-    note: 'Institutional blockchain security consultancy',
+    note: 'quantum security and blockchain security',
     href: 'https://security4web3.com/',
     image: 'img/homepage/partners/security4web3.png',
   },
@@ -323,17 +323,14 @@ const FaqList: FaqItem[] = [
 ];
 
 function SectionHeader({
-  eyebrow,
   title,
   description,
 }: {
-  eyebrow?: string;
   title: string;
   description?: string;
 }) {
   return (
     <div className={styles.sectionHeader}>
-      {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
       <h2>{title}</h2>
       {description && <p>{description}</p>}
     </div>
@@ -345,7 +342,6 @@ function ResultsSection() {
     <section className={styles.section}>
       <div className="container">
         <SectionHeader
-          eyebrow="Public evidence"
           title="Public proof reports"
           description="Public reports show the kind of proof work we deliver for blockchain infrastructure, smart contracts, and cryptographic systems."
         />
@@ -401,10 +397,7 @@ function PartnersSection() {
   return (
     <section className={clsx(styles.section, styles.sectionMuted)}>
       <div className="container">
-        <SectionHeader
-          eyebrow="Partners"
-          title="Web3 security partners"
-        />
+        <SectionHeader title="Security partners" />
         <div className={styles.partnerGrid}>
           {PartnerList.map(({name, note, href, image}) => (
             <a
@@ -432,7 +425,6 @@ function OffersSection() {
     <section className={styles.section}>
       <div className="container">
         <SectionHeader
-          eyebrow="What you can buy"
           title="Formal verification engagements"
           description="We scope work around the small parts of a system where proof adds the most value."
         />
@@ -459,7 +451,6 @@ function CapabilitiesSection() {
     <section className={clsx(styles.section, styles.sectionMuted)}>
       <div className="container">
         <SectionHeader
-          eyebrow="Where we fit"
           title="Built for Web3"
           description="Smart contracts, protocols, and cryptographic infrastructure where bugs are public, costly, and immutable once deployed."
         />
@@ -476,15 +467,66 @@ function CapabilitiesSection() {
   );
 }
 
-function FrontierSection() {
+const researchProjects = [
+  {
+    name: 'rocq-of-ocaml',
+    href: '/docs/tools/rocq-of-ocaml/introduction',
+    description: 'We built this translator to reason about the OCaml code behind Tezos. It brings OCaml programs, including functors and first-class modules, into Rocq.',
+  },
+  {
+    name: 'rocq-of-rust',
+    href: '/docs/tools/rocq-of-rust/introduction',
+    description: 'We translate Rust programs into Rocq to prove properties of their behavior. We have used it on the Move type checker and the Revm interpreter.',
+  },
+  {
+    name: 'rocq-of-solidity',
+    href: '/docs/tools/rocq-of-solidity/introduction',
+    description: 'We verify Solidity contracts by translating the Yul code produced by the Solidity compiler into Rocq.',
+  },
+  {
+    name: 'Garden for ZK',
+    href: '/docs/tools/garden/introduction',
+    description: 'Garden lets us prove that the constraints in a zero-knowledge circuit express its intended computation. Our work includes the Orchard circuits used by Zcash.',
+  },
+  {
+    name: 'EVM semantics',
+    href: '/blog/2026/02/23/revm-formal-specification-report',
+    description: 'Our goal is to prove that all Ethereum Virtual Machine implementations agree on each execution, including gas use and changes to state. Our formal specification of Revm is a step toward that proof.',
+  },
+  {
+    name: 'The future of separation logic',
+    description: 'How can a proof about one function stay useful inside a larger program? We are interested in reasoning about the memory a function uses and showing which parts it leaves untouched.',
+  },
+  {
+    name: 'ME2LON',
+    href: 'https://me2lon.com/',
+    description: 'Our aim with ME2LON is to bring formal verification to general-purpose software.',
+  },
+];
+
+function ResearchSection() {
   return (
-    <section className={styles.section}>
+    <section className={styles.section} aria-labelledby="research">
       <div className="container">
-        <SectionHeader
-          eyebrow="Always advancing"
-          title="Pushing the formal methods frontier"
-          description="Verification is only as strong as its scope and the precision of its specifications. We continuously innovate in both areas to provide the most extensive security coverage we can."
-        />
+        <div className={styles.sectionHeader}>
+          <h2 id="research">Research</h2>
+          <p className={styles.researchIntro}>
+            <span>We believe security is a race, and you need to innovate to truly survive.</span>{' '}
+            <span>
+              Many of our tools below are open source, but we now do our research{' '}
+              <span className={styles.markedEnding}><mark className={styles.marker}>in the dark</mark>.</span>
+            </span>{' '}
+            <span>Optimal security now needs obscurity.</span>
+          </p>
+        </div>
+        <dl className={styles.researchList}>
+          {researchProjects.map(({name, href, description}) => (
+            <div key={name}>
+              <dt>{href ? <Link to={href}>{name}</Link> : name}</dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -494,10 +536,7 @@ function ProcessSection() {
   return (
     <section className={clsx(styles.section, styles.processSection)}>
       <div className="container">
-        <SectionHeader
-          eyebrow="How projects work"
-          title="A narrow proof target, then replayable evidence"
-        />
+        <SectionHeader title="A narrow proof target, then replayable evidence" />
         <ol className={styles.processList}>
           {ProcessSteps.map((step) => (
             <li key={step}>{step}</li>
@@ -538,7 +577,7 @@ export default function HomepageFeatures(): JSX.Element {
       <PartnersSection />
       <OffersSection />
       <CapabilitiesSection />
-      <FrontierSection />
+      <ResearchSection />
       <ProcessSection />
       <FaqSection />
     </>
