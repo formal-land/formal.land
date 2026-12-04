@@ -3,8 +3,6 @@ id: introduction
 title: Introduction
 ---
 
-import Link from '@docusaurus/Link';
-
 :::note
 
 This project was funded by the [Aleph Zero Foundation](https://alephzero.org/).
@@ -14,19 +12,6 @@ This project was funded by the [Aleph Zero Foundation](https://alephzero.org/).
 [**rocq-of-solidity**](https://github.com/formal-land/rocq-of-solidity) is a **formal verification** tool with **interactive theorem proving** for the **[Solidity](https://soliditylang.org/) smart contract language**.
 
 The open-source translator reads the [Yul](https://docs.soliditylang.org/en/latest/yul.html) intermediate representation produced by the Solidity compiler. In Rocq we can specify what a contract function may do to storage and prove that the translated function respects that rule. The proof relies on the compiler’s Solidity-to-Yul translation and our semantics for the Yul operations used.
-
-:::tip Service
-
-We can help specify a contract or verify a change to it. In our <a href="/reports/smoo.th/book/">Smoo.th report</a> we describe the elliptic-curve operations we checked and the loop proofs that were still open.
-
-<Link
-  className="button button--primary button--lg custom-not-underlined"
-  href="mailto:&#099;&#111;&#110;&#116;&#097;&#099;&#116;&#064;formal&#046;&#108;&#097;&#110;&#100;"
->
-  Contact us
-</Link>
-
-:::
 
 ## Workflow
 

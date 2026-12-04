@@ -143,19 +143,6 @@ div[role='banner'] {
   text-underline-offset: 0.16em;
 }
 
-.markdown .button--primary {
-  --ifm-button-background-color: var(--action);
-  --ifm-button-border-color: var(--action);
-  --ifm-button-color: var(--cream);
-  border-radius: 0.25rem;
-}
-
-.markdown .button--primary:is(:hover, :focus-visible) {
-  --ifm-button-background-color: var(--action-hover);
-  --ifm-button-border-color: var(--action-hover);
-  color: var(--cream);
-}
-
 @media (min-width: 997px) {
   :is(.docs-wrapper, .blog-wrapper) .main-wrapper {
     margin-inline: auto;
@@ -206,10 +193,6 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
 /* To hide the "Create your own free forms" from the contact form */
 div.hs-form__virality-link {
   opacity: 0.1;
-}
-
-.custom-not-underlined {
-  text-decoration-line: none;
 }
 
 [class*='announcementBarContent'] {
