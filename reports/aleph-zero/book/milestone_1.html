@@ -477,7 +477,7 @@ End Action.
 </code></pre>
 <p>and show that for any write message, the actions implied by the logs of the contract correspond to the effect of the write message on the contract's state.</p>
 <h4 id="approve-is-only-on-the-caller"><a class="header" href="#approve-is-only-on-the-caller">Approve is only on the caller</a></h4>
-<p>Our last verified specification says that we can only modify our own allowances using the function&amp;nbps;<code>approve</code>:</p>
+<p>Our last verified specification says that we can only modify our own allowances using the function <code>approve</code>:</p>
 <pre><code class="language-coq">Lemma approve_only_changes_owner_allowance
     (env : erc20.Env.t)
     (storage : erc20.Erc20.t)

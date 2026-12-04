@@ -201,7 +201,7 @@
 </ul>
 </li>
 </ul>
-<p>In addition to the translation of the Tezos code using <code>coq-of-ocaml</code>, we spent a lot of time writing simulations for the Michelson interpreter. These are proven-equivalent definitions using dependent types instead of GADTs. The issue with definitions with GADTs in our Coq translation is that they use dynamic cast axioms in the <code>match</code>, what makes the proofs on them more complex in our experience. Our main files with simulations are the followings:</p>
+<p>In addition to the translation of the Tezos code using <code>coq-of-ocaml</code>, we spent a lot of time writing simulations for the Michelson interpreter. These definitions use dependent types in place of GADTs. Our equivalence proofs relate them to the translation of the OCaml interpreter. The <a href="grant_2_2.html#backward-compatibility">next milestone</a> describes the coverage we reached. The issue with definitions with GADTs in our Coq translation is that they use dynamic cast axioms in the <code>match</code>, what makes the proofs on them more complex in our experience. Our main files with simulations are the followings:</p>
 <ul>
 <li><a href="https://nomadic-labs.gitlab.io/coq-tezos-of-ocaml/docs/simulations/script_typed_ir">Script_typed_ir.v</a> with a dependently-typed definition of the abstract syntax tree of Michelson;</li>
 <li><a href="https://nomadic-labs.gitlab.io/coq-tezos-of-ocaml/docs/simulations/script_interpreter">Script_interpreter.v</a> with a dependently-typed definition of the interpreter (the case for the instruction <code>IView</code> is missing);</li>

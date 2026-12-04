@@ -153,7 +153,7 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
-<p>In this document, we explain our work to formally verify the correctness of the <a href="https://github.com/move-language/move-sui">🦀 Rust implementation</a> of the <a href="https://sui.io/move">Move language</a> for the <a href="https://sui.io/">💧 Sui blockchain</a>.</p>
+<p>We studied the type-checker in the <a href="https://github.com/move-language/move-sui">Rust implementation of Move</a> for the <a href="https://sui.io/">Sui blockchain</a>. This report records the instruction cases we worked through in Coq and the parts of the proof that remain open.</p>
 <p>For now, we concentrate on the <em>type-checker</em> of the Move bytecode. Smart contracts are stored as Move bytecode on the blockchain, and several sanity checks are performed on the bytecode before it is executed. The type-checker is one of these checks, and the one that is the most involved.</p>
 <div style="text-align: center; margin-bottom: 60px; margin-top: 60px;">
   <img src="./logo.svg" alt="Logo" width="250" />
@@ -166,18 +166,18 @@
 </ul>
 <h2 id="general-strategy"><a class="header" href="#general-strategy">General strategy</a></h2>
 <p>We use the <a href="https://coq.inria.fr/">🐓 Coq</a> proof assistant for our formal verification effort.</p>
-<p>With have the tool <a href="https://github.com/formal-land/coq-of-rust">coq-of-rust</a> which automatically translates Rust programs to Coq, but we are not using it for this project as the generated translation is too verbose. Typically, handling the details of the memory handling, interactions with the standard library, or the traits hierarchy represents too much work.</p>
+<p>We wrote <a href="https://github.com/formal-land/coq-of-rust">coq-of-rust</a> to translate Rust programs automatically. For this project its output included more detail about memory, libraries, and traits than we could handle in the proofs.</p>
 <p>Instead we write a Coq translation by hand of the Rust code of:</p>
 <ul>
 <li>the type-checker and</li>
 <li>the interpreter</li>
 </ul>
-<p>which we test as being equivalent to the Rust code on a set of test cases.</p>
-<p>Then we verify the following property on the type-checker:</p>
+<p>and compare the models with Rust on a set of test cases.</p>
+<p>Our <a href="03_verification.html">verification chapter</a> gives the status of the 67 non-deprecated instructions. Its central property concerns one instruction of the Coq models:</p>
 <blockquote>
-<p>Starting from a <code>stack</code> of a type <code>stack_ty</code>, if the function <code>verify_instr</code> of the type-checker is successful, then the function <code>execute_instruction</code> of the interpreter is also successful, with a resulting stack of the type returned by the type-checker.</p>
+<p>Assume a well-typed starting state and a successful type check. The interpreter may report an execution error. It cannot panic, and if it succeeds, the resulting state has the types predicted by the checker.</p>
 </blockquote>
-<p>This is not everything we could check but it is a start. Ultimately, we will verify that:</p>
+<p>The report records completed cases for 43 instructions. The general lemma still has admitted cases. Extending the result to whole programs would also require reasoning about instruction sequences and other bytecode checks. Our longer-term goal is:</p>
 <blockquote>
 <p>If the type-checker is successful, then the interpreter does not run with a critical error.</p>
 </blockquote>
@@ -206,22 +206,6 @@
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 

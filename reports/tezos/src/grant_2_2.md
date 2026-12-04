@@ -90,7 +90,7 @@ For the two protocols J and K, we have a complete definition of a dependent abst
 Most of our time was allocated to writing or verifying these dependent implementations for both protocols J and K. A good optimization in our work would be to automatically generate these dependent implementations from the OCaml code.
 
 ## Absence of internal errors
-We did not have time to do more than our [initial reports](https://gitlab.com/formal-land/coq-tezos-of-ocaml/-/tree/master/src/Reports) classifying the errors in the Tezos protocol (submitted for the previous half of the grant). With the dependent implementation that we write for Michelson, we verify the absence of `assert false`, exceptions and non-termination effect for all the parts of the code for which we have a dependent version. For the absence of `assert false` or exceptions, at a meta-level, our proof relies on the fact that:
+We did not have time to do more than our [initial reports](https://gitlab.com/formal-land/coq-tezos-of-ocaml/-/tree/master/src/Reports) classifying the errors in the Tezos protocol (submitted for the previous half of the grant). With the dependent implementation that we write for Michelson, a completed equivalence proof can rule out a reachable `assert false` or exception in the covered code under the assumptions below. The preceding section records where equivalence work is still open. For the absence of `assert false` or exceptions, at a meta-level, our proof relies on the fact that:
 * we axiomatize the `assert` or exception operators;
 * unless we ignore these values, if they appear in a reachable branch of the translated OCaml code then it would not be able to prove our dependent purely functional implementation equal to the translated code.
 

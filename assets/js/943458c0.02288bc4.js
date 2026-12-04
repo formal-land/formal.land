@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkformal_land=self.webpackChunkformal_land||[]).push([[755],{76231:l=>{l.exports=JSON.parse('{"label":"LLZK","permalink":"/blog/tags/llzk","allTagsPath":"/blog/tags","count":3,"unlisted":false}')}}]);

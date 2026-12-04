@@ -2,9 +2,9 @@
 
 In this grant report we present our work about the tool `coq-of-solidity` to formally verify smart contracts written in Solidity with the Coq proof assistant.
 
-The idea of the tool is to automatically translate any smart contract written in Solidity to the proof system Coq. Then, in Coq, we can add a formal specification of the properties we want to verify and prove that they hold for all possible inputs given to the contract.
+The tool translates the Solidity compiler’s Yul output for the operations we support. In Coq we can specify a property and prove it for every input covered by its hypotheses.
 
-That way we can bring more security to the code audits by ensuring that all possible input cases are covered.
+At this milestone we used the compiler’s semantic tests to compare executions. The test results tell us which examples agree with our model. A proof about a particular contract is a further step.
 
 The `coq-of-solidity` tool is available on [https://github.com/formal-land/solidity](https://github.com/formal-land/solidity) and is based on a fork of the Solidity compiler that generates Coq code instead of EVM bytecode. The code is open-source with a GPL-3 license for the translation from Solidity to Coq (as the code of the Solidity compiler is already with a GPL-3 license), and as MIT license for the Coq developments.
 

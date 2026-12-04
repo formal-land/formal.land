@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkformal_land=self.webpackChunkformal_land||[]).push([[8530],{59387:l=>{l.exports=JSON.parse('{"label":"Haskell","permalink":"/blog/tags/haskell","allTagsPath":"/blog/tags","count":1,"unlisted":false}')}}]);

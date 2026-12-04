@@ -153,7 +153,7 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="tests"><a class="header" href="#tests">Tests</a></h1>
-<p>To know more about how we verify that our translation of the Rust code of the type-checker in Coq is equivalent to the original code by testing, you can read our blog post <a href="https://formal.land/blog/2024/10/15/verification-move-sui-type-checker-3">🦀 Formal verification of the type checker of Sui – part 3</a>.</p>
+<p>We ran corresponding test cases on the hand-written Coq model and the Rust implementation and compared their results. The <a href="https://formal.land/blog/2024/10/15/verification-move-sui-type-checker-3">testing article</a> explains the test setup. Equivalence for other inputs would require a separate proof.</p>
 
                     </main>
 
@@ -184,22 +184,6 @@
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 
