@@ -434,7 +434,7 @@ function PartnersSection() {
       <div className="container">
         <SectionHeader
           title="Security partners"
-          description="We are happily partnering with other teams."
+          description="We partner with strong teams to help you cover more ground."
         />
         <div className={styles.partnerGrid}>
           {PartnerList.map(({name, note, href, image}) => (
