@@ -215,10 +215,10 @@ const PartnerList: PartnerItem[] = [
     image: 'img/homepage/partners/zippellabs.jpg',
   },
   {
-    name: 'Security4Web3',
-    note: 'quantum security and blockchain security',
-    href: 'https://security4web3.com/',
-    image: 'img/homepage/partners/security4web3.png',
+    name: 'QuantSec',
+    note: 'Quantum security audits and post-quantum migration planning',
+    href: 'https://www.quantsec.xyz/',
+    image: 'img/homepage/partners/quantsec.jpg',
   },
 ];
 
@@ -643,7 +643,7 @@ export default function HomepageFeatures(): JSX.Element {
       <ResearchSection />
       <OffersSection />
       <PartnersSection />
-      <FaqSection />
+      {/* <FaqSection /> */}
     </>
   );
 }
