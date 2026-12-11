@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkformal_land=self.webpackChunkformal_land||[]).push([[2287],{21671:a=>{a.exports=JSON.parse('{"label":"Revm","permalink":"/blog/tags/revm","allTagsPath":"/blog/tags","count":3,"unlisted":false}')}}]);

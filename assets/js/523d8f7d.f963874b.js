@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkformal_land=self.webpackChunkformal_land||[]).push([[1716],{68942:a=>{a.exports=JSON.parse('{"label":"Rust","permalink":"/blog/tags/rust","allTagsPath":"/blog/tags","count":28,"unlisted":false}')}}]);

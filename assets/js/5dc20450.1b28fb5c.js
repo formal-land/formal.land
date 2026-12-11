@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkformal_land=self.webpackChunkformal_land||[]).push([[6260],{51091:l=>{l.exports=JSON.parse('{"label":"Solidity","permalink":"/blog/tags/solidity","allTagsPath":"/blog/tags","count":10,"unlisted":false}')}}]);

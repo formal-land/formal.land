@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkformal_land=self.webpackChunkformal_land||[]).push([[629],{68575:a=>{a.exports=JSON.parse('{"label":"formal specification","permalink":"/blog/tags/formal-specification","allTagsPath":"/blog/tags","count":2,"unlisted":false}')}}]);
